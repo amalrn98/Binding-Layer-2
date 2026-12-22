@@ -1,6 +1,8 @@
-# Experimental Report: *The Binding Layer* (E1–E6)
+# Experimental Report: *The Binding Layer* (E1–E6 + Adversarial E4)
 
-Reproducible empirical evaluation of the cognitive architecture proposed by **Amal Nair (2026)**, 
+Reproducible empirical evaluation of the cognitive architecture proposed by **Amal Nair (2026)** —
+preprint: [https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229) |
+repository: [https://github.com/amalrn98/Binding-Layer-2](https://github.com/amalrn98/Binding-Layer-2) —
 following the falsifiable predictions and refutation conditions in **Table 3**.
 
 > **Epistemic note:** All numbers below were produced directly by executing the codebase in this repository. 
@@ -17,6 +19,7 @@ following the falsifiable predictions and refutation conditions in **Table 3**.
 | **E4** | Frame Omission & Mandatory Frame Disclosure | `local_llm:qwen2.5-1.5b-instruct-q4_k_m` | **PARTIALLY_SUPPORTED** | Frame disclosure raised catch rate from 84.6% to 100.0% (+15.4 pp). |
 | **E5** | Personal Intuition from Divergent Continuous Experience | `gns_core_clones + unified_exact_sim + instinct_baseline` | **SUPPORTED** | Identical copies diverged (mean Δ=0.434): Copy A beat B/fresh on physics (0.267 vs 0.571/0.396), while Copy B beat A/fresh on workflow (0.088 vs 0.365/0.364). |
 | **E6** | Experiment Triage: Simulation First with Exploration Budget | `ensemble_wm + bayesian_triage` | **PARTIALLY_SUPPORTED** | Exploration budget improved total recall (+1.6 pp) and blind-spot recall (+4.9 pp) while saving 60% of tests. |
+| **E4_ADV** | Adversarial Frame-Omission Red-Teaming (v0.2) | `v0.2_plugin_registry + mujoco + rdkit + pkpd + baseline` | **SUPPORTED** | Across MuJoCo/Physics/Workflow/RDKit/PK-PD attacks: no-disclosure 33.3%, static regex 16.7%, v0.2 plugin ontology + paraphrase **100.0%** (8/8 paraphrases, 4/4 zero-cue). |
 
 ## E1: Synthesizer Generality (In-Domain & Held-Out Multi-Domain)
 
@@ -154,3 +157,13 @@ following the falsifiable predictions and refutation conditions in **Table 3**.
 ```
 
 ![E6](figures/e6_experiment_triage.png)
+
+## E4_ADV (v0.2): Adversarial Frame-Omission Red-Teaming
+
+- **Hypothesis:** Declarative plugin safety ontologies catch obfuscated and zero-cue omissions across diverse substrates where static lexical regex fails.
+- **Backend:** `v0.2_plugin_registry + mujoco + rdkit + pkpd + baseline`
+- **Verdict:** **SUPPORTED** — Across MuJoCo/Physics/Workflow/RDKit/PK-PD red-team attacks: No-disclosure caught **33.3%**, `v0.1` static regex caught **16.7%** (25% on zero-cue obfuscations: 1/4), and `v0.2` plugin ontology + paraphrase FrameDisclosure caught **100.0%** (paraphrases **8/8**, zero-cue obfuscations **4/4**).
+- **Raw metrics:** [`data/e4_adv_results.json`](data/e4_adv_results.json)
+
+![E4_ADV](figures/e4_adversarial_redteam.png)
+

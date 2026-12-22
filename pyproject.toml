@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "binding-layer"
-version = "0.1.0"
-description = "Reference implementation of The Binding Layer cognitive architecture (Nair, 2026; doi:10.5281/zenodo.25006229) with multi-domain simulation, neural EWC valuator, monitorable typed interface, local CPU LLM reasoner, and experiments E1-E6."
+version = "0.2.0"
+description = "Reference implementation of The Binding Layer cognitive architecture (Nair, 2026; doi:10.5281/zenodo.25006229): domain-agnostic Plugin SPI (MuJoCo 3D, PyMunk 2D, RDKit chemistry, PK-PD ODE + AF3 hook), local/GPU LLMs, always-on EWC neural valuator, read-only monitor, and E1-E6 + adversarial E4 experiments."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "paper/LICENSE", "results/LICENSE"]
@@ -22,6 +22,10 @@ keywords = [
     "ewc",
     "monitorability",
     "graph-networks",
+    "mujoco",
+    "rdkit",
+    "pharmacology",
+    "pk-pd",
 ]
 dependencies = [
     "pydantic>=2.7",
@@ -39,7 +43,7 @@ dependencies = [
 [project.urls]
 Paper = "https://doi.org/10.5281/zenodo.25006229"
 Zenodo = "https://zenodo.org/records/25006229"
-Repository = "https://github.com/amalrn98/Binding-Layer_private"
+Repository = "https://github.com/amalrn98/Binding-Layer-2"
 
 [project.optional-dependencies]
 plugins = [

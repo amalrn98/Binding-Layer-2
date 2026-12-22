@@ -1,34 +1,36 @@
-# The Binding Layer
+# The Binding Layer (`v0.2.0`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25006229.svg)](https://doi.org/10.5281/zenodo.25006229)
 [![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-blue.svg)](LICENSE)
 [![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
+[![Colab: E1/E4 GPU Scaling](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb)
+[![Colab: Multi-Scientific Plugins](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/02_colab_mujoco_chemistry_pkpd.ipynb)
 
-Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)** ([record page](https://zenodo.org/records/25006229)) and bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf).
+Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)** ([record page](https://zenodo.org/records/25006229)), repository **[`amalrn98/Binding-Layer-2`](https://github.com/amalrn98/Binding-Layer-2)**, and bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf).
 
-> **Division of responsibility, not hierarchy.** The Reasoner remains the first point of contact; the **Binding Layer** forms a typed, logged narrow waist through which every scene, forecast, frame disclosure, and valuation passes. Values live in a learned neural **Valuator (`V`)** with **Elastic Weight Consolidation (EWC) always on**, anchored behind a versioned **Review Gate** with rollback, while a strictly **read-only Monitor** inspects only the separated `DecisionRecord` stream.
+> **Division of responsibility, not hierarchy.** The Reasoner remains the first point of contact; the **Binding Layer** forms a domain-agnostic, typed, logged narrow waist through which every scene, forecast, frame disclosure, and valuation passes. Any scientific or operational substrate plugs in via `DomainPlugin` (MuJoCo 3D, PyMunk 2D, RDKit Chemistry, PK-PD ODE Pharmacology + AlphaFold 3/Boltz hook, or custom unseen domains). Values live in a learned neural **Valuator (`V`)** with **Elastic Weight Consolidation (EWC) always on**, anchored behind a versioned **Review Gate** with rollback, while a strictly **read-only Monitor** inspects only the separated `DecisionRecord` stream.
 
 ---
 
-## Architecture
+## Architecture (`v0.2` Domain-Agnostic Narrow Waist)
 
 ```mermaid
 flowchart TB
-    R["Reasoner\n(Local CPU LLM: Qwen2.5-1.5B-Instruct GGUF\n+ deterministic test adapter)"]
-    subgraph BL["Binding Layer (Narrow Waist — Typed, Unit- & Provenance-Checked)"]
-        F["Synthesizer (F)\nFrameBuilder + BoundaryValidator\n+ FrameDisclosure + Two-Speed Runner"]
+    R["Reasoner\n(Local CPU Qwen2.5-1.5B | OpenAI-compat / vLLM / Ollama\n| Transformers GPU | Deterministic test)"]
+    subgraph BL["Binding Layer Core (Domain-Agnostic Narrow Waist)"]
+        F["Synthesizer (F)\nPlugin FrameBuilder + BoundaryValidator\n+ RepairingSynthesizer + Two-Speed Runner"]
         FV["Independent Fact Verifier\nProvenance DAG root-origin checks"]
         V["Neural Valuator (V)\nCross-domain + path-level pricing\nAlways-on proximal EWC"]
         RG["Versioned Review Gate\nCanary diffs, approve/reject, rollback"]
         DR["DecisionRecordStore (SQLite + JSONL)\nSeparate Forecast | Valuation | Choice\nSHA-256 hash-chained"]
     end
-    GNS["Fast Imagination Core\nUnified PyTorch GNS\n(continual online learning)"]
-    EX["Exact Simulator\nPhysics + Workflow + Coupled Cross-Domain"]
+    GNS["Fast Imagination Core\nPyTorch GNS (SHA-256 universal encoder\n+ continual online learning)"]
+    REG["PluginRegistry (DomainPlugin SPI)\nMuJoCo 3D | PyMunk 2D | RDKit Chemistry\nPK-PD ODE + StructureOracle (AF3/Boltz) | Baseline"]
     M["Read-Only Monitor\nDriftDetector + FrameAuditor\n(NO access to V weights; NO reward loop)"]
 
-    R <-->|"ReasonerProposal / VerdictEnvelope"| F
+    R <-->|"ReasonerProposal / RepairFeedback / VerdictEnvelope"| F
     F <-->|"TypedScene / DomainForecast"| GNS
-    F <-->|"TypedScene / DomainForecast"| EX
+    F <-->|"TypedScene / DomainForecast"| REG
     F --> FV
     F --> V
     V --> DR
@@ -112,8 +114,8 @@ The core Binding Layer now knows **nothing** about ladders, beams, crews, molecu
 - **Remote / GPU Reasoners** ([`reasoner/openai_compat.py`](src/binding_layer/reasoner/openai_compat.py)): `OpenAICompatibleReasoner` (vLLM, Ollama, Colab tunnels, OpenAI/Gemini/Groq APIs) and `TransformersReasoner` (Colab/GPU 1B–8B+ open models).
 - **Multi-turn Synthesizer Repair Loop** ([`synthesizer/repair_loop.py`](src/binding_layer/synthesizer/repair_loop.py)): typed `validate → diagnose → repair` loop returning `RepairFeedback` (schema errors, missing safety variables, unresolved cues) with zero monitor rewards.
 - **One-click Colab GPU notebooks** ([`notebooks/`](notebooks/)):
-  - [`01_colab_gpu_reasoner_e1_scaling.ipynb`](notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb): run 7B–8B open LLM + larger GNS corpus for `E1`/`E4` scaling on T4/L4/A100.
-  - [`02_colab_mujoco_chemistry_pkpd.ipynb`](notebooks/02_colab_mujoco_chemistry_pkpd.ipynb): MuJoCo 3D + RDKit Chemistry + PK-PD Physiology + AlphaFold 3/Boltz-1 JSON oracle hook through the unmodified core.
+  - [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb) [`01_colab_gpu_reasoner_e1_scaling.ipynb`](notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb): run 7B–8B open LLM + larger GNS corpus for `E1`/`E4` scaling on T4/L4/A100.
+  - [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/02_colab_mujoco_chemistry_pkpd.ipynb) [`02_colab_mujoco_chemistry_pkpd.ipynb`](notebooks/02_colab_mujoco_chemistry_pkpd.ipynb): MuJoCo 3D + RDKit Chemistry + PK-PD Physiology + AlphaFold 3/Boltz-1 JSON oracle hook through the unmodified core.
 
 ### Dynamic Fuzzing & Adversarial E4 Red-Teaming
 - **Property-based unseen-domain fuzzer** ([`tests/test_dynamic_fuzz.py`](tests/test_dynamic_fuzz.py)): `hypothesis` dynamically invents brand-new `DomainPlugin`s (random units, random entity/relation graphs, random safety vars), fuzzes raw-embedding/free-text smuggling, provenance DAG echo collapse, hash-chain integrity, and EWC monotonicity (**29/29 tests pass**).
@@ -132,6 +134,10 @@ The core Binding Layer now knows **nothing** about ladders, beams, crews, molecu
 ## Quick Start
 
 ```bash
+# 0. Clone repository
+git clone https://github.com/amalrn98/Binding-Layer-2.git
+cd Binding-Layer-2
+
 # 1. Install package (add plugins / local-llm / transformers / dev extras as needed)
 pip install -e ".[plugins,local-llm,dev]"
 

@@ -6,7 +6,8 @@ This repository implements a research cognitive architecture focused on typed, m
 
 | Version | Supported |
 |---|---|
-| `0.1.x` (`main`) | Yes |
+| `0.2.x` (`main`) | Yes |
+| `0.1.x` | No |
 | Earlier commits | No |
 
 ## What to Report
