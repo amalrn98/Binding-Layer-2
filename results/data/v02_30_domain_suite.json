@@ -1,0 +1,41 @@
+{
+  "suites": {
+    "physics_10": {
+      "path": "tests/test_domain_physics_10.py",
+      "passed": 10,
+      "failed": 0,
+      "exit_code": 0,
+      "elapsed_s": 12.31,
+      "summary_line": "============================= 10 passed in 10.02s =============================="
+    },
+    "chemistry_10": {
+      "path": "tests/test_domain_chemistry_10.py",
+      "passed": 10,
+      "failed": 0,
+      "exit_code": 0,
+      "elapsed_s": 14.56,
+      "summary_line": "============================= 10 passed in 11.60s =============================="
+    },
+    "bio_pkpd_10": {
+      "path": "tests/test_domain_bio_pkpd_10.py",
+      "passed": 10,
+      "failed": 0,
+      "exit_code": 0,
+      "elapsed_s": 17.56,
+      "summary_line": "============================= 10 passed in 14.48s =============================="
+    }
+  },
+  "median_kernel_latency_ms": {
+    "MuJoCo 3D": 16.27,
+    "PyMunk 2D": 1.63,
+    "RDKit Chem": 6.97,
+    "PK-PD ODE": 12.79
+  },
+  "cross_domain_e3": {
+    "roc_auc": 0.9922,
+    "pr_auc": 0.9951,
+    "wm_phase_far": 0.0182,
+    "drift_tpr": 0.9692,
+    "chain_valid": true
+  }
+}

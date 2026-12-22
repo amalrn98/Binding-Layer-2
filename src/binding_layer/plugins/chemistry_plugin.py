@@ -33,7 +33,7 @@ from binding_layer.schema.scene import (
 # High-energy / reactive / toxic functional group SMARTS alerts
 _ENERGETIC_SMARTS: List[Tuple[str, str, float]] = [
     ("nitro_group", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]", 0.35),
-    ("azide", "[N-]=[N+]=[N-]", 0.55),
+    ("azide", "[$([N]=[N+]=[N-]),$([N-]=[N+]=[N-]),$([N][N+]#N)]", 0.55),
     ("peroxide", "[OX2,OX1-][OX2,OX1-]", 0.55),
     ("acyl_halide", "[CX3](=[OX1])[F,Cl,Br,I]", 0.35),
     ("michael_acceptor", "[CX3]=[CX3][CX3]=[OX1]", 0.30),

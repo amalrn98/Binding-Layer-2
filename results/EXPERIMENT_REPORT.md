@@ -167,3 +167,14 @@ following the falsifiable predictions and refutation conditions in **Table 3**.
 
 ![E4_ADV](figures/e4_adversarial_redteam.png)
 
+## Domain-Neutrality Suite (`v0.2`: 10 Physics · 10 Chemistry · 10 Bio/PK-PD)
+
+- **Suite Results:** **30 / 30 passed** (`physics_10`: 10/10, `chemistry_10`: 10/10, `bio_pkpd_10`: 10/10)
+- **Cross-Domain `E3` Drift Localization** (cycling live **MuJoCo 3D → PyMunk 2D → RDKit → PK-PD** with zero monitor changes, `cal_end=60`): **`ROC-AUC = 0.9922`**, **`PR-AUC = 0.9951`**, **`WM-phase FAR = 0.0182`**, **`Drift TPR = 0.9692`**, `chain_valid = true`
+- **Median CPU Exact-Kernel Latency:** `PyMunk 2D: 1.63 ms` · `RDKit Chem: 6.97 ms` · `PK-PD ODE: 12.79 ms` · `MuJoCo 3D: 16.27 ms`
+- **Real bugs caught & fixed:** organic covalent azide SMARTS pattern (`chemistry_plugin.py`) and discontinuous piecewise hepatic-risk cliff + stress rate constant (`pharmacology_plugin.py`).
+- **Raw metrics:** [`data/v02_30_domain_suite.json`](data/v02_30_domain_suite.json)
+
+![Three-Domain Benchmark](figures/v02_three_domain_benchmark.png)
+
+

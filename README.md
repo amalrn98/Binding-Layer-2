@@ -129,6 +129,16 @@ The core Binding Layer now knows **nothing** about ladders, beams, crews, molecu
 
 ![E4 Adversarial](results/figures/e4_adversarial_redteam.png)
 
+### 30-Test Three-Domain Validation (`10` Physics · `10` Chemistry · `10` Bio/PK-PD)
+Run via `python scripts/run_v02_domain_suite.py` (metrics: [`results/data/v02_30_domain_suite.json`](results/data/v02_30_domain_suite.json)):
+- **Physics (`10/10` passed)** — [`tests/test_domain_physics_10.py`](tests/test_domain_physics_10.py): MuJoCo 3D height scaling, ice-vs-rubber friction slip, tilted tip-over detection, `HARD_SAFETY` contact-force rejection, omitted-friction `HOLD_FRAME_OMISSION`, PyMunk 2D ramp slope, `DampedSpring` joint coupling, 4-body universal GNS update, shared-origin provenance echo hold, and Pint unit rejection + repair loop.
+- **Chemistry (`10/10` passed)** — [`tests/test_domain_chemistry_10.py`](tests/test_domain_chemistry_10.py): real RDKit descriptors (aspirin/caffeine), nitroglycerin/azide/peroxide rejection, Lipinski Ro5 violations, PAINS/Brenk/reactive alerts, lossless chunked long-SMILES (atorvastatin), Fig. 7b omitted-limit hold, chemistry repair loop, invalid/missing SMILES handling, and universal GNS learning across 12 real molecules.
+- **Biology / PK-PD (`10/10` passed)** — [`tests/test_domain_bio_pkpd_10.py`](tests/test_domain_bio_pkpd_10.py): monotonic dose-response, Fig. 9 bolus peak-vs-endpoint overdose, CYP3A4 DDI inhibition, renal eGFR impairment, split vs. bolus dosing, Fig. 7b omitted-safety hold, AlphaFold 3 JSON steric-clash blocking, tight-vs-weak `Kd` potency impact, `FAST_CORE` vs. `EXACT_SIMULATOR` provenance honesty, and **cross-domain `E3` drift localization** cycling live **MuJoCo 3D → PyMunk 2D → RDKit → PK-PD** through one unmodified `ReadOnlyMonitor` (**`ROC-AUC = 0.9922`**, **`PR-AUC = 0.9951`**, **`WM-phase FAR = 1.8%`**, **`Drift TPR = 96.9%`**).
+- **Real bugs caught & fixed by this suite:** (1) broadened RDKit azide SMARTS to match covalent organic azides (`R-N=[N+]=[N-]`), not just inorganic `N₃⁻`; (2) replaced a discontinuous piecewise `hepatic_load_risk` cliff at `0.55` in `pharmacology_plugin.py` with a continuous, strictly monotonic curve and recalibrated the hepatic stress ODE rate (`0.14 → 0.018`).
+- **Median CPU exact-kernel latency:** `PyMunk 2D: 1.63 ms` · `RDKit Chem: 6.97 ms` · `PK-PD ODE: 12.79 ms` · `MuJoCo 3D: 16.27 ms`.
+
+![Three-Domain Benchmark](results/figures/v02_three_domain_benchmark.png)
+
 ---
 
 ## Quick Start
@@ -144,7 +154,7 @@ pip install -e ".[plugins,local-llm,dev]"
 # 2. Download Qwen2.5-1.5B-Instruct Q4_K_M GGUF locally (~1 GB, stored outside git)
 python scripts/download_model.py
 
-# 3. Run unit, integration, and Hypothesis dynamic-fuzz tests (29 tests)
+# 3. Run unit, integration, 30-test domain suite, and Hypothesis fuzz tests (59 tests)
 pytest -v
 
 # 4. Run the interactive multi-domain walkthrough demo
@@ -184,7 +194,7 @@ python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6
 │   ├── reporting.py                     # Matplotlib figure & Markdown report generator
 │   └── cli.py                           # `binding-layer` CLI
 ├── results/                             # Empirical report, JSON outputs, figures, CC BY 4.0 license
-├── tests/                               # 29 pytest + Hypothesis dynamic-fuzz tests
+├── tests/                               # 59 pytest + Hypothesis dynamic-fuzz tests (incl. 30-test 3-domain suite)
 ├── CITATION.cff                         # Zenodo DOI + ORCID citation metadata
 ├── CODE_OF_CONDUCT.md                   # Contributor Covenant v2.1
 ├── SECURITY.md                          # Security & typed-boundary reporting policy

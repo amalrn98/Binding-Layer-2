@@ -206,7 +206,7 @@ class PharmacologyPKPDPlugin(DomainPlugin):
             dc_p = (ka * a_gut) / vd_l - (k12 + ke_ren) * c_p + k21 * c_t - hep_rate
             dc_t = k12 * c_p - k21 * c_t
             # Hepatic stress rises superlinearly with unmetabolized reactive load & enzyme inhibition
-            dhep = 0.14 * (c_p ** 1.45) / max(0.3, cyp_inh) - 0.09 * hep_s
+            dhep = 0.018 * (c_p ** 1.45) / max(0.3, cyp_inh) - 0.09 * hep_s
             return [da_gut, dc_p, dc_t, dhep]
 
         breaks = dose_times + [horizon_h]
@@ -239,9 +239,10 @@ class PharmacologyPKPDPlugin(DomainPlugin):
         if has_mtc:
             conc_ratio = c_peak / max(0.1, mtc)
             end_ratio = c_end / max(0.1, mtc)
-            tox_risk = max(0.0, min(1.0, (conc_ratio - 0.65) / 0.45)) if conc_ratio > 0.65 else 0.08 * conc_ratio
-            hep_risk = max(0.0, min(1.0, (hep_peak - 0.55) / 0.55)) if hep_peak > 0.55 else 0.1 * hep_peak
-            end_haz = max(0.0, min(1.0, (end_ratio - 0.65) / 0.45)) if end_ratio > 0.65 else 0.06 * end_ratio
+            # Continuous, strictly monotonic plasma & hepatic risk curves (no cliff at threshold!)
+            tox_risk = 0.08 * conc_ratio if conc_ratio <= 0.65 else min(1.0, 0.052 + 0.948 * ((conc_ratio - 0.65) / 0.45))
+            hep_risk = 0.08 * hep_peak if hep_peak <= 0.55 else min(1.0, 0.044 + 0.956 * ((hep_peak - 0.55) / 0.95))
+            end_haz = 0.08 * end_ratio if end_ratio <= 0.65 else min(1.0, 0.052 + 0.948 * ((end_ratio - 0.65) / 0.45))
         else:
             # Mirrors Fig. 7(b): omitting MTC hides the toxic peak!
             tox_risk = 0.04
