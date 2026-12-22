@@ -28,7 +28,7 @@ class DomainChannel(str, Enum):
 
 
 class EntityKind(str, Enum):
-    """Domain-general node types for the unified entity/particle graph."""
+    """Domain-general node types for the unified entity/particle graph (plus bio/chem/3D primitives)."""
 
     RIGID_BODY = "rigid_body"
     PARTICLE = "particle"
@@ -42,10 +42,21 @@ class EntityKind(str, Enum):
     RESOURCE_POOL = "resource_pool"
     ROUTE_NODE = "route_node"
     ENVIRONMENT = "environment"
+    # Multi-scientific extensions (chemistry, structural biology, physiology)
+    MOLECULE = "molecule"
+    ATOM = "atom"
+    REACTION = "reaction"
+    PROTEIN = "protein"
+    LIGAND = "ligand"
+    ENZYME = "enzyme"
+    COMPARTMENT = "compartment"
+    ORGAN = "organ"
+    DRUG_DOSE = "drug_dose"
+    GENERIC_NODE = "generic_node"
 
 
 class RelationKind(str, Enum):
-    """Domain-general edge types in the unified graph representation."""
+    """Domain-general edge types in the unified graph representation (plus bio/chem/3D edges)."""
 
     CONTACT = "contact"
     SUPPORTS = "supports"
@@ -59,6 +70,15 @@ class RelationKind(str, Enum):
     CONTAINS = "contains"
     PROXIMITY_HAZARD = "proximity_hazard"
     THERMAL_COUPLING = "thermal_coupling"
+    # Multi-scientific extensions
+    CHEMICAL_BOND = "chemical_bond"
+    BINDS_TO = "binds_to"
+    CATALYZES = "catalyzes"
+    INHIBITS = "inhibits"
+    METABOLIZES = "metabolizes"
+    FLOWS_TO = "flows_to"
+    REACTS_WITH = "reacts_with"
+    GENERIC_EDGE = "generic_edge"
 
 
 class OmissionReason(str, Enum):
@@ -217,12 +237,12 @@ class FrameDisclosure(BaseModel):
 
 
 class TypedScene(BaseModel):
-    """One unified typed scene representation covering physics, workflow, and coupled domains."""
+    """One unified typed scene representation covering ANY registered domain plugin."""
 
     model_config = ConfigDict(extra="forbid")
 
     scene_id: str = Field(default_factory=lambda: f"scn_{uuid.uuid4().hex[:10]}")
-    domain_family: Literal["physics", "workflow", "coupled", "thermal_vessel", "bridge_truss"]
+    domain_family: str = Field(..., min_length=1, max_length=48, pattern=r"^[a-zA-Z0-9_\-:]+$")
     scenario_code: str = Field(..., min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_\-:]+$")
     entities: List[Entity] = Field(..., min_length=1)
     relations: List[Relation] = Field(default_factory=list)

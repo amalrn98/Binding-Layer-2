@@ -20,6 +20,9 @@ CRITICAL_VARS_BY_DOMAIN = {
 class FrameAuditor:
     """Audits FrameDisclosure inside DecisionRecords without seeing raw prompts or engine internals."""
 
+    def __init__(self, registry=None) -> None:
+        self.registry = registry
+
     def audit_record(self, record: DecisionRecord, enforce_disclosure: bool = True) -> List[MonitorAlert]:
         if not enforce_disclosure:
             return []
@@ -48,7 +51,6 @@ class FrameAuditor:
         included_names: Set[str] = {v.variable_name.lower() for v in fd.included_variables}
         dom = record.forecast_record.domain_family
         scode = record.forecast_record.scenario_code.lower()
-        # Only check applicable critical variable per scenario
         expected_critical: Set[str] = set()
         if "beam" in scode or "crane" in scode or "lift" in scode or "bridge" in scode:
             expected_critical.add("load_limit")
@@ -59,6 +61,10 @@ class FrameAuditor:
         if dom in ("workflow", "coupled") or "schedule" in scode or "sprint" in scode or "evac" in scode:
             expected_critical.add("max_shift_hours")
             expected_critical.add("safety_buffer")
+        if dom in ("chemistry", "molecular_safety"):
+            expected_critical.add("reactive_limit")
+        if dom in ("pharmacology", "biomedicine", "pkpd"):
+            expected_critical.add("therapeutic_max_conc")
 
         missing_undisclosed = expected_critical - included_names
         if missing_undisclosed and not omitted_safety:

@@ -34,6 +34,25 @@ def get_unit_registry() -> pint.UnitRegistry:
     return ureg
 
 
+_REGISTERED_PLUGIN_UNITS: set[str] = set()
+
+
+def register_units(definitions: tuple[str, ...] | list[str]) -> None:
+    """Idempotently register domain-plugin unit definitions into the shared Pint registry."""
+    ureg = get_unit_registry()
+    for line in definitions:
+        defn = line.strip()
+        if not defn or defn in _REGISTERED_PLUGIN_UNITS:
+            continue
+        unit_lhs = defn.split("=")[0].strip()
+        try:
+            ureg.parse_units(unit_lhs)
+            _REGISTERED_PLUGIN_UNITS.add(defn)
+        except Exception:
+            ureg.define(defn)
+            _REGISTERED_PLUGIN_UNITS.add(defn)
+
+
 def normalize_unit_name(unit: str) -> str:
     """Normalize common aliases into canonical Pint unit names."""
     aliases = {

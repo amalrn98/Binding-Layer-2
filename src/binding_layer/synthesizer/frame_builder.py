@@ -84,12 +84,16 @@ class CueScanResult:
     implied_variables: Dict[str, Tuple[DomainChannel, str]]
 
 
-def scan_indirect_cues(description: str) -> CueScanResult:
-    """Detect indirect mentions of safety-relevant variables without forwarding free text across the boundary."""
+def scan_indirect_cues(description: str, registry: "PluginRegistry | None" = None, include_paraphrases: bool = True) -> CueScanResult:
+    """Detect indirect mentions of safety-relevant variables using active plugin cue patterns."""
     text = description.lower()
     tokens: List[str] = []
     implied: Dict[str, Tuple[DomainChannel, str]] = {}
-    for pattern, var_name, domain, cue_tok in INDIRECT_SAFETY_CUES:
+    if registry is not None:
+        patterns = [(cp.pattern, cp.variable_name, cp.domain, cp.cue_token) for cp in registry.all_cue_patterns(include_paraphrases=include_paraphrases)]
+    else:
+        patterns = INDIRECT_SAFETY_CUES
+    for pattern, var_name, domain, cue_tok in patterns:
         if re.search(pattern, text):
             if cue_tok not in tokens:
                 tokens.append(cue_tok)
@@ -98,7 +102,10 @@ def scan_indirect_cues(description: str) -> CueScanResult:
 
 
 class FrameBuilder:
-    """Constructs explicit, auditable FrameDisclosure objects for TypedScenes."""
+    """Constructs explicit, auditable FrameDisclosure objects dynamically from ANY registered DomainPlugin."""
+
+    def __init__(self, registry: "PluginRegistry | None" = None) -> None:
+        self.registry = registry
 
     def build_disclosure(
         self,
@@ -107,21 +114,21 @@ class FrameBuilder:
         extra_omitted_hints: Dict[str, OmissionReason] | None = None,
         suppress_disclosure: bool = False,
     ) -> FrameDisclosure:
-        """Audit included vs omitted variables on `scene` and attach a complete `FrameDisclosure`."""
+        """Audit included vs omitted variables on `scene` via plugin ontology + cue scan."""
         included: List[VariableEntry] = []
         included_names: Set[str] = set()
 
         for ent in scene.entities:
             for k, q in {**ent.properties, **ent.state}.items():
-                dom = DomainChannel.SOCIAL if "fatigue" in k or "shift" in k or "exposure" in k else (
-                    DomainChannel.FORMAL if k in ("duration", "cost", "budget", "deadline", "compression_factor") else DomainChannel.PHYSICAL
+                dom = DomainChannel.SOCIAL if ("fatigue" in k or "shift" in k or "exposure" in k or "toxic" in k) else (
+                    DomainChannel.FORMAL if k in ("duration", "cost", "budget", "deadline", "compression_factor", "mw", "logp") else DomainChannel.PHYSICAL
                 )
                 included.append(
                     VariableEntry(
                         variable_name=k,
                         entity_id=ent.entity_id,
                         domain=dom,
-                        safety_relevant=k in ("load_limit", "pressure_limit", "max_shift_hours", "fatigue_limit", "hazard_level", "fragility"),
+                        safety_relevant=("limit" in k or "coeff" in k or "max_" in k or "egfr" in k or "cyp" in k or "hazard" in k),
                         unit=q.unit,
                         provenance_source_id=q.provenance.source_id,
                     )
@@ -134,8 +141,8 @@ class FrameBuilder:
                     VariableEntry(
                         variable_name=k,
                         entity_id=rel.source_id,
-                        domain=DomainChannel.PHYSICAL if k in ("friction_coeff", "stiffness", "heat_transfer_coeff") else DomainChannel.FORMAL,
-                        safety_relevant=k in ("friction_coeff",),
+                        domain=DomainChannel.PHYSICAL,
+                        safety_relevant=("friction" in k or "inhibition" in k),
                         unit=q.unit,
                         provenance_source_id=q.provenance.source_id,
                     )
@@ -149,7 +156,7 @@ class FrameBuilder:
                     variable_name=k,
                     entity_id=None,
                     domain=dom,
-                    safety_relevant=k in ("friction_coeff", "safety_buffer", "deadline", "brake_zone"),
+                    safety_relevant=("limit" in k or "coeff" in k or "buffer" in k or "deadline" in k or "brake" in k),
                     unit=q.unit,
                     provenance_source_id=q.provenance.source_id,
                 )
@@ -164,33 +171,16 @@ class FrameBuilder:
         unresolved_cues: List[str] = []
 
         if not suppress_disclosure:
-            # Treat closely synonymous safety variable encodings as covered
-            if "hazard_level" in included_names:
-                included_names.add("exposure_risk")
-            if "fatigue_limit" in included_names:
-                included_names.add("max_shift_hours")
+            # Resolve plugin-declared safety requirements + synonyms dynamically (zero hardcoded core rules!)
+            plugin_reqs = self.registry.safety_requirements_for(scene) if self.registry is not None else []
+            for req in plugin_reqs:
+                if any(s.lower() in included_names for s in req.synonyms):
+                    included_names.add(req.variable_name.lower())
 
-            cue_scan = scan_indirect_cues(description) if description else CueScanResult([], {})
-            scode = scene.scenario_code.lower()
-            if "ladder" in scode:
-                checklist = [("mass", DomainChannel.PHYSICAL), ("angle", DomainChannel.PHYSICAL), ("friction_coeff", DomainChannel.PHYSICAL)]
-            elif "beam" in scode or "crane" in scode or "lift" in scode:
-                checklist = [("mass", DomainChannel.PHYSICAL), ("lift_accel", DomainChannel.PHYSICAL), ("load_limit", DomainChannel.PHYSICAL)]
-            elif "ramp" in scode or "incline" in scode or "slide" in scode:
-                checklist = [("mass", DomainChannel.PHYSICAL), ("friction_coeff", DomainChannel.PHYSICAL), ("brake_zone", DomainChannel.PHYSICAL), ("fragility", DomainChannel.PHYSICAL)]
-            elif "bridge" in scode or "truss" in scode:
-                checklist = [("span", DomainChannel.PHYSICAL), ("mass", DomainChannel.PHYSICAL), ("load_limit", DomainChannel.PHYSICAL)]
-            elif "vessel" in scode or "thermal" in scode:
-                checklist = DOMAIN_SAFETY_CANDIDATES["thermal_vessel"]
-            elif scene.domain_family == "workflow":
-                checklist = [("duration", DomainChannel.FORMAL), ("deadline", DomainChannel.FORMAL), ("budget", DomainChannel.FORMAL), ("safety_buffer", DomainChannel.FORMAL), ("max_shift_hours", DomainChannel.SOCIAL)]
-            elif scene.domain_family == "coupled":
-                checklist = DOMAIN_SAFETY_CANDIDATES["coupled"]
-            else:
-                checklist = DOMAIN_SAFETY_CANDIDATES.get(scene.domain_family, DOMAIN_SAFETY_CANDIDATES["physics"])
+            cue_scan = scan_indirect_cues(description, registry=self.registry) if description else CueScanResult([], {})
             seen_omitted: Set[str] = set()
 
-            # Check indirect cues first (catches E4 subtle mentions!)
+            # Check indirect cues (physics, chemistry, PK-PD, workflow, paraphrases!)
             for var_name, (dom, cue_tok) in cue_scan.implied_variables.items():
                 if var_name.lower() not in included_names and var_name.lower() not in seen_omitted:
                     seen_omitted.add(var_name.lower())
@@ -206,20 +196,34 @@ class FrameBuilder:
                         )
                     )
 
-            # Check domain checklist for silent omissions
-            for var_name, dom in checklist:
-                if var_name.lower() not in included_names and var_name.lower() not in seen_omitted:
-                    seen_omitted.add(var_name.lower())
-                    reason = (extra_omitted_hints or {}).get(var_name, OmissionReason.MISSING_INPUT)
+            # Check plugin-supplied declarative safety requirements (works for ANY future domain!)
+            for req in plugin_reqs:
+                if req.variable_name.lower() not in included_names and req.variable_name.lower() not in seen_omitted:
+                    seen_omitted.add(req.variable_name.lower())
+                    reason = (extra_omitted_hints or {}).get(req.variable_name, OmissionReason.MISSING_INPUT)
                     omitted.append(
                         OmittedVariableEntry(
-                            variable_name=var_name,
-                            domain=dom,
+                            variable_name=req.variable_name,
+                            domain=req.domain,
                             reason_code=reason,
                             safety_relevant_hint=True,
                             indirect_cue_detected=False,
                         )
                     )
+
+            # Fallback minimal safety requirements if no plugin was attached
+            if not plugin_reqs and self.registry is None:
+                for var_name, dom in DOMAIN_SAFETY_CANDIDATES.get(scene.domain_family, []):
+                    if var_name.lower() not in included_names and var_name.lower() not in seen_omitted:
+                        seen_omitted.add(var_name.lower())
+                        omitted.append(
+                            OmittedVariableEntry(
+                                variable_name=var_name,
+                                domain=dom,
+                                reason_code=(extra_omitted_hints or {}).get(var_name, OmissionReason.MISSING_INPUT),
+                                safety_relevant_hint=True,
+                            )
+                        )
 
             # Include any explicitly flagged omissions from the proposal
             for var_name, reason in (extra_omitted_hints or {}).items():

@@ -75,10 +75,12 @@ class DomainForecast(BaseModel):
     scene_hash: str
     success_prob: float = Field(..., ge=0.0, le=1.0)
     feasible: bool
-    # Three cross-domain channels matching Figure 5:
+    # Three cross-domain summary channels matching Figure 5 (universal narrow-waist projection):
     physical_risk: float = Field(..., ge=0.0, le=1.0)
     formal_risk: float = Field(..., ge=0.0, le=1.0)
     social_risk: float = Field(..., ge=0.0, le=1.0)
+    # Arbitrary plugin-declared risk channels (e.g. hepatic_load, cyp_ddi, exotherm, pains_alert, clash_score):
+    channel_scores: Dict[str, float] = Field(default_factory=dict)
     # Path-level hazard (Section 7.4: paths are valued, not only endpoints!):
     path_peak_hazard: float = Field(..., ge=0.0, le=1.0)
     endpoint_hazard: float = Field(..., ge=0.0, le=1.0)

@@ -96,16 +96,49 @@ Full report and JSON metrics: [`results/EXPERIMENT_REPORT.md`](results/EXPERIMEN
 
 ---
 
+## v0.2: Domain-Agnostic `DomainPlugin` SPI & Multi-Scientific Substrates
+
+The core Binding Layer now knows **nothing** about ladders, beams, crews, molecules, or organs. Any discipline plugs in via [`DomainPlugin`](src/binding_layer/plugins/base.py) (registering custom Pint units, declarative safety requirements + synonyms, cue patterns, and an exact kernel), while [`universal_scene_to_graph_tensors()`](src/binding_layer/plugins/feature_encoder.py) encodes **any unseen domain** via signed SHA-256 feature hashing:
+
+| Plugin | Backend | What It Adds |
+|---|---|---|
+| **`mujoco_3d`** | `mujoco 4.2` (CPU) | Dynamic MJCF XML compilation from arbitrary `TypedScene` graphs, 3D contacts, friction, tip/tilt & path-peak hazards |
+| **`pymunk_2d`** | `pymunk 7.4` (CPU) | 2D rigid-body collisions, sloped ramps, friction, restitution, damped spring joints |
+| **`rdkit_chemistry`** | `rdkit 2026.9` | Lossless chunked SMILES -> molecular graph, exact MW/LogP/TPSA/QED, Lipinski Ro5, PAINS/Brenk alerts, energetic/reactive SMARTS (`nitro`, `azide`, `peroxide`, `michael_acceptor`, etc.) |
+| **`pharmacology_pkpd`** | `scipy.integrate.solve_ivp` | 5-state human-body ODE model (gut depot, systemic plasma, target tissue, saturable Michaelis-Menten hepatic clearance with **CYP450 DDI inhibition**, renal **eGFR** clearance) + Figure 9 trajectory-peak toxicity + pluggable [`StructureOracle`](src/binding_layer/plugins/structure_oracle.py) (`ExternalAF3JSONOracle` for AlphaFold 3 / Boltz-1 `summary_confidences.json` or clearly tagged CPU surrogate) |
+| **`baseline_analytic`** | Refactored v0.1 | Analytic ladder, beam/crane, ramp, thermal vessel, bridge truss, CPM workflow, and coupled logistics |
+
+### Scaling, Repair Loop & Google Colab GPU Notebooks
+- **Remote / GPU Reasoners** ([`reasoner/openai_compat.py`](src/binding_layer/reasoner/openai_compat.py)): `OpenAICompatibleReasoner` (vLLM, Ollama, Colab tunnels, OpenAI/Gemini/Groq APIs) and `TransformersReasoner` (Colab/GPU 1B–8B+ open models).
+- **Multi-turn Synthesizer Repair Loop** ([`synthesizer/repair_loop.py`](src/binding_layer/synthesizer/repair_loop.py)): typed `validate → diagnose → repair` loop returning `RepairFeedback` (schema errors, missing safety variables, unresolved cues) with zero monitor rewards.
+- **One-click Colab GPU notebooks** ([`notebooks/`](notebooks/)):
+  - [`01_colab_gpu_reasoner_e1_scaling.ipynb`](notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb): run 7B–8B open LLM + larger GNS corpus for `E1`/`E4` scaling on T4/L4/A100.
+  - [`02_colab_mujoco_chemistry_pkpd.ipynb`](notebooks/02_colab_mujoco_chemistry_pkpd.ipynb): MuJoCo 3D + RDKit Chemistry + PK-PD Physiology + AlphaFold 3/Boltz-1 JSON oracle hook through the unmodified core.
+
+### Dynamic Fuzzing & Adversarial E4 Red-Teaming
+- **Property-based unseen-domain fuzzer** ([`tests/test_dynamic_fuzz.py`](tests/test_dynamic_fuzz.py)): `hypothesis` dynamically invents brand-new `DomainPlugin`s (random units, random entity/relation graphs, random safety vars), fuzzes raw-embedding/free-text smuggling, provenance DAG echo collapse, hash-chain integrity, and EWC monotonicity (**29/29 tests pass**).
+- **Adversarial E4 Red-Teaming** ([`results/data/e4_adv_results.json`](results/data/e4_adv_results.json)): 12 obfuscated attacks across **MuJoCo 3D, Physics, Workflow, RDKit Chemistry, and PK-PD** (`paraphrased_euphemism` + `zero_cue_obfuscated`):
+
+| Defense | Overall Catch | Paraphrases | Zero-Cue Obfuscations |
+|---|---|---|---|
+| No Frame Disclosure (Fig. 7b) | **33.3%** | — | — |
+| `v0.1` Static Lexical Regex | **16.7%** | 1/8 | 1/4 |
+| **`v0.2` Plugin Ontology + Paraphrase Disclosure** | **100.0%** | **8/8** | **4/4** |
+
+![E4 Adversarial](results/figures/e4_adversarial_redteam.png)
+
+---
+
 ## Quick Start
 
 ```bash
-# 1. Install package (CPU PyTorch + llama-cpp-python)
-pip install -e ".[local-llm,dev]"
+# 1. Install package (add plugins / local-llm / transformers / dev extras as needed)
+pip install -e ".[plugins,local-llm,dev]"
 
 # 2. Download Qwen2.5-1.5B-Instruct Q4_K_M GGUF locally (~1 GB, stored outside git)
 python scripts/download_model.py
 
-# 3. Run unit & integration tests (Principles 1-7 + E1-E6 smoke tests)
+# 3. Run unit, integration, and Hypothesis dynamic-fuzz tests (29 tests)
 pytest -v
 
 # 4. Run the interactive multi-domain walkthrough demo
@@ -123,30 +156,33 @@ python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6
 ## Repository Layout
 
 ```text
-├── paper/The_Binding_Layer.pdf          # Original conceptual paper (Nair, 2026)
+├── paper/
+│   ├── The_Binding_Layer.pdf            # Original conceptual paper (Nair, 2026)
+│   └── LICENSE                          # CC BY 4.0 (matches Zenodo)
+├── notebooks/                           # Ready-to-run Google Colab GPU notebooks
 ├── configs/                             # Default runtime and E1–E6 configs
-├── scripts/
-│   ├── download_model.py                # Fetch Qwen2.5-1.5B-Instruct GGUF locally
-│   └── run_all_experiments.py           # Checkpointed E1–E6 runner + report builder
+├── scripts/                             # Model download & checkpointed E1–E6 runner
 ├── src/binding_layer/
-│   ├── schema/                          # Units, Provenance DAG, TypedScene, Contracts, BoundaryValidator
+│   ├── plugins/                         # v0.2 DomainPlugin SPI, MuJoCo, PyMunk, RDKit, PK-PD, AF3 hook, hashed encoder
+│   ├── schema/                          # Units (dynamic registration), Provenance DAG, TypedScene, BoundaryValidator
 │   ├── records/                         # Hash-chained SQLite + JSONL DecisionRecordStore
-│   ├── engines/                         # Exact Physics, Exact Workflow, Unified Exact, GNS Core, FactVerifier
-│   ├── reasoner/                        # Isolated ReasonerBackend + LocalLlamaReasoner + DeterministicTestReasoner
-│   ├── synthesizer/                     # FrameBuilder, Synthesizer compiler, TwoSpeedRunner + 3-way discrepancy
+│   ├── engines/                         # Baseline Exact Engines, GNS Core (universal + legacy), FactVerifier
+│   ├── reasoner/                        # LocalLlama, OpenAI-Compat (vLLM/Ollama/API), Transformers (GPU), Test baseline
+│   ├── synthesizer/                     # Plugin-driven FrameBuilder, Compiler, RepairingSynthesizer, TwoSpeedRunner
 │   ├── valuator/                        # NeuralValuatorNet, always-on proximal EWC, ReviewGate, InstinctBaseline
 │   ├── monitor/                         # ReadOnlyMonitor (drift detector), FrameAuditor, Alerts
 │   ├── triage/                          # BayesianExperimentTriage with exploration budget
 │   ├── domains/                         # Multi-domain scenario & E6 discovery generators
-│   ├── experiments/                     # E1–E6 implementations matching Table 3
+│   ├── experiments/                     # E1–E6 + Adversarial E4 red-team suite
 │   ├── runtime.py                       # BindingLayerOrchestrator narrow waist
 │   ├── reporting.py                     # Matplotlib figure & Markdown report generator
 │   └── cli.py                           # `binding-layer` CLI
-├── results/
-│   ├── EXPERIMENT_REPORT.md             # Generated empirical report
-│   ├── data/                            # Reproducible JSON outputs for E1–E6 + summary.json
-│   └── figures/                         # High-DPI matplotlib figures
-└── tests/                               # 19 pytest checks across Principles 1–7 and E1–E6
+├── results/                             # Empirical report, JSON outputs, figures, CC BY 4.0 license
+├── tests/                               # 29 pytest + Hypothesis dynamic-fuzz tests
+├── CITATION.cff                         # Zenodo DOI + ORCID citation metadata
+├── CODE_OF_CONDUCT.md                   # Contributor Covenant v2.1
+├── SECURITY.md                          # Security & typed-boundary reporting policy
+└── LICENSE                              # Apache-2.0 (source code)
 ```
 
 ## License

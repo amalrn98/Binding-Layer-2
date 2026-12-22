@@ -51,6 +51,7 @@ class RuntimeConfig:
     ewc_lambda: float = 50.0
     gns_hidden_dim: int = 64
     gns_num_layers: int = 3
+    gns_encoder_mode: str = "universal"   # "universal" (domain-agnostic hashed!) | "legacy"
     discrepancy_threshold_abs: float = 0.22
     discrepancy_threshold_rel: float = 0.25
     db_path: Optional[str] = None
@@ -58,23 +59,39 @@ class RuntimeConfig:
     pretrain_valuator_epochs: int = 220
 
 
-class BindingLayerOrchestrator:
-    """Single narrow-waist orchestrator enforcing Principles 1–7 architecturally."""
+class _PluginExactDispatcher:
+    """Thin adapter exposing any PluginRegistry through the `simulate(scene)` interface."""
 
-    def __init__(self, reasoner: ReasonerBackend, config: RuntimeConfig | None = None) -> None:
+    def __init__(self, registry) -> None:
+        self.registry = registry
+
+    def simulate(self, scene):
+        plugin = self.registry.resolve(scene)
+        return plugin.simulate_exact(scene)
+
+
+class BindingLayerOrchestrator:
+    """Single narrow-waist orchestrator enforcing Principles 1–7 across ANY registered DomainPlugin."""
+
+    def __init__(self, reasoner: ReasonerBackend, config: RuntimeConfig | None = None, registry=None) -> None:
+        from binding_layer.plugins import default_plugin_registry
+        from binding_layer.synthesizer.frame_builder import FrameBuilder
+
         self.config = config or RuntimeConfig()
+        self.registry = registry if registry is not None else default_plugin_registry()
         self.reasoner = reasoner
         self.validator = BoundaryValidator()
-        self.synthesizer = Synthesizer(validator=self.validator)
+        self.synthesizer = Synthesizer(validator=self.validator, frame_builder=FrameBuilder(registry=self.registry))
         self.fast_core = GNSImaginationCore(
             hidden_dim=self.config.gns_hidden_dim,
             num_layers=self.config.gns_num_layers,
             seed=self.config.seed,
+            encoder_mode=self.config.gns_encoder_mode,
         )
-        self.exact_sim = UnifiedExactSimulator()
+        self.exact_sim = _PluginExactDispatcher(self.registry)
         self.two_speed = TwoSpeedRunner(
             fast_core=self.fast_core,
-            exact_sim=self.exact_sim,
+            exact_sim=self.exact_sim,  # type: ignore[arg-type]
             discrepancy_threshold_abs=self.config.discrepancy_threshold_abs,
             discrepancy_threshold_rel=self.config.discrepancy_threshold_rel,
         )

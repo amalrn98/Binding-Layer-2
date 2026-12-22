@@ -249,10 +249,16 @@ class GNSImaginationCore(SimulationEngine):
         replay_capacity: int = 2048,
         mc_samples: int = 5,
         seed: int = 42,
+        encoder_mode: str = "legacy",
     ) -> None:
         torch.manual_seed(seed)
         self._rng = np.random.default_rng(seed)
-        self.model = GNSModule(hidden_dim=hidden_dim, num_layers=num_layers, dropout=0.12)
+        self.encoder_mode = encoder_mode
+        if encoder_mode == "universal":
+            self.node_dim, self.edge_dim = 32, 16
+        else:
+            self.node_dim, self.edge_dim = NODE_DIM, EDGE_DIM
+        self.model = GNSModule(node_dim=self.node_dim, edge_dim=self.edge_dim, hidden_dim=hidden_dim, num_layers=num_layers, dropout=0.12)
         self.optimizer = torch.optim.AdamW(self.model.parameters(), lr=lr, weight_decay=1e-4)
         self.replay: Deque[Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = deque(maxlen=replay_capacity)
         self.mc_samples = mc_samples
@@ -261,9 +267,16 @@ class GNSImaginationCore(SimulationEngine):
         self.last_loss: Optional[float] = None
         self.learned_facts: Dict[str, Tuple[float, OriginClass, str]] = {}
 
+    def _encode(self, scene: TypedScene) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        if self.encoder_mode == "universal":
+            from binding_layer.plugins.feature_encoder import universal_scene_to_graph_tensors
+
+            return universal_scene_to_graph_tensors(scene, node_dim=self.node_dim, edge_dim=self.edge_dim)
+        return scene_to_graph_tensors(scene)
+
     def fit_dataset(self, pairs: List[Tuple[TypedScene, DomainForecast]], epochs: int = 30) -> List[float]:
         """Train the unified GNS core across multi-domain `(TypedScene, DomainForecast)` pairs."""
-        encoded = [(*scene_to_graph_tensors(sc), forecast_to_target_tensor(fc)) for sc, fc in pairs]
+        encoded = [(*self._encode(sc), forecast_to_target_tensor(fc)) for sc, fc in pairs]
         for item in encoded:
             self.replay.append(item)
 
@@ -290,7 +303,7 @@ class GNSImaginationCore(SimulationEngine):
 
     def online_update(self, scene: TypedScene, target: DomainForecast, replay_batch: int = 8, steps: int = 3) -> float:
         """Continual learning update from a new measured/exact observation with replay (no resets!)."""
-        item = (*scene_to_graph_tensors(scene), forecast_to_target_tensor(target))
+        item = (*self._encode(scene), forecast_to_target_tensor(target))
         self.replay.append(item)
 
         self.model.train()
@@ -321,7 +334,7 @@ class GNSImaginationCore(SimulationEngine):
 
     def simulate(self, scene: TypedScene) -> DomainForecast:
         t0 = time.perf_counter()
-        x, ei, ea = scene_to_graph_tensors(scene)
+        x, ei, ea = self._encode(scene)
 
         # MC-dropout uncertainty estimate (cheap forward passes)
         self.model.train()
