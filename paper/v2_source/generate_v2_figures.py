@@ -18,30 +18,33 @@ import matplotlib.pyplot as plt
 
 from binding_layer.plugins import default_plugin_registry, make_pkpd_dosing_scene
 
-# Powder palette matching V1 aesthetic (powder blue, powder green, powder gray)
-PB_LIGHT = "#E3EEF5"
-PB_MID = "#93B7CE"
-PB_DARK = "#3F6C8C"
+# Understated academic powder palette matching V1 (Caladea + delicate tints)
+PB_LIGHT = "#EBF1F6"
+PB_MID = "#9BB4C7"
+PB_DARK = "#5C7F99"
 
-PG_LIGHT = "#E4F0E9"
-PG_MID = "#8FB9A2"
-PG_DARK = "#3E7059"
+PG_LIGHT = "#ECF3EF"
+PG_MID = "#9FBBA9"
+PG_DARK = "#5E826E"
 
-PY_LIGHT = "#ECEFF2"
-PY_MID = "#AEB8C2"
-PY_DARK = "#596570"
-INK = "#24303A"
+PY_LIGHT = "#F2F4F6"
+PY_MID = "#C2C9CF"
+PY_DARK = "#6F7982"
+INK = "#1E2429"
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["Bitstream Charter", "Liberation Serif", "DejaVu Serif"],
-    "font.size": 9.5,
-    "axes.edgecolor": "#B8C2CC",
-    "axes.linewidth": 0.8,
+    "font.serif": ["Caladea", "Bitstream Charter", "Liberation Serif", "DejaVu Serif"],
+    "font.size": 9.0,
+    "axes.edgecolor": "#B8C2CA",
+    "axes.linewidth": 0.65,
     "text.color": INK,
     "axes.labelcolor": INK,
     "xtick.color": INK,
     "ytick.color": INK,
+    "axes.titleweight": "regular",
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
 })
 
 DATA = Path("results/data")
@@ -52,7 +55,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 def _clean(ax: plt.Axes, grid_axis: str = "y") -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.grid(axis=grid_axis, linestyle="--", linewidth=0.6, color="#D3DBE2", alpha=0.8)
+    ax.grid(axis=grid_axis, linestyle="-", linewidth=0.45, color="#E5EAEE", alpha=0.95)
     ax.set_axisbelow(True)
 
 
