@@ -1,12 +1,12 @@
 # The Binding Layer (`v0.2.0`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25006229.svg)](https://doi.org/10.5281/zenodo.25006229)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25524881.svg)](https://doi.org/10.5281/zenodo.25524881)
 [![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-blue.svg)](LICENSE)
 [![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
 [![Colab: E1/E4 GPU Scaling](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb)
 [![Colab: Multi-Scientific Plugins](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/02_colab_mujoco_chemistry_pkpd.ipynb)
 
-Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)** ([record page](https://zenodo.org/records/25006229)), repository **[`amalrn98/Binding-Layer-2`](https://github.com/amalrn98/Binding-Layer-2)**, with V1 bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf) and the **V2 empirical & architectural paper** (22 December 2026, 16 figures) at **[`paper/The_Binding_Layer_V2.pdf`](paper/The_Binding_Layer_V2.pdf)**.
+Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25524881](https://doi.org/10.5281/zenodo.25524881)** ([record page](https://zenodo.org/records/25524881)), repository **[`amalrn98/Binding-Layer-2`](https://github.com/amalrn98/Binding-Layer-2)**, with V1 bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf) and the **V2 empirical & architectural paper** (22 December 2026, 16 figures) at **[`paper/The_Binding_Layer_V2.pdf`](paper/The_Binding_Layer_V2.pdf)**.
 
 > **Division of responsibility, not hierarchy.** The Reasoner remains the first point of contact; the **Binding Layer** forms a domain-agnostic, typed, logged narrow waist through which every scene, forecast, frame disclosure, and valuation passes. Any scientific or operational substrate plugs in via `DomainPlugin` (MuJoCo 3D, PyMunk 2D, RDKit Chemistry, PK-PD ODE Pharmacology + AlphaFold 3/Boltz hook, or custom unseen domains). Values live in a learned neural **Valuator (`V`)** with **Elastic Weight Consolidation (EWC) always on**, anchored behind a versioned **Review Gate** with rollback, while a strictly **read-only Monitor** inspects only the separated `DecisionRecord` stream.
 
@@ -206,7 +206,7 @@ python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6
 ## License
 
 - **Source code (`src/`, `scripts/`, `tests/`, `configs/`):** Licensed under the [**Apache License 2.0**](LICENSE).
-- **Preprint paper (`paper/`):** Licensed under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](paper/LICENSE), matching the published Zenodo record ([`10.5281/zenodo.25006229`](https://doi.org/10.5281/zenodo.25006229)).
+- **Preprint paper (`paper/`):** Licensed under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](paper/LICENSE), matching the published Zenodo record ([`10.5281/zenodo.25524881`](https://doi.org/10.5281/zenodo.25524881)).
 - **Empirical report, datasets, and figures (`results/`):** Licensed under [**CC BY 4.0**](results/LICENSE).
 
 ## Community & Security
@@ -218,7 +218,7 @@ python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6
 
 Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff) (supported directly by GitHub's *Cite this repository* button).
 
-> Amal Nair (2026). *The Binding Layer: Alignment at the Interface Between Language Models and World Models.* Zenodo. [https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229) (ORCID: [`0009-0004-3136-3127`](https://orcid.org/0009-0004-3136-3127))
+> Amal Nair (2026). *The Binding Layer: Alignment at the Interface Between Language Models and World Models.* Zenodo. [https://doi.org/10.5281/zenodo.25524881](https://doi.org/10.5281/zenodo.25524881) (ORCID: [`0009-0004-3136-3127`](https://orcid.org/0009-0004-3136-3127))
 
 ```bibtex
 @article{nair2026bindinglayer,
@@ -227,8 +227,8 @@ Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25006229},
-  url       = {https://doi.org/10.5281/zenodo.25006229},
+  doi       = {10.5281/zenodo.25524881},
+  url       = {https://doi.org/10.5281/zenodo.25524881},
   note      = {Preprint, CC-BY-4.0}
 }
 ```

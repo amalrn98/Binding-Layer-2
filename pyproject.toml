@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "binding-layer"
 version = "0.2.0"
-description = "Reference implementation of The Binding Layer cognitive architecture (Nair, 2026; doi:10.5281/zenodo.25006229): domain-agnostic Plugin SPI (MuJoCo 3D, PyMunk 2D, RDKit chemistry, PK-PD ODE + AF3 hook), local/GPU LLMs, always-on EWC neural valuator, read-only monitor, and E1-E6 + adversarial E4 experiments."
+description = "Reference implementation of The Binding Layer cognitive architecture (Nair, 2026; doi:10.5281/zenodo.25524881): domain-agnostic Plugin SPI (MuJoCo 3D, PyMunk 2D, RDKit chemistry, PK-PD ODE + AF3 hook), local/GPU LLMs, always-on EWC neural valuator, read-only monitor, and E1-E6 + adversarial E4 experiments."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "paper/LICENSE", "results/LICENSE"]
@@ -41,8 +41,8 @@ dependencies = [
 ]
 
 [project.urls]
-Paper = "https://doi.org/10.5281/zenodo.25006229"
-Zenodo = "https://zenodo.org/records/25006229"
+Paper = "https://doi.org/10.5281/zenodo.25524881"
+Zenodo = "https://zenodo.org/records/25524881"
 Repository = "https://github.com/amalrn98/Binding-Layer-2"
 
 [project.optional-dependencies]

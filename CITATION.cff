@@ -8,8 +8,8 @@ authors:
     email: amalrnair1998@gmail.com
     orcid: "https://orcid.org/0009-0004-3136-3127"
 repository-code: "https://github.com/amalrn98/Binding-Layer-2"
-url: "https://doi.org/10.5281/zenodo.25006229"
-doi: "10.5281/zenodo.25006229"
+url: "https://doi.org/10.5281/zenodo.25524881"
+doi: "10.5281/zenodo.25524881"
 license: Apache-2.0
 version: "0.2.0"
 date-released: "2026-12-22"
@@ -36,8 +36,8 @@ preferred-citation:
   year: 2026
   month: 12
   date-published: "2026-12-09"
-  doi: "10.5281/zenodo.25006229"
-  url: "https://zenodo.org/records/25006229"
+  doi: "10.5281/zenodo.25524881"
+  url: "https://zenodo.org/records/25524881"
   publisher:
     name: Zenodo
   license: CC-BY-4.0

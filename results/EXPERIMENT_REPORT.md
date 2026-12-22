@@ -1,7 +1,7 @@
 # Experimental Report: *The Binding Layer* (E1–E6 + Adversarial E4)
 
 Reproducible empirical evaluation of the cognitive architecture proposed by **Amal Nair (2026)** —
-preprint: [https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229) |
+preprint: [https://doi.org/10.5281/zenodo.25524881](https://doi.org/10.5281/zenodo.25524881) |
 repository: [https://github.com/amalrn98/Binding-Layer-2](https://github.com/amalrn98/Binding-Layer-2) —
 following the falsifiable predictions and refutation conditions in **Table 3**.
 
