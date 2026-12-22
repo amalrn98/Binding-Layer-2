@@ -1,6 +1,10 @@
 # The Binding Layer
 
-Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — full paper included at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25006229.svg)](https://doi.org/10.5281/zenodo.25006229)
+[![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-blue.svg)](LICENSE)
+[![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
+
+Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)** ([record page](https://zenodo.org/records/25006229)) and bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf).
 
 > **Division of responsibility, not hierarchy.** The Reasoner remains the first point of contact; the **Binding Layer** forms a typed, logged narrow waist through which every scene, forecast, frame disclosure, and valuation passes. Values live in a learned neural **Valuator (`V`)** with **Elastic Weight Consolidation (EWC) always on**, anchored behind a versioned **Review Gate** with rollback, while a strictly **read-only Monitor** inspects only the separated `DecisionRecord` stream.
 
@@ -145,6 +149,32 @@ python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6
 └── tests/                               # 19 pytest checks across Principles 1–7 and E1–E6
 ```
 
+## License
+
+- **Source code (`src/`, `scripts/`, `tests/`, `configs/`):** Licensed under the [**Apache License 2.0**](LICENSE).
+- **Preprint paper (`paper/`):** Licensed under [**Creative Commons Attribution 4.0 International (CC BY 4.0)**](paper/LICENSE), matching the published Zenodo record ([`10.5281/zenodo.25006229`](https://doi.org/10.5281/zenodo.25006229)).
+- **Empirical report, datasets, and figures (`results/`):** Licensed under [**CC BY 4.0**](results/LICENSE).
+
+## Community & Security
+
+- Please review our [Code of Conduct](CODE_OF_CONDUCT.md) before contributing.
+- To report a security vulnerability or typed-boundary bypass privately, see [Security Policy](SECURITY.md).
+
 ## Citation
 
-> Amal Nair (2026). *The Binding Layer: Alignment at the Interface Between Language Models and World Models.* (`paper/The_Binding_Layer.pdf`)
+Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff) (supported directly by GitHub's *Cite this repository* button).
+
+> Amal Nair (2026). *The Binding Layer: Alignment at the Interface Between Language Models and World Models.* Zenodo. [https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229) (ORCID: [`0009-0004-3136-3127`](https://orcid.org/0009-0004-3136-3127))
+
+```bibtex
+@article{nair2026bindinglayer,
+  author    = {Nair, Amal},
+  title     = {The Binding Layer: Alignment at the Interface Between Language Models and World Models},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25006229},
+  url       = {https://doi.org/10.5281/zenodo.25006229},
+  note      = {Preprint, CC-BY-4.0}
+}
+```

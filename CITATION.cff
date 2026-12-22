@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "The Binding Layer: Alignment at the Interface Between Language Models and World Models"
+message: "If you use this software or reference the architecture, please cite the Zenodo preprint below."
+type: software
+authors:
+  - family-names: Nair
+    given-names: Amal
+    email: amalrnair1998@gmail.com
+    orcid: "https://orcid.org/0009-0004-3136-3127"
+repository-code: "https://github.com/amalrn98/Binding-Layer_private"
+url: "https://doi.org/10.5281/zenodo.25006229"
+doi: "10.5281/zenodo.25006229"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-22"
+keywords:
+  - cognitive-architecture
+  - ai-alignment
+  - world-models
+  - binding-layer
+  - continual-learning
+  - monitorability
+  - value-drift
+  - intuition
+  - frame-construction
+  - graph-neural-networks
+  - elastic-weight-consolidation
+preferred-citation:
+  type: article
+  title: "The Binding Layer: Alignment at the Interface Between Language Models and World Models"
+  authors:
+    - family-names: Nair
+      given-names: Amal
+      email: amalrnair1998@gmail.com
+      orcid: "https://orcid.org/0009-0004-3136-3127"
+  year: 2026
+  month: 12
+  date-published: "2026-12-09"
+  doi: "10.5281/zenodo.25006229"
+  url: "https://zenodo.org/records/25006229"
+  publisher:
+    name: Zenodo
+  license: CC-BY-4.0
