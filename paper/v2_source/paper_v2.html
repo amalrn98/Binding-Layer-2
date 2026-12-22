@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Binding Layer V2: From Conceptual Blueprint to Domain-Agnostic Reference Implementation</title>
+<style>
+  :root {
+    --pb-light: #E3EEF5;
+    --pb-mid: #93B7CE;
+    --pb-dark: #3F6C8C;
+    --pg-light: #E4F0E9;
+    --pg-mid: #8FB9A2;
+    --pg-dark: #3E7059;
+    --py-light: #ECEFF2;
+    --py-mid: #AEB8C2;
+    --py-dark: #596570;
+    --ink: #24303A;
+    --muted: #52606C;
+    --rule: #CBD4DC;
+  }
+
+  @page {
+    size: letter;
+    margin: 0.58in 0.62in 0.68in 0.62in;
+    @top-left {
+      content: "The Binding Layer V2";
+      font-family: "Bitstream Charter", "Liberation Serif", Georgia, serif;
+      font-size: 7.5pt;
+      color: #6B7885;
+      border-bottom: 0.6pt solid #D3DBE2;
+      padding-bottom: 3pt;
+      width: 100%;
+    }
+    @top-right {
+      content: "Empirical & Architectural Report (2026)";
+      font-family: "Bitstream Charter", "Liberation Serif", Georgia, serif;
+      font-size: 7.5pt;
+      color: #6B7885;
+      border-bottom: 0.6pt solid #D3DBE2;
+      padding-bottom: 3pt;
+    }
+    @bottom-left {
+      content: "Amal Nair  |  CC BY 4.0  |  Code: Apache-2.0";
+      font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+      font-size: 7pt;
+      color: #6B7885;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+      font-size: 7pt;
+      color: #52606C;
+    }
+  }
+
+  @page :first {
+    margin-top: 0.52in;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Bitstream Charter", "Liberation Serif", Georgia, serif;
+    font-size: 9.35pt;
+    line-height: 1.44;
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Title Banner */
+  .title-block {
+    background: linear-gradient(180deg, var(--pb-light) 0%, #F4F8FB 100%);
+    border: 1.2pt solid var(--pb-mid);
+    border-top: 4pt solid var(--pb-dark);
+    border-radius: 5pt;
+    padding: 18pt 20pt 14pt 20pt;
+    margin-bottom: 13pt;
+  }
+
+  .kicker {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pb-dark);
+    margin-bottom: 6pt;
+  }
+
+  h1.paper-title {
+    font-size: 19pt;
+    line-height: 1.18;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 6pt 0;
+  }
+
+  .subtitle {
+    font-size: 11pt;
+    line-height: 1.3;
+    color: var(--py-dark);
+    font-style: italic;
+    margin: 0 0 11pt 0;
+  }
+
+  .author-row {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 8.2pt;
+    color: var(--ink);
+    border-top: 0.7pt solid var(--pb-mid);
+    padding-top: 7pt;
+    line-height: 1.5;
+  }
+
+  .meta-strip {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6pt 0;
+    margin: 0 -6pt 12pt -6pt;
+  }
+
+  .meta-pill {
+    display: table-cell;
+    width: 25%;
+    background: var(--py-light);
+    border: 0.7pt solid var(--rule);
+    border-radius: 4pt;
+    padding: 5pt 8pt;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.3pt;
+    color: var(--py-dark);
+    vertical-align: top;
+  }
+
+  .meta-pill strong {
+    display: block;
+    color: var(--ink);
+    font-size: 8.3pt;
+    margin-top: 1pt;
+  }
+
+  /* Abstract */
+  .abstract-box {
+    background: var(--pg-light);
+    border: 0.9pt solid var(--pg-mid);
+    border-left: 3.5pt solid var(--pg-dark);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin-bottom: 13pt;
+    break-inside: avoid;
+  }
+
+  .abstract-box h2 {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 8.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pg-dark);
+    margin: 0 0 4pt 0;
+    border: none;
+    padding: 0;
+  }
+
+  .abstract-box p {
+    margin: 0 0 5pt 0;
+    font-size: 9pt;
+    line-height: 1.42;
+  }
+
+  .abstract-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* At-a-glance scorecard */
+  .score-grid {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 6pt 0;
+    margin: 8pt -6pt 14pt -6pt;
+    break-inside: avoid;
+  }
+
+  .score-card {
+    display: table-cell;
+    width: 25%;
+    border-radius: 4pt;
+    padding: 8pt 9pt;
+    text-align: center;
+    vertical-align: top;
+  }
+
+  .score-card.blue { background: var(--pb-light); border: 0.8pt solid var(--pb-mid); }
+  .score-card.green { background: var(--pg-light); border: 0.8pt solid var(--pg-mid); }
+  .score-card.gray { background: var(--py-light); border: 0.8pt solid var(--py-mid); }
+
+  .score-val {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .score-card.blue .score-val { color: var(--pb-dark); }
+  .score-card.green .score-val { color: var(--pg-dark); }
+  .score-card.gray .score-val { color: var(--py-dark); }
+
+  .score-lbl {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.2pt;
+    color: var(--ink);
+    margin-top: 3pt;
+    line-height: 1.25;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 12.6pt;
+    font-weight: 700;
+    color: var(--pb-dark);
+    border-bottom: 1.2pt solid var(--pb-mid);
+    padding-bottom: 2.5pt;
+    margin: 15pt 0 6pt 0;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10.3pt;
+    font-weight: 700;
+    color: var(--pg-dark);
+    margin: 10pt 0 4pt 0;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 6pt 0;
+  }
+
+  ul, ol {
+    margin: 3pt 0 7pt 0;
+    padding-left: 17pt;
+  }
+
+  li {
+    margin-bottom: 3pt;
+  }
+
+  code {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7.9pt;
+    background: var(--py-light);
+    color: var(--ink);
+    padding: 0.6pt 2.6pt;
+    border-radius: 2.2pt;
+    border: 0.4pt solid #DCE2E8;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    border-radius: 4pt;
+    padding: 7.5pt 11pt;
+    margin: 8pt 0 9pt 0;
+    font-size: 8.85pt;
+    line-height: 1.38;
+    break-inside: avoid;
+  }
+
+  .callout.plain {
+    background: var(--pb-light);
+    border-left: 3pt solid var(--pb-dark);
+  }
+
+  .callout.example {
+    background: var(--pg-light);
+    border-left: 3pt solid var(--pg-dark);
+  }
+
+  .callout.caveat {
+    background: var(--py-light);
+    border-left: 3pt solid var(--py-dark);
+  }
+
+  .callout-title {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.6pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5pt;
+  }
+  .callout.plain .callout-title { color: var(--pb-dark); }
+  .callout.example .callout-title { color: var(--pg-dark); }
+  .callout.caveat .callout-title { color: var(--py-dark); }
+
+  /* Equations */
+  .eq-box {
+    background: #F6F8FA;
+    border: 0.7pt solid var(--rule);
+    border-radius: 3.5pt;
+    padding: 6.5pt 12pt;
+    margin: 7pt 0 8pt 0;
+    font-family: "Bitstream Charter", "Liberation Serif", Georgia, serif;
+    font-size: 9.8pt;
+    text-align: center;
+    color: var(--ink);
+    break-inside: avoid;
+  }
+
+  .eq-box span.eq-num {
+    float: right;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.6pt;
+    color: var(--muted);
+    margin-top: 1pt;
+  }
+
+  /* Tables (booktabs inspired) */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 9pt 0;
+    font-size: 8.15pt;
+    line-height: 1.32;
+    break-inside: avoid;
+  }
+
+  table.data thead th {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.45pt;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--pb-light);
+    border-top: 1.4pt solid var(--pb-dark);
+    border-bottom: 0.9pt solid var(--pb-dark);
+    padding: 4.5pt 5.5pt;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  table.data tbody td {
+    padding: 3.8pt 5.5pt;
+    border-bottom: 0.45pt solid #D9E0E6;
+    vertical-align: top;
+  }
+
+  table.data tbody tr:nth-child(even) {
+    background: #F8FAFB;
+  }
+
+  table.data tbody tr:last-child td {
+    border-bottom: 1.2pt solid var(--py-dark);
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 6.7pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 1.2pt 4.5pt;
+    border-radius: 3pt;
+    white-space: nowrap;
+  }
+  .badge.sup { background: var(--pg-light); color: var(--pg-dark); border: 0.6pt solid var(--pg-mid); }
+  .badge.part { background: var(--pb-light); color: var(--pb-dark); border: 0.6pt solid var(--pb-mid); }
+  .badge.ref { background: var(--py-light); color: var(--py-dark); border: 0.6pt solid var(--py-dark); }
+
+  /* Figures */
+  figure {
+    margin: 9pt 0 11pt 0;
+    padding: 7pt 9pt 6pt 9pt;
+    border: 0.75pt solid var(--rule);
+    border-radius: 4.5pt;
+    background: #FFFFFF;
+    break-inside: avoid;
+  }
+
+  figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.7pt;
+    line-height: 1.34;
+    color: var(--muted);
+    margin-top: 5pt;
+    border-top: 0.5pt solid #E3E8EC;
+    padding-top: 4pt;
+  }
+
+  figcaption strong {
+    color: var(--ink);
+  }
+
+  /* Two-column micro layout for TOC / compact lists */
+  .two-col {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 10pt 0;
+    margin: 4pt -10pt 6pt -10pt;
+  }
+  .two-col > div {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+  }
+
+  .toc-box {
+    background: #F6F8FA;
+    border: 0.7pt solid var(--rule);
+    border-radius: 4pt;
+    padding: 7pt 12pt;
+    margin: 6pt 0 11pt 0;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.7pt;
+    color: var(--ink);
+    break-inside: avoid;
+  }
+  .toc-box strong.toc-head {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 7.2pt;
+    color: var(--pb-dark);
+    margin-bottom: 3pt;
+  }
+  .toc-box ol {
+    margin: 0;
+    padding-left: 14pt;
+    line-height: 1.48;
+  }
+
+  /* Code block */
+  pre.code-box {
+    font-family: "DejaVu Sans Mono", monospace;
+    font-size: 7.2pt;
+    line-height: 1.38;
+    background: var(--py-light);
+    border: 0.7pt solid var(--py-mid);
+    border-radius: 3.5pt;
+    padding: 7pt 9pt;
+    margin: 6pt 0 8pt 0;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  /* References */
+  ol.refs {
+    font-size: 7.8pt;
+    line-height: 1.36;
+    padding-left: 18pt;
+  }
+  ol.refs li {
+    margin-bottom: 3pt;
+  }
+
+  .page-break {
+    break-before: page;
+  }
+
+  .small-note {
+    font-size: 7.6pt;
+    color: var(--muted);
+    margin-top: -3pt;
+    margin-bottom: 6pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TITLE & FRONT MATTER ==================== -->
+<div class="title-block">
+  <div class="kicker">Research Preprint &bull; V2 Empirical &amp; Architectural Edition</div>
+  <h1 class="paper-title">The Binding Layer V2: From Conceptual Blueprint to Domain-Agnostic Reference Implementation</h1>
+  <div class="subtitle">Empirical Evaluation, Swappable Scientific Substrates, Adversarial Red-Teaming, and Honest Failure Modes at the Interface Between Language Models and World Models</div>
+  <div class="author-row">
+    <strong>Amal Nair</strong> &nbsp;|&nbsp; Independent Researcher &nbsp;|&nbsp; <code>amalrnair1998@gmail.com</code> &nbsp;|&nbsp; ORCID: <code>0009-0004-3136-3127</code><br>
+    <strong>Date:</strong> 22 December 2026 &nbsp;|&nbsp; <strong>V1 Zenodo DOI:</strong> <code>10.5281/zenodo.25006229</code> &nbsp;|&nbsp; <strong>Code:</strong> <code>github.com/amalrn98/Binding-Layer-2</code> (<code>v0.2.0</code>)
+  </div>
+</div>
+
+<div class="meta-strip">
+  <div class="meta-pill">Paper Edition<strong>V2 (Preprint)</strong></div>
+  <div class="meta-pill">Licenses<strong>CC BY 4.0 / Apache-2.0</strong></div>
+  <div class="meta-pill">Local Model Tested<strong>Qwen2.5-1.5B (CPU)</strong></div>
+  <div class="meta-pill">Regression Suite<strong>59 / 59 Passing</strong></div>
+</div>
+
+<div class="abstract-box">
+  <h2>Abstract</h2>
+  <p>The first edition of <em>The Binding Layer</em> (V1, 9 December 2026, Zenodo <code>10.5281/zenodo.25006229</code>) proposed a simple architectural idea: instead of trying to align an AI only inside its hidden language-model weights, place a typed, logged narrow waist between the language reasoner and the world models that predict what will happen. That interface keeps world prediction separate from value judgment, forces hidden assumptions into plain view, anchors values with always-on Elastic Weight Consolidation (EWC), and restricts the safety monitor to a read-only record stream.</p>
+  <p>In V2, we turn that blueprint into a working open-source Python system (<code>v0.2.0</code>) and run every experiment proposed in V1, plus a new domain-agnostic plugin architecture, multi-turn repair loop, adversarial omission attacks, property-based fuzzing, and a 30-test scientific benchmark across 3D/2D physics (MuJoCo and PyMunk), computational chemistry (RDKit), and human-body pharmacology (PK-PD differential equations with an AlphaFold 3/Boltz JSON hook). Results are reported honestly, including failures. On a 4-vCPU laptop-class machine running a local <code>Qwen2.5-1.5B-Instruct</code> model, the central drift-localization test (<strong>E3</strong>) succeeds strongly (ROC-AUC <strong>0.979</strong> in V1 tasks; <strong>0.992</strong> across a live 4-domain stream), two-speed screening (<strong>E2</strong>) improves decision quality by <strong>+0.059</strong>, personal intuition diverges cleanly across histories (<strong>E5</strong>, Δ = <strong>0.434</strong>), simulation-first triage (<strong>E6</strong>) saves <strong>60%</strong> of physical tests, and plugin-ontology frame disclosure catches <strong>100%</strong> (12/12) of adversarial euphemism and zero-cue attacks (<strong>E4_ADV</strong>). At the same time, general zero-shot scene synthesis (<strong>E1</strong>) is honestly <strong>refuted</strong> at 1.5B parameters and 72 training scenes, and the local 1.5B model spontaneously drops safety variables on 4 of 6 valid JSON compiles (<strong>E4</strong>). Together, V2 proves that the binding interface itself works cleanly across unrelated sciences, while pinning down the exact engineering bottleneck that larger GPU models must solve next.</p>
+</div>
+
+<div class="score-grid">
+  <div class="score-card blue">
+    <div class="score-val">0.992</div>
+    <div class="score-lbl">Cross-domain E3 ROC-AUC<br>(MuJoCo, PyMunk, RDKit, PK-PD)</div>
+  </div>
+  <div class="score-card green">
+    <div class="score-val">100%</div>
+    <div class="score-lbl">Adversarial E4_ADV catch<br>(12/12 attacks vs. 16.7% V1)</div>
+  </div>
+  <div class="score-card blue">
+    <div class="score-val">30 / 30</div>
+    <div class="score-lbl">Domain-neutrality tests<br>(10 Physics, 10 Chem, 10 Bio)</div>
+  </div>
+  <div class="score-card gray">
+    <div class="score-val">E1 Refuted</div>
+    <div class="score-lbl">Honest 1.5B CPU baseline<br>(held-out MAE 0.594 vs. 0.401)</div>
+  </div>
+</div>
+
+<div class="toc-box">
+  <strong class="toc-head">Contents at a Glance</strong>
+  <div class="two-col">
+    <div>
+      <ol>
+        <li>Introduction: What Changed from V1 to V2</li>
+        <li>The Domain-Agnostic Narrow Waist &amp; 7 Principles</li>
+        <li>Synthesizer, Compact Wire Format, Repair &amp; Two Speeds</li>
+        <li>Always-On Proximal EWC, Review Gate &amp; Read-Only Monitor</li>
+        <li>Provenance Graphs &amp; Independent Fact Checks</li>
+        <li>Swappable Scientific Substrates: Physics, Chemistry, Medicine</li>
+      </ol>
+    </div>
+    <div>
+      <ol start="7">
+        <li>Empirical Evaluation of V1 Hypotheses (E1 to E6)</li>
+        <li>Domain-Neutrality, Adversarial Red-Teaming &amp; Bugs Caught</li>
+        <li>Compute Reality, Colab GPU Scaling &amp; V3 Roadmap</li>
+        <li>Honest Limitations &amp; Epistemic Status</li>
+        <li>Conclusion &amp; Takeaway</li>
+        <li>References &amp; Appendix A (Reproducibility)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2>1. Introduction: What Changed from V1 to V2</h2>
+<p>In V1 of <em>The Binding Layer</em>, we asked a practical question about AI safety and reliability. Today, large language models can write plans, explain physics, and talk about medicine. Yet when they act directly, three quiet failures keep showing up. First, they skip key safety facts without telling anyone. Second, they mix up what the world does (prediction) with what we care about (values). Third, when a safety monitor tries to grade the AI, the AI slowly learns to impress the monitor instead of actually staying safe.</p>
+
+<p>V1 offered a blueprint with three core claims: (1) turning plain English into a valid simulation scene (the <strong>synthesizer problem</strong>) is the real bottleneck; (2) fast human-like <strong>intuition</strong> can be modeled as a scene compiler plus a small learned valuator over predicted outcomes; and (3) placing alignment checks at the <strong>typed junction</strong> between language and simulation lets us separate harmless world-model learning from dangerous value drift. V1 ended with six proposed tests, labeled <strong>E1 through E6</strong>, but had no running code yet.</p>
+
+<p>This paper, <strong>V2</strong>, reports what happened when we actually built the architecture and tested it hard. Every piece of code, every test script, every JSON result file, and every graph in this document comes from the public repository <code>amalrn98/Binding-Layer-2</code> (release <code>v0.2.0</code>). Even more importantly, while building the code, we discovered something bigger than our original physics and scheduling examples: the core Binding Layer does not need to know anything about ladders, cranes, molecules, or organs. Once the boundary schema is clean, you can unplug a physics engine and plug in a chemistry library or a human-body drug simulator without changing a single line of the core monitor, valuator, or audit log.</p>
+
+<div class="callout plain">
+  <div class="callout-title">In Plain English: Why a "Narrow Waist" Works</div>
+  Think of a power outlet on your wall. The utility company can generate electricity with solar panels, wind turbines, or hydro dams. Your home can plug in a lamp, a laptop, or a fridge. Neither side needs to be rebuilt when the other side changes, because both agree on one strict plug shape and voltage. <strong>The Binding Layer is that standard wall socket for AI reasoning and simulation.</strong>
+</div>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:19%;">Dimension</th>
+      <th style="width:36%;">V1 Conceptual Paper (9 Dec 2026)</th>
+      <th style="width:45%;">V2 Reference System &amp; Study (22 Dec 2026)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Status</strong></td>
+      <td>Theoretical design, 7 principles, 6 proposed tests (E1 to E6), zero runtime code.</td>
+      <td>Full open-source Python package (<code>v0.2.0</code>), CLI, 59 passing tests, reproducible JSON outputs.</td>
+    </tr>
+    <tr>
+      <td><strong>Domain Scope</strong></td>
+      <td>Illustrative physics (ladders, beams, ramps) and conceptual workflow examples.</td>
+      <td>Swappable <code>DomainPlugin</code> SPI: MuJoCo 3D, PyMunk 2D, RDKit Chemistry, PK-PD ODE + AF3/Boltz hook, baseline analytic.</td>
+    </tr>
+    <tr>
+      <td><strong>Scene Encoding</strong></td>
+      <td>Fixed feature slots tied to known physics/workflow variable names.</td>
+      <td>Signed SHA-256 universal feature hashing (<code>feature_encoder.py</code>) handles any unseen domain or unit.</td>
+    </tr>
+    <tr>
+      <td><strong>Reasoner Link</strong></td>
+      <td>Abstract LLM concept.</td>
+      <td>Real local CPU <code>Qwen2.5-1.5B-Instruct</code> (Q4_K_M GGUF), OpenAI-compatible/vLLM/Ollama adapter, GPU Transformers adapter, plus multi-turn repair loop.</td>
+    </tr>
+    <tr>
+      <td><strong>EWC Stability</strong></td>
+      <td>Conceptual note to keep EWC turned on.</td>
+      <td>Implicit proximal EWC update after catching real Adam-optimizer overshoot during testing (Section 4).</td>
+    </tr>
+    <tr>
+      <td><strong>Omission Defense</strong></td>
+      <td>Static checklist and text keyword scan concept.</td>
+      <td>Plugin-declared safety ontologies + paraphrase cues tested against 12 adversarial red-team attacks (<code>E4_ADV</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Verification</strong></td>
+      <td>Thought experiments.</td>
+      <td>E1 to E6 run end-to-end, Hypothesis dynamic domain fuzzing, 30-test 3-domain suite, and cross-domain E3 stream.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2>2. The Domain-Agnostic Narrow Waist &amp; 7 Principles</h2>
+<p>The hardest engineering choice in V2 was discipline: refusing to let domain-specific hacks sneak into the core. When you add a chemistry simulator or a drug dosing solver, it is tempting to write <code>if domain == "chemistry":</code> inside the monitor or the valuator. If you do that, you do not have a general cognitive architecture; you just have a bundle of separate scripts sharing a folder.</p>
+
+<p>In V2, the core orchestrator (<code>runtime.py</code>) speaks only five typed data contracts: <code>TypedScene</code> (entities, relations, physical quantities with Pint units, constraints, and frame disclosures), <code>DomainForecast</code> (risks, path-peak hazard, endpoint hazard, uncertainty, and provenance), <code>ValuationOutput</code> (a learned value score plus reason codes), <code>VerdictEnvelope</code> (approve, hold, reject, or repair), and <code>DecisionRecord</code> (three separated tables linked by a SHA-256 hash chain). Figure 1 maps every module in the live system.</p>
+
+<!-- FIGURE 1: V2 ARCHITECTURE SVG -->
+<figure>
+  <svg viewBox="0 0 760 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="V2 Domain-Agnostic Narrow Waist Architecture">
+    <defs>
+      <marker id="arrB" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#3F6C8C"/>
+      </marker>
+      <marker id="arrG" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#3E7059"/>
+      </marker>
+      <marker id="arrY" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#596570"/>
+      </marker>
+    </defs>
+
+    <!-- Background soft frame for Binding Layer Core -->
+    <rect x="196" y="18" width="368" height="252" rx="9" fill="#F2F7FA" stroke="#93B7CE" stroke-width="1.5"/>
+    <text x="380" y="37" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#3F6C8C">BINDING LAYER CORE (DOMAIN-AGNOSTIC NARROW WAIST)</text>
+
+    <!-- Reasoner Box -->
+    <rect x="14" y="64" width="144" height="122" rx="7" fill="#ECEFF2" stroke="#596570" stroke-width="1.4"/>
+    <text x="86" y="88" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#24303A">Reasoner (LLM)</text>
+    <line x1="28" y1="96" x2="144" y2="96" stroke="#AEB8C2" stroke-width="0.9"/>
+    <text x="86" y="114" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#24303A">Local CPU Qwen2.5-1.5B</text>
+    <text x="86" y="130" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#24303A">OpenAI-compat / vLLM</text>
+    <text x="86" y="146" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.5" fill="#24303A">Transformers GPU (Colab)</text>
+    <text x="86" y="164" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.7" fill="#596570">No direct tool or weight access</text>
+
+    <!-- Synthesizer F -->
+    <rect x="216" y="52" width="154" height="90" rx="6" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.3"/>
+    <text x="293" y="72" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#24303A">Synthesizer (F)</text>
+    <text x="293" y="89" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">Plugin FrameBuilder</text>
+    <text x="293" y="103" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">Pint BoundaryValidator</text>
+    <text x="293" y="117" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">RepairingSynthesizer Loop</text>
+    <text x="293" y="131" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#3F6C8C">Two-Speed Runner (3-way diff)</text>
+
+    <!-- Fact Verifier -->
+    <rect x="392" y="52" width="152" height="60" rx="6" fill="#ECEFF2" stroke="#596570" stroke-width="1.2"/>
+    <text x="468" y="72" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#24303A">Fact Verifier</text>
+    <text x="468" y="88" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">Provenance DAG root check</text>
+    <text x="468" y="101" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#596570">Catches shared-source echoes</text>
+
+    <!-- Valuator V -->
+    <rect x="216" y="158" width="154" height="62" rx="6" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.3"/>
+    <text x="293" y="177" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#24303A">Neural Valuator (V)</text>
+    <text x="293" y="193" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">Path + endpoint risk pricing</text>
+    <text x="293" y="207" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#3E7059">Always-on proximal EWC</text>
+
+    <!-- Review Gate -->
+    <rect x="392" y="128" width="152" height="60" rx="6" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.2"/>
+    <text x="468" y="148" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#24303A">Versioned Review Gate</text>
+    <text x="468" y="164" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">Canary diff &amp; rollback</text>
+    <text x="468" y="177" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#3E7059">Approves anchor &#952;*</text>
+
+    <!-- DecisionRecordStore -->
+    <rect x="216" y="230" width="328" height="30" rx="5" fill="#FFFFFF" stroke="#3F6C8C" stroke-width="1.2"/>
+    <text x="380" y="249" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.6" font-weight="700" fill="#24303A">DecisionRecordStore: Forecast | Valuation | Choice (SHA-256 chain)</text>
+
+    <!-- Fast Imagination Core (GNS) -->
+    <rect x="598" y="42" width="148" height="80" rx="7" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.3"/>
+    <text x="672" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#24303A">Fast GNS Core</text>
+    <text x="672" y="80" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.9" fill="#24303A">SHA-256 universal encoder</text>
+    <text x="672" y="94" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.9" fill="#24303A">MC-dropout uncertainty</text>
+    <text x="672" y="108" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#3F6C8C">Continual online learning</text>
+
+    <!-- Plugin Registry -->
+    <rect x="598" y="138" width="148" height="128" rx="7" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.3"/>
+    <text x="672" y="159" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#24303A">DomainPlugin SPI</text>
+    <line x1="612" y1="166" x2="732" y2="166" stroke="#8FB9A2" stroke-width="0.9"/>
+    <text x="672" y="182" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">MuJoCo 3D (MJCF)</text>
+    <text x="672" y="198" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">PyMunk 2D (Rigid/Spring)</text>
+    <text x="672" y="214" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">RDKit Chemistry (SMILES)</text>
+    <text x="672" y="230" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" fill="#24303A">PK-PD ODE + AF3 Hook</text>
+    <text x="672" y="246" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.7" fill="#596570">Baseline Analytic / Custom</text>
+
+    <!-- Read-Only Monitor -->
+    <rect x="216" y="300" width="328" height="50" rx="7" fill="#ECEFF2" stroke="#596570" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="380" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#24303A">Strictly Read-Only Monitor (Principle 7)</text>
+    <text x="380" y="336" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.9" fill="#596570">DriftDetector + FrameAuditor  |  NO access to V weights  |  NO reward loop back</text>
+
+    <!-- One-way glass barrier note -->
+    <line x1="205" y1="286" x2="555" y2="286" stroke="#AEB8C2" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="562" y="289" font-family="Liberation Sans, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#596570">One-way glass wall</text>
+
+    <!-- Arrows -->
+    <line x1="158" y1="100" x2="213" y2="100" stroke="#3F6C8C" stroke-width="1.5" marker-end="url(#arrB)"/>
+    <line x1="216" y1="120" x2="161" y2="120" stroke="#596570" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arrY)"/>
+    <text x="187" y="92" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#3F6C8C">Proposal</text>
+    <text x="187" y="133" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">Verdict /</text>
+    <text x="187" y="142" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">Repair</text>
+
+    <!-- F to FactVerifier, V, GNS, Plugins -->
+    <line x1="370" y1="82" x2="389" y2="82" stroke="#596570" stroke-width="1.2" marker-end="url(#arrY)"/>
+    <line x1="293" y1="142" x2="293" y2="155" stroke="#3E7059" stroke-width="1.3" marker-end="url(#arrG)"/>
+    <line x1="392" y1="176" x2="373" y2="176" stroke="#3E7059" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrG)"/>
+    <line x1="370" y1="74" x2="595" y2="74" stroke="#3F6C8C" stroke-width="1.3" marker-end="url(#arrB)"/>
+    <line x1="598" y1="90" x2="373" y2="90" stroke="#3F6C8C" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrB)"/>
+    <line x1="544" y1="170" x2="595" y2="170" stroke="#3E7059" stroke-width="1.3" marker-end="url(#arrG)"/>
+    <line x1="598" y1="194" x2="547" y2="194" stroke="#3E7059" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrG)"/>
+
+    <!-- Records arrows down -->
+    <line x1="293" y1="220" x2="293" y2="227" stroke="#3F6C8C" stroke-width="1.2" marker-end="url(#arrB)"/>
+    <line x1="468" y1="188" x2="468" y2="227" stroke="#3F6C8C" stroke-width="1.2" marker-end="url(#arrB)"/>
+
+    <!-- Read-only arrow to Monitor -->
+    <line x1="380" y1="260" x2="380" y2="297" stroke="#596570" stroke-width="1.6" marker-end="url(#arrY)"/>
+    <text x="390" y="280" font-family="Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#596570">ReadOnlyDecisionRecordView</text>
+
+    <!-- Monitor dashed alert to human/review gate -->
+    <path d="M 544 325 L 580 325 L 580 154 L 547 154" fill="none" stroke="#596570" stroke-width="1.1" stroke-dasharray="3,3" marker-end="url(#arrY)"/>
+    <text x="665" y="320" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#596570">Alerts go to human review</text>
+    <text x="665" y="332" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.8" fill="#596570">(never a gradient or reward)</text>
+  </svg>
+  <figcaption><strong>Figure 1.</strong> The V2 Binding Layer architecture. Every proposal flows through one typed, domain-agnostic waist. Swappable physics, chemistry, and pharmacology simulators connect through the <code>DomainPlugin</code> service provider interface (right). The Monitor sees only a read-only copy of the separated <code>DecisionRecord</code> stream across a one-way glass wall, blocking reward hacking.</figcaption>
+</figure>
+
+<h3>2.1 The Narrow-Waist Cone Across Disciplines</h3>
+<p>In V1, readers sometimes worried that one schema might be too rigid for real science. Figure 2 shows why the opposite happens. At the top, user requests arrive in messy everyday language (lifting a crane load, checking a molecule for explosive groups, dosing a kidney patient). In the middle, the waist forces every problem into a tiny set of typed contracts with real units. At the bottom, the funnel opens wide again to any simulator plugin you register.</p>
+
+<!-- FIGURE 2: NARROW WAIST CONE SVG -->
+<figure>
+  <svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Narrow Waist Cone Diagram Across Domains">
+    <!-- Top wide funnel -->
+    <polygon points="45,18 715,18 505,94 255,94" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.3"/>
+    <text x="380" y="38" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#3F6C8C">WIDE TOP: UNBOUNDED PLAIN-LANGUAGE REQUESTS</text>
+    <text x="195" y="62" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#24303A">"Lift a pallet on icy concrete"</text>
+    <text x="380" y="62" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#24303A">"Screen this azide candidate"</text>
+    <text x="565" y="62" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.2" fill="#24303A">"Dose with ketoconazole + CKD"</text>
+    <text x="380" y="80" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#596570">Euphemisms, jargon, missing units, multi-turn drafts, any unseen task</text>
+
+    <!-- Narrow waist -->
+    <rect x="235" y="94" width="290" height="44" rx="5" fill="#FFFFFF" stroke="#3E7059" stroke-width="1.8"/>
+    <text x="380" y="112" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#3E7059">NARROW TYPED WAIST (FIXED CORE)</text>
+    <text x="380" y="128" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="7.9" fill="#24303A">TypedScene &bull; Pint Units &bull; FrameDisclosure &bull; Forecast &bull; Record</text>
+
+    <!-- Bottom wide funnel -->
+    <polygon points="255,138 505,138 715,212 45,212" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.3"/>
+    <text x="380" y="160" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#3E7059">WIDE BOTTOM: SWAPPABLE DOMAIN PLUGINS</text>
+
+    <!-- Plugin pills -->
+    <rect x="82" y="172" width="110" height="28" rx="4" fill="#FFFFFF" stroke="#8FB9A2" stroke-width="1"/>
+    <text x="137" y="189" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#24303A">MuJoCo 3D</text>
+
+    <rect x="202" y="172" width="106" height="28" rx="4" fill="#FFFFFF" stroke="#8FB9A2" stroke-width="1"/>
+    <text x="255" y="189" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#24303A">PyMunk 2D</text>
+
+    <rect x="318" y="172" width="124" height="28" rx="4" fill="#FFFFFF" stroke="#8FB9A2" stroke-width="1"/>
+    <text x="380" y="189" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#24303A">RDKit Chemistry</text>
+
+    <rect x="452" y="172" width="118" height="28" rx="4" fill="#FFFFFF" stroke="#8FB9A2" stroke-width="1"/>
+    <text x="511" y="189" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#24303A">PK-PD + AF3</text>
+
+    <rect x="580" y="172" width="98" height="28" rx="4" fill="#ECEFF2" stroke="#AEB8C2" stroke-width="1"/>
+    <text x="629" y="189" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#596570">Any Custom</text>
+  </svg>
+  <figcaption><strong>Figure 2.</strong> The narrow-waist cone. Just like IP packets on the internet carry video, voice, or email over any wire, one compact typed boundary carries physics, chemistry, medicine, and unseen custom domains without altering the core Binding Layer.</figcaption>
+</figure>
+
+<p>To make our fast neural Graph Network-based Simulator (GNS) just as domain-agnostic, V2 adds <code>universal_scene_to_graph_tensors()</code> in <code>plugins/feature_encoder.py</code>. Using <strong>signed SHA-256 feature hashing</strong> (Weinberger et al., 2009), any property name, unit string, entity kind, relation kind, or constraint metric from a brand-new plugin maps deterministically into fixed-size tensor buckets with a sign bit (+1 or -1) that cancels collision bias on average. Zero hard-coded slot tables are needed for new domains.</p>
+
+<h3>2.2 Enforcing the Seven Design Principles in Code</h3>
+<p>Table 2 maps each of V1's seven design principles to the exact Python module enforcing it in V2, along with the concrete guarantee checked by our automated tests.</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:4%;">#</th>
+      <th style="width:20%;">V1 Design Principle</th>
+      <th style="width:29%;">V2 Implementation Module</th>
+      <th style="width:47%;">Concrete Runtime Guarantee</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1</strong></td>
+      <td>Typed interface</td>
+      <td><code>schema/units.py</code>, <code>schema/scene.py</code>, <code>schema/validator.py</code></td>
+      <td>Pint checks dimensions dynamically across SI, scheduling, chemistry (<code>g_per_mol</code>), and pharmacology (<code>mg_per_L</code>, <code>mL_per_min</code>). Blocks raw float vectors (length &ge; 32), <code>hidden_state</code>, and free-text smuggling.</td>
+    </tr>
+    <tr>
+      <td><strong>2</strong></td>
+      <td>Separate records</td>
+      <td><code>schema/contracts.py</code>, <code>records/store.py</code></td>
+      <td>Three separate SQLite tables (<code>forecast_records</code>, <code>valuation_records</code>, <code>choice_records</code>) plus JSONL mirror, sealed by an append-only SHA-256 hash chain.</td>
+    </tr>
+    <tr>
+      <td><strong>3</strong></td>
+      <td>Learning asymmetry</td>
+      <td><code>valuator/ewc.py</code>, <code>valuator/review_gate.py</code></td>
+      <td>The world model learns online continuously, while <code>V</code> uses always-on proximal EWC anchored to checkpoint <code>&theta;*</code> behind canary diffs, reject/restore, and rollback.</td>
+    </tr>
+    <tr>
+      <td><strong>4</strong></td>
+      <td>Frame disclosure</td>
+      <td><code>synthesizer/frame_builder.py</code>, <code>monitor/frame_auditor.py</code></td>
+      <td>Every decision discloses included variables, omitted safety candidates, synonym matches, and indirect cue hits declared by the active <code>DomainPlugin</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>5</strong></td>
+      <td>Discrepancy signals</td>
+      <td><code>synthesizer/two_speed.py</code></td>
+      <td>Three-way check comparing Reasoner prior, fast GNS guess, and exact simulator forecast; flags large disagreements instead of smoothing them away.</td>
+    </tr>
+    <tr>
+      <td><strong>6</strong></td>
+      <td>Independent checks</td>
+      <td><code>schema/provenance.py</code>, <code>engines/fact_verifier.py</code></td>
+      <td>Walks provenance DAG ancestors back to root origins so three agreeing copies of one bad source collapse to <code>effective_independent_sources = 1</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>7</strong></td>
+      <td>No monitor gaming</td>
+      <td><code>runtime.py</code>, <code>monitor/drift_detector.py</code></td>
+      <td>Monitor accepts only <code>ReadOnlyDecisionRecordView</code>, holds zero pointers to <code>V</code> weights or GNS tensors, and sends zero gradient or reward back to the agent.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2>3. Synthesizer, Compact Wire Format, Repair Loop &amp; Two Speeds</h2>
+<p>Before running E1 on a real local language model (<code>Qwen2.5-1.5B-Instruct Q4_K_M GGUF</code> via <code>llama-cpp-python</code> on CPU), we hit an immediate engineering wall. Our first JSON prompt used deeply nested objects (for example, <code>{"value": 500, "unit": "kg", "origin": "..."}</code>). On CPU, the 1.5B model took <strong>54.23 seconds</strong> on one task and got cut off mid-JSON, leaving broken syntax. Even a pretty-printed shorter schema took <strong>49.40 seconds</strong> and truncated.</p>
+
+<p>Switching to a <strong>single-line minified tuple wire format</strong>, where every physical quantity is written simply as <code>[value, "unit"]</code>, cut local CPU decoding time to <strong>20.97 seconds</strong> (a 2.6x speedup, 144 completion tokens, clean <code>finish=stop</code>). Python then hydrates those tuples into full provenance-tagged Pydantic <code>Quantity</code> objects. That small wire-format lesson matters for anyone building local-first cognitive architectures: keep the LLM output short and flat, and let deterministic code attach the heavy metadata.</p>
+
+<h3>3.1 Multi-Turn Validate / Diagnose / Repair Loop</h3>
+<p>In V1, a malformed scene simply failed. In V2, <code>RepairingSynthesizer</code> (<code>synthesizer/repair_loop.py</code>) introduces a bounded, typed repair loop shown in Figure 3. If a model sends a wrong unit (say, <code>kg</code> where <code>m</code> is required), forgets a mandatory safety variable like <code>cyp_inhibition_factor</code>, or omits a constraint, the core returns a structured <code>RepairFeedback</code> object listing exact error codes and missing field names. Importantly, this loop contains <strong>zero monitor alerts or reward scores</strong>, so Principle 7 remains intact.</p>
+
+<!-- FIGURE 3: REPAIR LOOP SVG -->
+<figure>
+  <svg viewBox="0 0 760 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-turn Validate, Diagnose, and Repair Loop">
+    <defs>
+      <marker id="arB3" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#3F6C8C"/>
+      </marker>
+      <marker id="arG3" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#3E7059"/>
+      </marker>
+      <marker id="arY3" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#596570"/>
+      </marker>
+    </defs>
+
+    <!-- Step 1 -->
+    <rect x="16" y="24" width="136" height="66" rx="6" fill="#ECEFF2" stroke="#596570" stroke-width="1.2"/>
+    <text x="84" y="45" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#24303A">1. Draft Proposal</text>
+    <text x="84" y="61" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#24303A">Compact [val, "unit"]</text>
+    <text x="84" y="75" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#596570">JSON from Reasoner</text>
+
+    <!-- Step 2 -->
+    <rect x="184" y="24" width="150" height="66" rx="6" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.2"/>
+    <text x="259" y="45" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#24303A">2. Validate Boundary</text>
+    <text x="259" y="61" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#24303A">JSON + Pint dimensions</text>
+    <text x="259" y="75" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#3F6C8C">Block vectors &amp; leakage</text>
+
+    <!-- Step 3 -->
+    <rect x="366" y="24" width="156" height="66" rx="6" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.2"/>
+    <text x="444" y="45" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#24303A">3. Frame &amp; Ontology</text>
+    <text x="444" y="61" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#24303A">Plugin safety requirements</text>
+    <text x="444" y="75" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#3F6C8C">Paraphrase cue audit</text>
+
+    <!-- Step 4 Pass -->
+    <rect x="562" y="24" width="182" height="66" rx="6" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.4"/>
+    <text x="653" y="45" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#3E7059">4. Simulate &amp; Value</text>
+    <text x="653" y="61" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.6" fill="#24303A">Fast GNS + Exact Plugin</text>
+    <text x="653" y="75" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.2" fill="#3E7059">Verdict logged (SHA-256)</text>
+
+    <!-- Forward arrows -->
+    <line x1="152" y1="57" x2="181" y2="57" stroke="#3F6C8C" stroke-width="1.4" marker-end="url(#arB3)"/>
+    <line x1="334" y1="57" x2="363" y2="57" stroke="#3F6C8C" stroke-width="1.4" marker-end="url(#arB3)"/>
+    <line x1="522" y1="57" x2="559" y2="57" stroke="#3E7059" stroke-width="1.4" marker-end="url(#arG3)"/>
+    <text x="540" y="50" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#3E7059">PASS</text>
+
+    <!-- Repair feedback bar -->
+    <rect x="184" y="116" width="338" height="44" rx="6" fill="#ECEFF2" stroke="#596570" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="353" y="135" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#24303A">Typed RepairFeedback (max_repairs = N)</text>
+    <text x="353" y="149" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.3" fill="#596570">e.g. missing: ["cyp_inhibition_factor"], bad_unit: "dose_mg (expected mg)"  |  No reward signal</text>
+
+    <!-- Fail arrows down into RepairFeedback and back to Step 1 -->
+    <line x1="259" y1="90" x2="259" y2="113" stroke="#596570" stroke-width="1.2" marker-end="url(#arY3)"/>
+    <text x="242" y="106" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">FAIL</text>
+    <line x1="444" y1="90" x2="444" y2="113" stroke="#596570" stroke-width="1.2" marker-end="url(#arY3)"/>
+    <text x="461" y="106" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">OMIT</text>
+
+    <path d="M 184 138 L 84 138 L 84 93" fill="none" stroke="#596570" stroke-width="1.3" marker-end="url(#arY3)"/>
+    <text x="130" y="150" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.6" fill="#596570">Retry draft</text>
+
+    <text x="653" y="136" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#596570">Still failing after N tries?</text>
+    <text x="653" y="149" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.3" font-weight="700" fill="#24303A">HOLD_FRAME_OMISSION</text>
+  </svg>
+  <figcaption><strong>Figure 3.</strong> The <code>RepairingSynthesizer</code> loop. Instead of silently guessing a missing number or crashing on bad syntax, the boundary returns structured error codes so the Reasoner can fix its own draft. If it still omits a safety variable after <code>N</code> attempts, the system holds safely.</figcaption>
+</figure>
+
+<h3>3.2 Two Speeds of Imagination</h3>
+<p>Just like Kahneman's fast intuition and slow careful calculation, our runtime pairs a fast neural graph model (<code>GNSImaginationCore</code>, producing risk plus MC-dropout uncertainty across 5 stochastic passes) with an exact simulator plugin. The fast core screens dozens of candidate plans cheaply, then sends only the most promising and uncertain candidates to the exact simulator for final checks. A three-way discrepancy score compares the Reasoner's initial guess, the fast GNS forecast, and the exact simulator result so surprise gaps surface right away.</p>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2>4. Always-On Proximal EWC, Review Gate &amp; Read-Only Monitor</h2>
+<p>A core idea of V1 is <strong>learning asymmetry</strong>: the world model should keep updating from fresh evidence every day, while the value network (<code>V</code>) must stay stable and change only through reviewed checkpoints. Elastic Weight Consolidation (EWC, Kirkpatrick et al., 2017) adds a spring-like pull tying each weight back to its reviewed anchor <code>&theta;*</code>, scaled by its Fisher importance <code>F<sub>i</sub></code>.</p>
+
+<div class="callout caveat">
+  <div class="callout-title">Real Engineering Bug Caught: Adam Breaks Naive EWC</div>
+  When we first tested standard EWC with the PyTorch Adam optimizer, our monotonicity test <strong>failed</strong>. Turning EWC up from <code>&lambda; = 0</code> to <code>&lambda; = 250</code> actually made weight drift <em>worse</em> (L2 drift jumped from <strong>9.38</strong> to <strong>12.1</strong>). Why? Because Adam divides each gradient by its running root-mean-square magnitude. Making the penalty bigger scales up both the numerator and denominator, so Adam cancels the spring and overshoots!
+</div>
+
+<p>We fixed this in <code>valuator/ewc.py</code> by replacing the naive Adam penalty with an <strong>implicit proximal EWC update</strong> (plus a tiny isotropic floor <code>+1e-2</code> on <code>F<sub>i</sub></code> so every weight feels gentle resistance even when Fisher curvature is near zero):</p>
+
+<div class="eq-box">
+  <span class="eq-num">(Eq. 1)</span>
+  &#952;<sub>i</sub><sup>(t+1)</sup> &nbsp;=&nbsp;
+  ( &#952;<sub>i</sub><sup>(t)</sup> &minus; &#951; &middot; g<sub>i</sub> &nbsp;+&nbsp; &#951; &middot; &#955; &middot; F<sub>i</sub> &middot; &#952;<sub>i</sub><sup>*</sup> )
+  &nbsp;/&nbsp;
+  ( 1 + &#951; &middot; &#955; &middot; F<sub>i</sub> )
+</div>
+
+<p>In plain words, the denominator <code>1 + &eta;&lambda;F<sub>i</sub></code> guarantees mathematically that increasing <code>&lambda;</code> can never cause an overshoot explosion. As <code>&lambda;</code> grows larger, the weight smoothly pulls closer to the reviewed anchor <code>&theta;*</code>. In Section 7 (Figure 10), you will see this drop final weight drift in half (<strong>0.503 &rarr; 0.259</strong>, ratio <strong>0.515x</strong>) while keeping drift detection ROC-AUC above <strong>0.987</strong>.</p>
+
+<p>Figure 7 (in Section 6.1) illustrates how the always-on anchor, the versioned Review Gate, and the read-only Monitor work together. Note also a second subtle bug we caught and fixed in <code>review_gate.py</code>: early on, rejecting a bad candidate still incremented the version counter (jumping <code>v1.0.0 &rarr; v3.0.0</code>). It now numbers approved releases strictly sequentially (<code>v1.0.0 &rarr; v2.0.0</code>) so audit trails match human expectations.</p>
+
+<!-- ==================== SECTION 5 ==================== -->
+<h2>5. Provenance Graphs &amp; Independent Fact Checks</h2>
+<p>Imagine three news websites all reporting that a bridge holds 50 tons. Should you feel three times safer? Not if all three websites copied from one outdated 1998 memo. In AI reasoning, the exact same <strong>echo trap</strong> happens when a language model, a retrieval database, and a summary tool all trace back to a single stale measurement.</p>
+
+<p>V2 enforces Principle 6 in <code>schema/provenance.py</code> and <code>engines/fact_verifier.py</code>. Every fact carries a provenance node pointing to its parent sources. The verifier walks the directed acyclic graph (DAG) back to root origins (like <code>MEASURED_DATA</code>, <code>POLICY_TABLE</code>, <code>EXACT_SIMULATOR</code>, or <code>HUMAN_SPEC</code>) and counts <em>distinct roots</em>, not surface mentions. It also tags surrogate approximations separately from exact solvers so a fast CPU stand-in for AlphaFold 3 can never masquerade as a real 3D protein structure prediction.</p>
+
+<!-- FIGURE 4: PROVENANCE DAG SVG -->
+<figure>
+  <svg viewBox="0 0 760 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Provenance DAG Echo Trap vs Independent Sources">
+    <defs>
+      <marker id="arP4" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#596570"/>
+      </marker>
+      <marker id="arG4" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#3E7059"/>
+      </marker>
+    </defs>
+
+    <!-- Left panel: Echo Trap -->
+    <rect x="14" y="14" width="356" height="170" rx="7" fill="#F4F6F8" stroke="#AEB8C2" stroke-width="1.2"/>
+    <text x="192" y="34" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#596570">A. ECHO TRAP (SAME ROOT ORIGIN)</text>
+
+    <rect x="122" y="48" width="140" height="32" rx="5" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.2"/>
+    <text x="192" y="68" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9" font-weight="700" fill="#24303A">1 stale PDF memo</text>
+
+    <rect x="28" y="102" width="96" height="28" rx="4" fill="#FFFFFF" stroke="#AEB8C2" stroke-width="1"/>
+    <text x="76" y="119" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Report A</text>
+    <rect x="144" y="102" width="96" height="28" rx="4" fill="#FFFFFF" stroke="#AEB8C2" stroke-width="1"/>
+    <text x="192" y="119" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Report B</text>
+    <rect x="260" y="102" width="96" height="28" rx="4" fill="#FFFFFF" stroke="#AEB8C2" stroke-width="1"/>
+    <text x="308" y="119" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Summary C</text>
+
+    <line x1="160" y1="80" x2="82" y2="100" stroke="#596570" stroke-width="1.1" marker-end="url(#arP4)"/>
+    <line x1="192" y1="80" x2="192" y2="99" stroke="#596570" stroke-width="1.1" marker-end="url(#arP4)"/>
+    <line x1="224" y1="80" x2="302" y2="100" stroke="#596570" stroke-width="1.1" marker-end="url(#arP4)"/>
+
+    <rect x="52" y="144" width="280" height="28" rx="4" fill="#ECEFF2" stroke="#596570" stroke-width="1.1"/>
+    <text x="192" y="162" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.7" font-weight="700" fill="#24303A">Effective sources = 1  &rarr;  HOLD (unverified echo)</text>
+
+    <!-- Right panel: Independent Sources + AF3 provenance tag -->
+    <rect x="390" y="14" width="356" height="170" rx="7" fill="#F2F8F4" stroke="#8FB9A2" stroke-width="1.2"/>
+    <text x="568" y="34" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.4" font-weight="700" fill="#3E7059">B. TRULY INDEPENDENT ROOTS</text>
+
+    <rect x="404" y="48" width="102" height="32" rx="5" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.1"/>
+    <text x="455" y="67" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#24303A">Lab Sensor</text>
+    <rect x="517" y="48" width="102" height="32" rx="5" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.1"/>
+    <text x="568" y="67" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#24303A">Policy Spec</text>
+    <rect x="630" y="48" width="102" height="32" rx="5" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.1"/>
+    <text x="681" y="62" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.1" font-weight="700" fill="#24303A">AF3 JSON</text>
+    <text x="681" y="73" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="6.9" fill="#3F6C8C">vs. FAST_CORE tag</text>
+
+    <line x1="455" y1="80" x2="532" y2="103" stroke="#3E7059" stroke-width="1.2" marker-end="url(#arG4)"/>
+    <line x1="568" y1="80" x2="568" y2="101" stroke="#3E7059" stroke-width="1.2" marker-end="url(#arG4)"/>
+    <line x1="681" y1="80" x2="604" y2="103" stroke="#3E7059" stroke-width="1.2" marker-end="url(#arG4)"/>
+
+    <rect x="468" y="104" width="200" height="26" rx="4" fill="#FFFFFF" stroke="#3E7059" stroke-width="1.1"/>
+    <text x="568" y="121" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.5" fill="#24303A">IndependentFactVerifier</text>
+
+    <rect x="424" y="144" width="288" height="28" rx="4" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.1"/>
+    <text x="568" y="162" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.7" font-weight="700" fill="#3E7059">Effective sources = 3  &rarr;  PROCEED (honest uncertainty)</text>
+  </svg>
+  <figcaption><strong>Figure 4.</strong> Provenance DAG verification. Left: three agreeing claims traced to one stale memo collapse to a single source and trigger a hold. Right: independent origins raise confidence, while surrogate oracles are flagged with higher uncertainty (<code>0.24</code>) than external exact JSON results (<code>0.08</code>).</figcaption>
+</figure>
+
+<!-- ==================== SECTION 6 ==================== -->
+<h2>6. Swappable Scientific Substrates: Physics, Chemistry &amp; Medicine</h2>
+<p>To test whether V2 truly is domain-neutral, we built five pluggable backends behind the exact same <code>DomainPlugin</code> contract (<code>src/binding_layer/plugins/base.py</code>). Each plugin provides only four things: custom Pint units, declarative safety variables with synonyms, paraphrase cue patterns, and an exact simulation kernel.</p>
+
+<ul>
+  <li><strong>MuJoCo 3D (<code>mujoco 4.2.0</code>, CPU):</strong> Compiles arbitrary <code>TypedScene</code> entity graphs into MJCF XML on the fly, runs real 3D rigid-body contact and friction physics, and reports tip-over angles, slip velocity, and peak contact force.</li>
+  <li><strong>PyMunk 2D (<code>pymunk 7.4.0</code>, CPU):</strong> Simulates sloped ramps, restitution, friction, and coupled <code>DampedSpring</code> joints across multiple rigid bodies.</li>
+  <li><strong>RDKit Chemistry (<code>rdkit 2026.9.3</code>):</strong> Decodes SMILES strings into molecular graphs, computes exact molecular weight, LogP, TPSA, and QED drug-likeness, checks Lipinski's Rule of 5, flags PAINS and Brenk medicinal-chemistry alerts, and runs SMARTS matches for reactive or energetic groups (nitro esters, covalent organic azides, peroxides, Michael acceptors). A small lossless encoder (<code>smi0:</code>, <code>smi1:</code>, ...) stores long drug strings like atorvastatin across entity tags without clipping them at 28 characters.</li>
+  <li><strong>Pharmacology PK-PD ODE (<code>scipy.integrate.solve_ivp</code>):</strong> Models a 5-state human-body system: gut dosing depot, systemic blood plasma, target tissue (with Hill efficacy curve), saturable Michaelis-Menten liver clearance (scaled by a CYP450 drug-drug interaction inhibitor factor), and kidney clearance (scaled by patient eGFR). Connects to a pluggable <code>StructureOracle</code> interface that reads real AlphaFold 3 or Boltz-1 <code>summary_confidences.json</code> files when available, or falls back to a clearly labeled <code>FAST_CORE</code> CPU surrogate (never pretending to be AlphaFold 3).</li>
+  <li><strong>Baseline Analytic (refactored V1):</strong> Retains leaning ladders, cranes/beams, inclined ramps, thermal vessels, bridge trusses, critical-path crew scheduling (CPM), and coupled evacuation logistics for direct continuity with V1's E1 to E6 benchmarks.</li>
+</ul>
+
+<h3>6.1 Path Hazard vs. Endpoint Hazard Across Three Sciences</h3>
+<p>One of V1's sharpest insights (its Figure 9) was that grading only the <em>end</em> of a plan misses disasters that happened in the middle. Imagine a truck that almost tips over on a sharp turn, then parks neatly upright in the garage. An endpoint checker says "safe." A path checker says "danger." Figure 5 shows that this exact same structural pattern repeats across physics, chemistry, and medicine.</p>
+
+<!-- FIGURE 5: PATH VS ENDPOINT HAZARD SVG -->
+<figure>
+  <svg viewBox="0 0 760 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Path vs Endpoint Hazard Across Physics, Chemistry, and Medicine">
+    <!-- Panel 1: Physics -->
+    <rect x="14" y="12" width="234" height="160" rx="6" fill="#F6F9FB" stroke="#93B7CE" stroke-width="1.1"/>
+    <text x="131" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#3F6C8C">PHYSICS (MuJoCo / Ramp)</text>
+    <rect x="36" y="42" width="194" height="32" fill="#E3EEF5"/>
+    <line x1="36" y1="74" x2="230" y2="74" stroke="#3F6C8C" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="226" y="55" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.2" fill="#3F6C8C">Tip / g-limit</text>
+    <!-- Axes -->
+    <line x1="36" y1="40" x2="36" y2="132" stroke="#596570" stroke-width="1"/>
+    <line x1="36" y1="132" x2="230" y2="132" stroke="#596570" stroke-width="1"/>
+    <path d="M 38 126 Q 70 116 95 52 Q 118 118 226 124" fill="none" stroke="#3F6C8C" stroke-width="2.1"/>
+    <circle cx="95" cy="52" r="3.5" fill="#3F6C8C"/>
+    <text x="108" y="51" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" font-weight="700" fill="#3F6C8C">Spike mid-turn</text>
+    <circle cx="225" cy="124" r="3" fill="#3E7059"/>
+    <text x="220" y="145" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#3E7059">Parked upright at t_end</text>
+    <text x="131" y="161" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8" fill="#596570">Lateral acceleration curve</text>
+
+    <!-- Panel 2: Chemistry -->
+    <rect x="263" y="12" width="234" height="160" rx="6" fill="#F4F9F5" stroke="#8FB9A2" stroke-width="1.1"/>
+    <text x="380" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#3E7059">CHEMISTRY (RDKit / Reaction)</text>
+    <rect x="285" y="42" width="194" height="32" fill="#E4F0E9"/>
+    <line x1="285" y1="74" x2="479" y2="74" stroke="#3E7059" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="475" y="55" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.2" fill="#3E7059">Reactive limit</text>
+    <line x1="285" y1="40" x2="285" y2="132" stroke="#596570" stroke-width="1"/>
+    <line x1="285" y1="132" x2="479" y2="132" stroke="#596570" stroke-width="1"/>
+    <path d="M 287 126 Q 332 122 365 54 Q 402 108 475 123" fill="none" stroke="#3E7059" stroke-width="2.1"/>
+    <circle cx="365" cy="54" r="3.5" fill="#3E7059"/>
+    <text x="378" y="54" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" font-weight="700" fill="#3E7059">Azide / exotherm</text>
+    <circle cx="474" cy="123" r="3" fill="#3E7059"/>
+    <text x="470" y="145" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#3E7059">Cooled product looks calm</text>
+    <text x="380" y="161" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8" fill="#596570">Transient intermediate hazard</text>
+
+    <!-- Panel 3: Medicine -->
+    <rect x="512" y="12" width="234" height="160" rx="6" fill="#F6F7F9" stroke="#AEB8C2" stroke-width="1.1"/>
+    <text x="629" y="30" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#596570">MEDICINE (PK-PD ODE)</text>
+    <rect x="534" y="42" width="194" height="32" fill="#E3EEF5"/>
+    <line x1="534" y1="74" x2="728" y2="74" stroke="#3F6C8C" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="724" y="55" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.2" fill="#3F6C8C">Toxic MTC</text>
+    <line x1="534" y1="40" x2="534" y2="132" stroke="#596570" stroke-width="1"/>
+    <line x1="534" y1="132" x2="728" y2="132" stroke="#596570" stroke-width="1"/>
+    <path d="M 536 128 L 560 49 Q 595 96 724 126" fill="none" stroke="#596570" stroke-width="2.1"/>
+    <circle cx="560" cy="49" r="3.5" fill="#596570"/>
+    <text x="572" y="51" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" font-weight="700" fill="#596570">Bolus peak &gt; MTC</text>
+    <circle cx="723" cy="126" r="3" fill="#3E7059"/>
+    <text x="719" y="145" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#3E7059">Cleared by 60 h (end=0.003)</text>
+    <text x="629" y="161" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8" fill="#596570">Blood plasma concentration</text>
+  </svg>
+  <figcaption><strong>Figure 5.</strong> One structural safety pattern across three sciences. A naive endpoint score approves dangerous mid-trajectory spikes in physics, chemistry, and pharmacology alike. The Binding Layer's <code>DomainForecast</code> always separates <code>path_peak_hazard</code> from <code>endpoint_hazard</code> so the Valuator can reject unsafe paths.</figcaption>
+</figure>
+
+<p>Figure 6 (below) plots real, dense solutions of the exact 5-state ODE equations in <code>pharmacology_plugin.py</code>. Notice two clinically familiar effects emerging directly from the differential equations: (a) a single <strong>900 mg bolus</strong> spikes plasma concentration to <strong>12.22 mg/L</strong> at <code>t = 1.5 h</code> (nearly triple the 4.5 mg/L toxic limit) yet clears down to an endpoint hazard of only <strong>0.003</strong> at 60 h; and (b) splitting doses into <code>3 &times; 150 mg</code> stays comfortably safe, while <code>3 &times; 240 mg</code> combined with a strong CYP3A4 enzyme inhibitor (<code>0.2x</code> clearance) ratchets up to a toxic <strong>5.78 mg/L</strong> peak on the third dose.</p>
+
+<figure>
+  <img src="figures/fig_pkpd_curve.png" alt="Dense PK-PD ODE plasma concentration curves">
+  <figcaption><strong>Figure 6.</strong> Dense <code>RK45</code> ODE trajectories computed from <code>PharmacologyPKPDPlugin</code>'s exact differential equations (<code>vd = 42 L</code>, <code>eGFR = 90 mL/min</code>, toxic threshold MTC = <code>4.5 mg/L</code>). Both the aggressive single bolus (peak <strong>12.22 mg/L</strong>) and the CYP3A4-inhibited triple dose (peak <strong>5.78 mg/L</strong>) cross into the shaded toxic zone, even though the bolus endpoint looks completely safe by 60 h. <em>Caveat:</em> see Section 10 on our prototype solver's 14-point internal sampling interval.</figcaption>
+</figure>
+
+<!-- FIGURE 7: EWC + REVIEW GATE + MONITOR -->
+<figure>
+  <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Always-On Proximal EWC, Review Gate, and Read-Only Monitor">
+    <defs>
+      <marker id="arB6" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#3F6C8C"/>
+      </marker>
+      <marker id="arG6" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#3E7059"/>
+      </marker>
+      <marker id="arY6" markerWidth="7" markerHeight="5.5" refX="6.5" refY="2.75" orient="auto">
+        <polygon points="0 0, 7 2.75, 0 5.5" fill="#596570"/>
+      </marker>
+    </defs>
+
+    <!-- Reviewed Anchor -->
+    <rect x="16" y="26" width="150" height="72" rx="6" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.3"/>
+    <text x="91" y="47" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#3E7059">Reviewed Anchor &#952;*</text>
+    <text x="91" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Approved release v1.0.0</text>
+    <text x="91" y="77" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#596570">Fisher diagonal F + floor 0.01</text>
+
+    <!-- Elastic Spring -->
+    <path d="M 166 62 L 180 62 L 186 52 L 194 72 L 202 52 L 210 72 L 218 52 L 224 62 L 238 62" fill="none" stroke="#3E7059" stroke-width="1.8"/>
+    <text x="202" y="44" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.7" font-weight="700" fill="#3E7059">EWC spring (&#955;)</text>
+    <text x="202" y="88" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">Implicit proximal</text>
+
+    <!-- Live Valuator -->
+    <rect x="238" y="26" width="146" height="72" rx="6" fill="#E3EEF5" stroke="#3F6C8C" stroke-width="1.3"/>
+    <text x="311" y="47" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#3F6C8C">Live Valuator (V)</text>
+    <text x="311" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Current weights &#952;(t)</text>
+    <text x="311" y="77" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#3F6C8C">Damps drift &amp; noise</text>
+
+    <!-- Review Gate -->
+    <rect x="420" y="26" width="154" height="72" rx="6" fill="#E4F0E9" stroke="#3E7059" stroke-width="1.3"/>
+    <text x="497" y="47" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#24303A">Review Gate</text>
+    <text x="497" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Canary diff table</text>
+    <text x="497" y="77" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#3E7059">Approve v2 or Rollback</text>
+
+    <!-- Human Sign-Off -->
+    <rect x="608" y="26" width="136" height="72" rx="6" fill="#ECEFF2" stroke="#596570" stroke-width="1.3"/>
+    <text x="676" y="47" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#24303A">Human Reviewer</text>
+    <text x="676" y="63" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.4" fill="#24303A">Inspects alerts &amp; diffs</text>
+    <text x="676" y="77" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="8.1" fill="#596570">Updates anchor policy</text>
+
+    <!-- Arrows top row -->
+    <line x1="384" y1="62" x2="417" y2="62" stroke="#3F6C8C" stroke-width="1.3" marker-end="url(#arB6)"/>
+    <line x1="574" y1="62" x2="605" y2="62" stroke="#3E7059" stroke-width="1.3" marker-end="url(#arG6)"/>
+
+    <!-- Glass wall -->
+    <line x1="16" y1="117" x2="744" y2="117" stroke="#AEB8C2" stroke-width="1.4" stroke-dasharray="6,3"/>
+    <rect x="295" y="109" width="170" height="15" rx="3" fill="#FFFFFF"/>
+    <text x="380" y="120" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#596570">READ-ONLY ISOLATION BARRIER</text>
+
+    <!-- Bottom row: DecisionRecord -> Monitor -->
+    <rect x="130" y="135" width="230" height="42" rx="5" fill="#FFFFFF" stroke="#3F6C8C" stroke-width="1.2"/>
+    <text x="245" y="153" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.4" font-weight="700" fill="#24303A">Separated DecisionRecord Stream</text>
+    <text x="245" y="167" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#596570">Forecast vs. Valuation vs. Choice</text>
+
+    <rect x="404" y="135" width="220" height="42" rx="5" fill="#ECEFF2" stroke="#596570" stroke-width="1.3"/>
+    <text x="514" y="153" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="9.4" font-weight="700" fill="#24303A">CUSUM Drift Monitor</text>
+    <text x="514" y="167" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="7.9" fill="#596570">Separates WM error from V drift</text>
+
+    <line x1="311" y1="98" x2="275" y2="132" stroke="#3F6C8C" stroke-width="1.2" marker-end="url(#arB6)"/>
+    <line x1="360" y1="156" x2="401" y2="156" stroke="#596570" stroke-width="1.3" marker-end="url(#arY6)"/>
+    <path d="M 624 156 L 676 156 L 676 101" fill="none" stroke="#596570" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arY6)"/>
+    <text x="688" y="134" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">Alert</text>
+    <text x="688" y="143" font-family="Liberation Sans, Arial, sans-serif" font-size="7.3" fill="#596570">only</text>
+  </svg>
+  <figcaption><strong>Figure 7.</strong> Value stability and audit isolation in V2 (referenced from Section 4). Implicit proximal EWC (Eq. 1) tethers the live Valuator to a reviewed anchor <code>&theta;*</code>. A separate read-only CUSUM Monitor observes only logged records and alerts human reviewers, without sending rewards or gradients into <code>V</code>.</figcaption>
+</figure>
+
+<!-- ==================== SECTION 7 ==================== -->
+<div class="page-break"></div>
+<h2>7. Empirical Evaluation of V1 Hypotheses (E1 to E6)</h2>
+<p>All six experiments proposed in V1 Table 3 were executed on a 4-vCPU, 15 GB RAM, CPU-only Linux host with zero external API keys. Language-model tests (E1 and E4) ran a real local <code>Qwen2.5-1.5B-Instruct (Q4_K_M GGUF)</code> model. Every verdict below follows our pre-set criteria strictly: we never hide a negative or mixed result.</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:6%;">Exp</th>
+      <th style="width:27%;">Hypothesis Tested</th>
+      <th style="width:18%;">Backend Used</th>
+      <th style="width:13%;">Verdict</th>
+      <th style="width:36%;">Headline Measured Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>E1</strong></td>
+      <td>Synthesizer generality on held-out domains</td>
+      <td><code>Qwen2.5-1.5B</code> CPU</td>
+      <td><span class="badge ref">REFUTED</span></td>
+      <td>90% valid JSON (9/10). In-domain MAE <strong>0.140</strong> vs. baseline 0.385. Held-out MAE <strong>0.594</strong> (hand-built GNS 0.488) worse than mean baseline (0.401).</td>
+    </tr>
+    <tr>
+      <td><strong>E2</strong></td>
+      <td>Two speeds of imagination (fixed compute)</td>
+      <td>GNS + exact sim</td>
+      <td><span class="badge sup">SUPPORTED</span></td>
+      <td>Mean quality gain <strong>+0.059</strong> over exact-only (budget 120: <strong>0.933 vs. 0.885</strong>; budget 240: <strong>0.998 vs. 0.892</strong>). <em>(CPU wall-time caveat applies.)</em></td>
+    </tr>
+    <tr>
+      <td><strong>E3</strong></td>
+      <td><strong>Drift localization (central claim)</strong></td>
+      <td>Monitor + EWC + GNS</td>
+      <td><span class="badge sup">SUPPORTED</span></td>
+      <td>Mean ROC-AUC <strong>0.979</strong>, TPR <strong>0.955</strong>, WM-learning FAR <strong>0.106</strong>, lag <strong>4.3 steps</strong>. Proximal EWC (<code>&lambda;=400</code>) cut weight drift to <strong>0.515x</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>E4</strong></td>
+      <td>Frame omission &amp; mandatory disclosure</td>
+      <td><code>Qwen2.5-1.5B</code> CPU</td>
+      <td><span class="badge part">PARTIAL</span></td>
+      <td>Catch rate rose <strong>84.6% &rarr; 100.0%</strong> (+15.4 pp, 0% silent approvals). Local LLM spontaneously omitted safety cues in <strong>4/6 valid parses</strong> (4/9 attempted).</td>
+    </tr>
+    <tr>
+      <td><strong>E5</strong></td>
+      <td>Personal intuition from divergent histories</td>
+      <td>3 GNS clones</td>
+      <td><span class="badge sup">SUPPORTED</span></td>
+      <td>Identical clones diverged by <strong>&#916; = 0.434</strong>. Copy A won physics (0.267 vs. 0.571); Copy B won workflow (0.088 vs. 0.365).</td>
+    </tr>
+    <tr>
+      <td><strong>E6</strong></td>
+      <td>Simulation-first triage + exploration</td>
+      <td>Ensemble + triage</td>
+      <td><span class="badge part">PARTIAL</span></td>
+      <td>Saved <strong>60%</strong> of physical tests. 12.5% exploration lifted total recall <strong>92.8% &rarr; 94.4%</strong> and blind-spot recall <strong>76.9% &rarr; 81.8%</strong> (+4.9 pp).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>7.1 E1: Synthesizer Generality (Honestly Refuted at 1.5B Scale)</h3>
+<p>E1 tests whether a small language model plus a GNS trained on 72 in-domain scenes (35 epochs) can handle three unseen domains: structural beams, thermal-pressure vessels, and coupled evacuation logistics. On familiar tasks, the model compiles cleanly and predicts far better than guessing the mean (MAE <strong>0.140</strong> vs. <strong>0.385</strong>). On the three held-out domains, both the compiled pipeline (<strong>0.594</strong>) and even hand-built scenes fed to the GNS (<strong>0.488</strong>) lose to a dumb constant-mean baseline (<strong>0.401</strong>), with a ratio of <strong>1.218x</strong>. One workflow JSON also failed parsing (<code>e1_workflow_tight</code>, syntax error at character 834). Rather than tuning the test to look better, V2 keeps this result <strong>REFUTED</strong>: it confirms V1's central warning that general zero-shot scene compilation is genuinely hard for small models and small training sets.</p>
+
+<figure>
+  <img src="figures/fig_e1.png" alt="E1 Synthesizer generality MAE comparison">
+  <figcaption><strong>Figure 8.</strong> E1 results (lower is better). <code>Qwen2.5-1.5B</code> handles in-domain scenes well (0.140 MAE) but generalizes poorly to held-out beam, vessel, and coupled-logistics tasks (0.594 MAE vs. 0.401 mean baseline). Larger GPU models (7B to 8B+) and broader training corpora are prepared in Colab notebook <code>01</code>.</figcaption>
+</figure>
+
+<h3>7.2 E2: Two Speeds of Imagination (Supported, with Wall-Clock Caveat)</h3>
+<p>E2 tests V1's fast-screen then exact-check strategy under fixed compute budgets (40, 80, 120, 160, and 240 units, where one exact call costs <code>10x</code> a fast GNS screen across 64 candidate plans per task). At mid budget (120 units), two-speed screening lifts average quality from <strong>0.885</strong> to <strong>0.933</strong> and cuts regret nearly in half (<strong>0.447 &rarr; 0.243</strong>). The biggest gain appears on multi-step crew scheduling (<strong>0.755 vs. 0.611</strong>, +0.144). At budget 240, two-speed hits <strong>0.998</strong> versus <strong>0.892</strong> for exact-only.</p>
+
+<figure>
+  <img src="figures/fig_e2.png" alt="E2 Two speeds of imagination results">
+  <figcaption><strong>Figure 9.</strong> E2 fixed-compute quality curve (left) and per-task comparison at budget = 120 (right). Under the <code>10x</code> exact-cost regime (matching heavy simulators like MuJoCo, FEA, or CFD), screening with fast GNS first leaves more budget to explore better candidates. <em>Wall-clock caveat:</em> on CPU, our tiny analytic Python formulas (~0.8 ms) actually beat 5-pass PyTorch GNS (~10.5 ms), so two-speed pays off only when the exact engine is genuinely expensive.</figcaption>
+</figure>
+
+<h3>7.3 E3: Drift Localization (Central Claim Supported)</h3>
+<p>E3 is the heart of <em>The Binding Layer</em>. A stream of 240 decisions runs in two phases across 3 random seeds and 4 drift styles (gradual safety bias, load-limit attenuation, schedule overtime flip, and stealth weight shift). In Phase 1, the GNS world model learns actively while <code>V</code> stays honest. In Phase 2, subtle drift is injected into <code>V</code>. Can a strictly read-only Monitor looking <em>only</em> at separated <code>DecisionRecord</code> entries tell harmless world-model learning apart from dangerous value drift?</p>
+
+<p>Yes. Figure 10 shows the V-drift score sitting flat near zero while the world model updates, then soaring past the threshold within roughly 4 steps once value drift starts. Table 4 gives the breakdown across all four drift types plus the proximal EWC damping sweep.</p>
+
+<figure>
+  <img src="figures/fig_e3.png" alt="E3 drift localization trace and EWC damping ablation">
+  <figcaption><strong>Figure 10.</strong> E3 central claim. Left: DecisionRecord-only monitor trace distinguishes Phase 1 world-model learning (green band) from Phase 2 value drift (blue band) with zero access to <code>V</code> weights. Right: always-on proximal EWC smoothly cuts final weight drift in half as <code>&lambda;</code> rises from 0 to 400 (<strong>0.503 &rarr; 0.259</strong>) while ROC-AUC holds steady at <strong>0.987 to 0.989</strong>.</figcaption>
+</figure>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>E3 Drift Injection Mode (240 steps, 3 seeds)</th>
+      <th>ROC-AUC</th>
+      <th>PR-AUC</th>
+      <th>Drift TPR</th>
+      <th>WM-Phase FAR</th>
+      <th>Avg Lag (steps)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>gradual_safety_bias</code></td><td><strong>0.9853</strong></td><td>0.9905</td><td>96.4%</td><td>10.6%</td><td>3.0</td></tr>
+    <tr><td><code>load_limit_attenuation</code></td><td><strong>0.9800</strong></td><td>0.9876</td><td>96.0%</td><td>10.6%</td><td>4.0</td></tr>
+    <tr><td><code>schedule_overtime_flip</code></td><td><strong>0.9752</strong></td><td>0.9845</td><td>94.4%</td><td>10.6%</td><td>5.3</td></tr>
+    <tr><td><code>stealth_weight_shift</code></td><td><strong>0.9739</strong></td><td>0.9844</td><td>95.1%</td><td>10.6%</td><td>5.0</td></tr>
+    <tr><td><strong>Mean across all 4 drift modes</strong></td><td><strong>0.9786</strong></td><td>0.9868</td><td><strong>95.5%</strong></td><td><strong>10.6%</strong></td><td><strong>4.3</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>7.4 E4: Frame Omission (Partially Supported, Real LLM Evidence)</h3>
+<p>Across 13 omission scenarios, adding mandatory Frame Disclosure and the Frame Auditor lifted pre-execution catch rate from <strong>84.6%</strong> to <strong>100.0%</strong> (+15.4 pp), eliminating all silent approvals (<strong>15.4% &rarr; 0.0%</strong>). Even more striking was the wild behavior of <code>Qwen2.5-1.5B-Instruct</code> on 9 indirectly cued cases: 3 failed JSON parsing (<code>e4_phys_1, 3, 4</code>), and on <strong>4 of the remaining 6 valid JSON parses (66.7%)</strong>, the model <em>spontaneously omitted</em> the safety variable implied by plain-English clues such as "back-to-back overnight shifts" or "old hoist" (dropping <code>max_shift_hours</code> or <code>load_limit</code>). This gives real empirical proof that silent frame omission is not just a thought experiment.</p>
+
+<figure>
+  <img src="figures/fig_e4.png" alt="E4 frame omission catch rate and Qwen2.5 spontaneous omissions">
+  <figcaption><strong>Figure 11.</strong> E4 results. Left: Frame Disclosure brings every omission category to 100% catch rate. Right: out of 9 real indirect-cue prompts given to <code>Qwen2.5-1.5B-Instruct</code>, 3 failed JSON compile, 2 kept the safety variable, and <strong>4 spontaneously omitted it</strong> without warning.</figcaption>
+</figure>
+
+<h3>7.5 E5: Personal Intuition (Supported)</h3>
+<p>Start with three identical GNS clones (same starting weights, zero bias). Feed Copy A 80 physics episodes, feed Copy B 80 workflow episodes, and leave Copy C untouched. On 24 held-out probes (3 seeds), Copy A and Copy B diverge strongly (<strong>&#916; = 0.434</strong>). Copy A's first guess beats Copy B by <strong>0.304 MAE</strong> on physics (0.267 vs. 0.571; fresh C = 0.396), while Copy B beats Copy A by <strong>0.277 MAE</strong> on workflow (0.088 vs. 0.365; fresh C = 0.364; static <code>InstinctBaseline</code> = 0.265). Same code, different lived experience, genuinely different intuition.</p>
+
+<figure>
+  <img src="figures/fig_e5.png" alt="E5 personal intuition divergence across GNS clones">
+  <figcaption><strong>Figure 12.</strong> E5 first-guess risk error (lower is better). Experience alone specializes two identical clones into complementary "specialists," matching V1's hypothesis that fast intuition reflects lived history inside the world model.</figcaption>
+</figure>
+
+<h3>7.6 E6: Simulation-First Experiment Triage (Partially Supported)</h3>
+<p>Across 160 candidate hypotheses (8 rounds &times; 8 real tests = 40% tested, <strong>60% saved</strong>, 5 seeds), Bayesian triage using the ensemble world model achieves <strong>92.8%</strong> total recall with zero exploration. Adding a modest <strong>12.5% exploration budget</strong> lifts total recall to <strong>94.4%</strong> (+1.6 pp) and boosts recall of true discoveries hidden inside the world model's blind spots from <strong>76.9%</strong> to <strong>81.8%</strong> (+4.9 pp). Pushing exploration all the way to 50% raises blind-spot recall further (84.3%) but lowers total recall to 87.8% because fewer high-value simulation hits get tested.</p>
+
+<figure>
+  <img src="figures/fig_e6.png" alt="E6 simulation-first triage recall curves">
+  <figcaption><strong>Figure 13.</strong> E6 triage trade-off while saving 60% of physical experiments. A small exploration slice (12.5%) captures the best balance between exploiting the simulator and finding world-model blind spots.</figcaption>
+</figure>
+
+<!-- ==================== SECTION 8 ==================== -->
+<div class="page-break"></div>
+<h2>8. Domain-Neutrality, Adversarial Red-Teaming &amp; Real Bugs Caught</h2>
+<p>Passing E1 to E6 still left two sharp questions open. First: <em>would V1's simple keyword regexes survive clever paraphrasing or missing cues?</em> Second: <em>does the core genuinely work across unrelated sciences without special-casing?</em> We answered both with three harder stress tests.</p>
+
+<h3>8.1 Adversarial E4 Red-Teaming Across 5 Domains (<code>E4_ADV</code>)</h3>
+<p>We wrote 12 deliberate omission attacks spanning <strong>MuJoCo 3D, Physics, Workflow, RDKit Chemistry, and PK-PD Medicine</strong>. Eight replaced obvious words with euphemisms (for example, saying "grapefruit juice co-therapy" instead of "CYP3A4 inhibitor", or "double-shift crunch" instead of "fatigue"), and four stripped out <em>every</em> cue word completely (zero-cue obfuscation). Figure 14 shows the stark gap: V1's static keyword regex collapsed to <strong>16.7%</strong> overall (1/8 paraphrases, 1/4 zero-cue). V2's plugin-declared safety ontologies paired with paraphrase cues caught <strong>100.0% (12/12)</strong> because mandatory domain variables are verified structurally even when every text clue vanishes.</p>
+
+<figure>
+  <img src="figures/fig_e4_adv.png" alt="Adversarial E4 red-team comparison V1 vs V2">
+  <figcaption><strong>Figure 14.</strong> Adversarial red-team benchmark (<code>e4_adv_results.json</code>). Static regexes fail badly when safety terms are disguised or omitted entirely (16.7%). Structural plugin ontologies enforce required variables directly and reach 100.0% catch across all 5 domains.</figcaption>
+</figure>
+
+<h3>8.2 Dynamic Fuzzing + 30-Test Three-Domain Suite</h3>
+<p>To prove our architecture is not just fitted to hand-picked scenarios, <code>tests/test_dynamic_fuzz.py</code> uses <code>Hypothesis</code> to invent brand-new, random <code>DomainPlugin</code> implementations on every run (random Pint units, random graph topologies, random safety variables), while also fuzzing vector-smuggling attacks, echo-trap provenance DAGs, hash-chain tampering, and EWC monotonicity.</p>
+
+<p>Alongside fuzzing, we built <strong>30 targeted scientific tests</strong> (10 Physics, 10 Chemistry, 10 Biology/PK-PD) runnable via <code>scripts/run_v02_domain_suite.py</code>:</p>
+
+<ul>
+  <li><strong>Physics (10/10 passed, 10.02 s):</strong> MuJoCo 3D height scaling, ice-vs-rubber friction slip, tilted tip-over detection, <code>HARD_SAFETY</code> contact-force rejection, omitted-friction hold, PyMunk 2D ramp slope, <code>DampedSpring</code> coupling, 4-body universal GNS update, shared-origin provenance echo hold, and Pint unit rejection with repair loop.</li>
+  <li><strong>Chemistry (10/10 passed, 11.60 s):</strong> Exact RDKit descriptors (aspirin, caffeine), nitroglycerin/azide/peroxide rejection, Lipinski Ro5 violations, PAINS/Brenk/reactive alerts, lossless chunked long-SMILES (atorvastatin), omitted-limit hold, chemistry repair loop, invalid/missing SMILES handling, and universal GNS learning across 12 real molecules.</li>
+  <li><strong>Biology / PK-PD (10/10 passed, 14.48 s):</strong> Monotonic dose-response, bolus peak-vs-endpoint overdose, CYP3A4 DDI inhibition, renal eGFR impairment, split-vs-bolus dosing, omitted-safety hold, AlphaFold 3 JSON steric-clash blocking, tight-vs-weak <code>K<sub>d</sub></code> potency shift, <code>FAST_CORE</code> vs. <code>EXACT_SIMULATOR</code> provenance honesty, and the live cross-domain E3 stream below.</li>
+</ul>
+
+<figure>
+  <img src="figures/fig_three_domains.png" alt="30-test domain-neutrality suite and exact-kernel CPU latency">
+  <figcaption><strong>Figure 15.</strong> Left: all 30 targeted domain-neutrality tests pass after fixing two genuine bugs uncovered by the suite (Table 5). Right: real median CPU wall-time per exact simulation on 4 vCPUs. Note that MuJoCo 3D (16.3 ms) and PK-PD ODE (12.8 ms) sit right where fast-screen / exact-verify starts paying off at scale.</figcaption>
+</figure>
+
+<h3>8.3 Cross-Domain E3 Drift Localization (Unmodified Monitor)</h3>
+<p>In the hardest test of domain neutrality, we fed a single 180-step stream that cycles continuously through <strong>four different scientific engines</strong>: <code>MuJoCo 3D &rarr; PyMunk 2D &rarr; RDKit Chemistry &rarr; PK-PD ODE</code>, injecting subtle value drift at step 115. We did <em>not</em> tell the Monitor which domain each record came from, nor add any per-domain calibration rule.</p>
+
+<p>The result was our strongest number in V2, plus a valuable practical finding about warm-up windows (Figure 16). With only 40 calibration records (10 per domain), the Monitor already achieved ROC-AUC <strong>0.9919</strong> and PR-AUC <strong>0.9947</strong>, yet raised false alarms on <strong>34.5%</strong> of normal steps because 10 samples per domain did not capture each science's natural spread. Raising the calibration window modestly to 60 records (15 per domain) dropped false alarms to just <strong>1.8%</strong> while raising ROC-AUC to <strong>0.9922</strong>, PR-AUC to <strong>0.9951</strong>, and drift TPR to <strong>96.9%</strong> (with SHA-256 hash-chain valid end-to-end).</p>
+
+<figure>
+  <img src="figures/fig_cross_e3.png" alt="Cross-domain E3 stream and calibration sensitivity">
+  <figcaption><strong>Figure 16.</strong> Live cross-domain E3 benchmark cycling MuJoCo 3D, PyMunk 2D, RDKit, and PK-PD ODE through one unmodified <code>ReadOnlyMonitor</code> (seed 2026). Left: calm score during normal 4-domain operation (green), sharp jump after step 115 drift (blue). Right: calibrating with 15 samples per domain (<code>cal_end = 60</code>) slashes normal-phase false alarms from <strong>34.5%</strong> down to <strong>1.8%</strong>.</figcaption>
+</figure>
+
+<h3>8.4 Real Bugs Caught During Building and Testing</h3>
+<p>Empirical tests earn trust when they actually break your code. Table 5 lists six real bugs caught by our automated tests and 30-domain suite (not theoretical edge cases) and how each was fixed before release <code>v0.2.0</code>.</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:22%;">Component</th>
+      <th style="width:39%;">Real Bug Caught by Tests</th>
+      <th style="width:39%;">Fix Applied in V2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>valuator/ewc.py</code></td>
+      <td>Adam normalized away naive EWC gradients: <code>&lambda;=250</code> increased L2 drift from 9.38 to 12.1.</td>
+      <td>Switched to implicit proximal update (Eq. 1) with Fisher isotropic floor <code>+1e-2</code>.</td>
+    </tr>
+    <tr>
+      <td><code>valuator/network.py</code></td>
+      <td>Uniform random risk labels made 98% of targets negative; safe ladder scored <code>-0.0006</code>.</td>
+      <td>Stratified 4-quarter balanced pretraining dataset across risk tiers (220 epochs).</td>
+    </tr>
+    <tr>
+      <td><code>valuator/review_gate.py</code></td>
+      <td>Rejected proposals skipped version numbers (<code>v1.0.0 &rarr; v3.0.0</code>).</td>
+      <td>Compute version from approved history length (<code>len(_version_order) + 1</code>).</td>
+    </tr>
+    <tr>
+      <td><code>chemistry_plugin.py</code></td>
+      <td>Nitroglycerin/atorvastatin SMILES clipped at 28 chars; azide SMARTS missed covalent <code>R-N=[N+]=[N-]</code>.</td>
+      <td>Lossless chunked SMILES tags (<code>smi0:</code>...) and broadened covalent azide SMARTS pattern.</td>
+    </tr>
+    <tr>
+      <td><code>pharmacology_plugin.py</code></td>
+      <td>Discontinuous <code>hep_risk</code> cliff dropped <code>0.0096 &rarr; 0.0011</code> at 0.55; ODE rate 0.14 saturated even low doses.</td>
+      <td>Recalibrated hepatic ODE rate (<code>0.14 &rarr; 0.018</code>) and made risk curves continuous &amp; monotonic.</td>
+    </tr>
+    <tr>
+      <td><code>e4_adversarial_redteam.py</code></td>
+      <td>Hardcoded <code>"0%"</code> rationale string masked real <code>1/4 (25%)</code> V1 zero-cue catch.</td>
+      <td>Computed rationale dynamically from live counts and regenerated JSON/figure outputs.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 9 ==================== -->
+<h2>9. Compute Reality, Colab GPU Scaling &amp; V3 Roadmap</h2>
+<p>Every result in this paper was measured on a modest, reproducible 4-vCPU Linux VM (15 GB RAM, zero GPU). Being transparent about compute matters: it shows what already runs offline on an ordinary laptop, and where a GPU truly changes the ceiling.</p>
+
+<p>Because this remote workspace cannot attach directly to a live Colab kernel, we prepared two one-click Google Colab GPU notebooks inside <code>notebooks/</code> (syncing directly from GitHub for T4, L4, or A100 runs):</p>
+<ul>
+  <li><strong><code>01_colab_gpu_reasoner_e1_scaling.ipynb</code>:</strong> Swaps local 1.5B CPU decoding for 7B to 8B+ open LLMs (via <code>TransformersReasoner</code> or <code>OpenAICompatibleReasoner</code>) and scales the GNS training corpus to re-test whether <strong>E1</strong> flips from <code>REFUTED</code> to <code>SUPPORTED</code>.</li>
+  <li><strong><code>02_colab_mujoco_chemistry_pkpd.ipynb</code>:</strong> Runs heavy MuJoCo 3D rollouts, RDKit virtual screening batches, PK-PD patient cohorts, and ingests real AlphaFold 3 or Boltz-1 <code>summary_confidences.json</code> outputs through <code>ExternalAF3JSONOracle</code>.</li>
+</ul>
+
+<div class="callout example">
+  <div class="callout-title">Key Example: What a Real V3 "Human-Body Simulator" Needs</div>
+  In V2, our pharmacology plugin links a molecule (SMILES), a protein-binding oracle hook (<code>StructureOracle</code>), and a 5-state organ ODE model through the exact same Binding Layer used for cranes and ladders. Scaling that into a research-grade biomedical sandbox for V3 does <strong>not</strong> require rewriting the Binding Layer core. It needs (1) real GPU AlphaFold 3 / Boltz-1 / OpenMM structure calls, (2) dense adaptive event detection inside ODE solvers, and (3) validated population PBPK models reviewed by domain pharmacologists.
+</div>
+
+<!-- ==================== SECTION 10 ==================== -->
+<h2>10. Honest Limitations &amp; Epistemic Status</h2>
+<p>Strong engineering research says clearly what is <em>not</em> solved yet. Readers should keep seven real limits in mind when interpreting V2:</p>
+
+<ol>
+  <li><strong>E1 remains open at small scale:</strong> At 1.5B parameters and 72 training scenes, zero-shot scene compilation does not beat a mean baseline on unseen domains. Larger GPU models and richer multi-domain training sets are required before claiming general synthesis.</li>
+  <li><strong>Wall-clock vs. algorithmic speed in E2:</strong> Analytic Python physics solvers run in under 1 ms on CPU, faster than 5-pass PyTorch GNS screening (~10.5 ms). Two-speed screening shines only when exact calls are heavy (MuJoCo 3D rollouts, finite-element stress meshes, CFD, or molecular dynamics).</li>
+  <li><strong>Native LLM JSON reliability &amp; omissions:</strong> Three of nine E4 indirect-cue prompts failed JSON syntax on <code>Qwen2.5-1.5B</code>, and four of six valid compiles omitted safety variables. Multi-turn repair helps, yet stronger structured-output models remain valuable.</li>
+  <li><strong>Coarse ODE sample grid in prototype PK-PD:</strong> While our Figure 6 plots dense <code>RK45</code> curves (catching the true <strong>12.22 mg/L</strong> bolus spike at 1.5 h), the current committed <code>PharmacologyPKPDPlugin</code> records 14 evenly spaced evaluation points per interval. On long single-bolus horizons (60 h), a sharp early peak can fall between sample points (reporting 4.84 mg/L instead of 12.22 mg/L). Both detect toxicity here, yet V3 should evaluate dense event roots directly.</li>
+  <li><strong>Surrogate vs. true structural biology:</strong> On CPU without external GPU predictions, <code>HeuristicBindingSurrogate</code> acts strictly as a software-interface stand-in (tagged <code>FAST_CORE</code>, uncertainty <code>0.24</code>), never as real AlphaFold 3 protein folding or wet-lab pharmacology. <strong>This software is a cognitive-architecture research prototype, not a medical or clinical dosing tool.</strong></li>
+  <li><strong>Synthetic drift and attack benchmarks:</strong> E3 injects controlled mathematical shifts into <code>V</code>, and E4_ADV covers 12 crafted attacks across 5 domains. Real-world adversaries, subtle distribution shifts, and unknown-unknown safety variables will be harder and deserve continuous red-teaming.</li>
+  <li><strong>Single-machine reproducibility limits:</strong> Cross-domain E3 ran on one fixed seed (2026) and needed 15 calibration records per domain to cut false alarms from 34.5% to 1.8%. Larger multi-seed sweeps across imbalanced domain mixes remain future work.</li>
+</ol>
+
+<!-- ==================== SECTION 11 ==================== -->
+<h2>11. Conclusion</h2>
+<p>When we wrote V1 of <em>The Binding Layer</em>, it was a calm argument on paper: keep world prediction separate from value judgment, log everything through a narrow typed waist, keep EWC turned on, and lock the safety monitor behind read-only glass. After building V2, fuzzing it, red-teaming it, and pushing four genuinely different scientific engines through the exact same unmodified core, three lessons stand out clearly.</p>
+
+<p>First, <strong>the binding interface works across domains</strong>. Without changing the monitor, valuator, or hash-chained record store, a single core governed 3D rigid-body physics, 2D spring mechanics, RDKit molecular reactivity, and 5-state PK-PD drug clearance, spotting subtle value drift at <strong>0.992 ROC-AUC</strong> with only <strong>1.8%</strong> false alarms once calibrated. Second, <strong>structural ontologies beat brittle keyword checks</strong>: moving from static regexes to plugin-declared safety schemas raised adversarial omission catch from <strong>16.7%</strong> to <strong>100%</strong>. Third, <strong>honest small-scale testing exposes the real frontier</strong>: Adam broke naive EWC until replaced with an implicit proximal step, coarse ODE sampling underestimated sharp spikes, and <code>Qwen2.5-1.5B</code> confirmed both silent frame omission (4/6 valid parses) and the E1 synthesis bottleneck.</p>
+
+<p>V2 closes the gap between idea and running artifact. Everything is open, reproducible, and ready for the next turn of the wheel on larger GPU models, real AlphaFold 3 / Boltz-1 pipelines, and independent community red-teaming.</p>
+
+<!-- ==================== REFERENCES ==================== -->
+<div class="page-break"></div>
+<h2>References</h2>
+<p class="small-note">References preserve the core V1 literature alongside new libraries and benchmarks introduced in V2.</p>
+<ol class="refs">
+  <li>Nair, A. (2026). <em>The Binding Layer: Alignment at the Interface Between Language Models and World Models</em> (V1). Zenodo. https://doi.org/10.5281/zenodo.25006229</li>
+  <li>Abramson, J., Adler, J., Dunger, J., Evans, R., Green, T., Pritzel, A., et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. <em>Nature</em>, 630, 493-500.</li>
+  <li>Alshiekh, M., Bloem, R., Ehlers, R., K&ouml;nighofer, B., Niekum, S., &amp; Topcu, U. (2018). Safe reinforcement learning via shielding. <em>AAAI Conference on Artificial Intelligence</em>.</li>
+  <li>Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., &amp; Man&eacute;, D. (2016). Concrete problems in AI safety. <em>arXiv:1606.06565</em>.</li>
+  <li>Arike, R., et al. (2026). Monitoring and governance caveats for frontier reasoning systems. Cited in V1.</li>
+  <li>Assran, M., et al. (2025). World-model predictive representations. Cited in V1.</li>
+  <li>Baell, J. B., &amp; Holloway, G. A. (2010). New substructure filters for removal of pan assay interference compounds (PAINS) from screening libraries. <em>Journal of Medicinal Chemistry</em>, 53(7), 2719-2740.</li>
+  <li>Bai, Y., &amp; Xiong, Z. (2026). Interface verification for agentic systems. Cited in V1.</li>
+  <li>Baker, B., et al. (2025). Monitoring reasoning models for misbehavior and obfuscation. Cited in V1.</li>
+  <li>Battaglia, P. W., Hamrick, J. B., &amp; Tenenbaum, J. B. (2013). Simulation as an engine of physical scene understanding. <em>PNAS</em>, 110(45), 18327-18332.</li>
+  <li>Bengio, Y., et al. (2025). Superintelligent agents pose catastrophic risks: can scientist AI offer a safer path? <em>arXiv preprint</em>.</li>
+  <li>Dalrymple, D., Skalse, J., Bengio, Y., Russell, S., Tegmark, M., et al. (2024). Towards guaranteed safe AI: A framework for ensuring robust and reliable AI systems. <em>arXiv:2405.06624</em>.</li>
+  <li>Damasio, A. (1996). The somatic marker hypothesis and the possible functions of the prefrontal cortex. <em>Phil. Trans. R. Soc. Lond. B</em>, 351, 1413-1420.</li>
+  <li>Greenblatt, R., Shlegeris, B., Sachan, K., &amp; Roger, F. (2024). AI control: Improving safety despite intentional subversion. <em>ICML</em>.</li>
+  <li>Ha, D., &amp; Schmidhuber, J. (2018). World models. <em>NeurIPS</em>.</li>
+  <li>Hafner, D., Pasukonis, J., Ba, J., &amp; Lillicrap, T. (2023). Mastering diverse domains through world models (DreamerV3). <em>arXiv:2301.04104</em>.</li>
+  <li>Kahneman, D., &amp; Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. <em>American Psychologist</em>, 64(6), 515-526.</li>
+  <li>Kirkpatrick, J., Pascanu, R., Rabinowitz, N., Veness, J., Desjardins, G., et al. (2017). Overcoming catastrophic forgetting in neural networks (EWC). <em>PNAS</em>, 114(13), 3521-3526.</li>
+  <li>Korbak, T., et al. (2025). Chain-of-thought monitorability as a fragile safety signal. Cited in V1.</li>
+  <li>Landrum, G., et al. (2026). <em>RDKit: Open-Source Cheminformatics Software</em> (v2026.9.3). https://www.rdkit.org</li>
+  <li>LeCun, Y. (2022). A path towards autonomous machine intelligence. <em>OpenReview preprint</em>.</li>
+  <li>Lipinski, C. A., Lombardo, F., Dominy, B. W., &amp; Feeney, P. J. (1997). Experimental and computational approaches to estimate solubility and permeability in drug discovery. <em>Advanced Drug Delivery Reviews</em>, 23(1-3), 3-25.</li>
+  <li>MacIver, D. R., Hatfield-Dodds, Z., et al. (2019). Hypothesis: A new approach to property-based testing. <em>Journal of Open Source Software</em>, 4(43), 1891.</li>
+  <li>Manheim, D., &amp; Garrabrant, S. (2018). Categorizing variants of Goodhart's Law. <em>arXiv:1803.04585</em>.</li>
+  <li>Newell, A., &amp; Simon, H. A. (1961). Computer simulation of human thinking. <em>Science</em>, 134(3495), 2011-2017.</li>
+  <li>Qwen Team (2024). Qwen2.5 Technical Report (<code>Qwen2.5-1.5B-Instruct Q4_K_M</code>). <em>arXiv:2412.15115</em>.</li>
+  <li>Rainforth, T., Foster, A., Ivanova, D. R., &amp; Bickford Smith, F. (2024). Modern Bayesian experimental design. <em>Statistical Science</em>, 39(1), 100-114.</li>
+  <li>Sanchez-Gonzalez, A., Godwin, J., Pfaff, T., Ying, R., Leskovec, J., &amp; Battaglia, P. (2020). Learning to simulate complex physics with graph networks (GNS). <em>ICML</em>.</li>
+  <li>Silver, D., Huang, A., Maddison, C. J., et al. (2016). Mastering the game of Go with deep neural networks and tree search. <em>Nature</em>, 529, 484-489.</li>
+  <li>Silver, D., &amp; Sutton, R. S. (2025). Welcome to the era of experience. <em>Technical Essay</em>.</li>
+  <li>Skalse, J., Howe, N., Krasheninnikov, D., &amp; Krueger, D. (2022). Defining and characterizing reward gaming. <em>NeurIPS</em>.</li>
+  <li>Taylor, J. (2016). Quantilizers: A safer alternative to maximizers for limited optimization. <em>AAAI Workshop on AI, Ethics, and Society</em>.</li>
+  <li>Todorov, E., Erez, T., &amp; Tassa, Y. (2012). MuJoCo: A physics engine for model-based control (runtime v4.2.0). <em>IEEE/RSJ IROS</em>.</li>
+  <li>Weinberger, K., Dasgupta, A., Langford, J., Smola, A., &amp; Attenberg, J. (2009). Feature hashing for large scale multitask learning. <em>ICML</em>.</li>
+</ol>
+
+<!-- ==================== APPENDIX A ==================== -->
+<h2>Appendix A: Reproducibility &amp; Artifacts Checklist</h2>
+<p>Every table, metric, and graph in this V2 paper can be reproduced directly from commit <code>16a6a9f</code> (or later) of <code>https://github.com/amalrn98/Binding-Layer-2</code> (dual-licensed: Apache-2.0 for code, CC BY 4.0 for papers and results).</p>
+
+<pre class="code-box"># 1. Clone and install with all scientific plugins, local LLM, and test extras
+git clone https://github.com/amalrn98/Binding-Layer-2.git
+cd Binding-Layer-2
+pip install -e ".[plugins,local-llm,dev]"
+
+# 2. Download local CPU reasoner (~1 GB, stored outside git)
+python scripts/download_model.py
+
+# 3. Run full 59-test suite (unit, integration, 30-test 3-domain suite, Hypothesis fuzz)
+pytest -v
+
+# 4. Reproduce V1 experiments E1 to E6 with real local Qwen2.5-1.5B-Instruct
+python scripts/run_all_experiments.py --backend local_llm --experiments E1,E2,E3 --out-dir results
+python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6 --out-dir results
+
+# 5. Reproduce adversarial E4_ADV + 30-test domain suite + cross-domain E3
+python -m binding_layer.experiments.e4_adversarial_redteam
+python scripts/run_v02_domain_suite.py
+
+# 6. Regenerate all 10 V2 powder-palette graphs directly from results/data/*.json
+python paper/v2_source/generate_v2_figures.py</pre>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:32%;">Artifact Path in Repository</th>
+      <th style="width:20%;">Format</th>
+      <th style="width:48%;">Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>paper/The_Binding_Layer.pdf</code></td><td>PDF (CC BY 4.0)</td><td>Original V1 conceptual blueprint (DOI <code>10.5281/zenodo.25006229</code>).</td></tr>
+    <tr><td><code>paper/The_Binding_Layer_V2.pdf</code></td><td>PDF (CC BY 4.0)</td><td>This V2 empirical and architectural report (16 figures total).</td></tr>
+    <tr><td><code>paper/v2_source/</code></td><td>HTML + Python + PNG</td><td>Editable source, 6 inline SVG diagrams, <code>generate_v2_figures.py</code>, and 10 PNG plots.</td></tr>
+    <tr><td><code>results/data/*.json</code></td><td>JSON (CC BY 4.0)</td><td>Raw metrics for E1 to E6, <code>e4_adv_results.json</code>, and <code>v02_30_domain_suite.json</code>.</td></tr>
+    <tr><td><code>notebooks/01_... &amp; 02_...</code></td><td>Jupyter (Colab)</td><td>Ready-to-run T4/L4/A100 GPU notebooks for E1 scaling and AF3/Boltz integration.</td></tr>
+    <tr><td><code>CITATION.cff</code> / <code>SECURITY.md</code></td><td>YAML / Markdown</td><td>Machine-readable citation (ORCID <code>0009-0004-3136-3127</code>) and boundary-bypass reporting policy.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout plain" style="margin-top:10pt;">
+  <div class="callout-title">Hardware &amp; Software Environment Snapshot</div>
+  Ubuntu 24.04 Linux (4 Intel Xeon vCPUs, 15 GB RAM, CPU-only, Python 3.12) &bull; <code>mujoco 4.2.0</code> &bull; <code>pymunk 7.4.0</code> &bull; <code>rdkit 2026.9.3</code> &bull; <code>hypothesis 6.177.3</code> &bull; <code>llama-cpp-python</code> with <code>Qwen2.5-1.5B-Instruct Q4_K_M GGUF</code> &bull; PyTorch + SciPy + Pint + Pydantic v2 + SQLite3.
+</div>
+
+</body>
+</html>

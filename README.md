@@ -6,7 +6,7 @@
 [![Colab: E1/E4 GPU Scaling](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/01_colab_gpu_reasoner_e1_scaling.ipynb)
 [![Colab: Multi-Scientific Plugins](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amalrn98/Binding-Layer-2/blob/main/notebooks/02_colab_mujoco_chemistry_pkpd.ipynb)
 
-Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)** ([record page](https://zenodo.org/records/25006229)), repository **[`amalrn98/Binding-Layer-2`](https://github.com/amalrn98/Binding-Layer-2)**, and bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf).
+Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — published on Zenodo at **[https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)** ([record page](https://zenodo.org/records/25006229)), repository **[`amalrn98/Binding-Layer-2`](https://github.com/amalrn98/Binding-Layer-2)**, with V1 bundled at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf) and the **V2 empirical & architectural paper** (22 December 2026, 16 figures) at **[`paper/The_Binding_Layer_V2.pdf`](paper/The_Binding_Layer_V2.pdf)**.
 
 > **Division of responsibility, not hierarchy.** The Reasoner remains the first point of contact; the **Binding Layer** forms a domain-agnostic, typed, logged narrow waist through which every scene, forecast, frame disclosure, and valuation passes. Any scientific or operational substrate plugs in via `DomainPlugin` (MuJoCo 3D, PyMunk 2D, RDKit Chemistry, PK-PD ODE Pharmacology + AlphaFold 3/Boltz hook, or custom unseen domains). Values live in a learned neural **Valuator (`V`)** with **Elastic Weight Consolidation (EWC) always on**, anchored behind a versioned **Review Gate** with rollback, while a strictly **read-only Monitor** inspects only the separated `DecisionRecord` stream.
 
@@ -173,7 +173,9 @@ python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6
 
 ```text
 ├── paper/
-│   ├── The_Binding_Layer.pdf            # Original conceptual paper (Nair, 2026)
+│   ├── The_Binding_Layer.pdf            # Original V1 conceptual paper (Nair, 9 Dec 2026)
+│   ├── The_Binding_Layer_V2.pdf         # V2 empirical & architectural paper (22 Dec 2026)
+│   ├── v2_source/                       # Editable HTML, 6 SVG diagrams, 10 PNG plots + generator
 │   └── LICENSE                          # CC BY 4.0 (matches Zenodo)
 ├── notebooks/                           # Ready-to-run Google Colab GPU notebooks
 ├── configs/                             # Default runtime and E1–E6 configs
