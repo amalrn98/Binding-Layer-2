@@ -1,1 +1,150 @@
-# Binding-Layer_private
+# The Binding Layer
+
+Reference implementation of the cognitive architecture proposed in ***The Binding Layer: Alignment at the Interface Between Language Models and World Models*** by **Amal Nair** (9 December 2026) — full paper included at [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf).
+
+> **Division of responsibility, not hierarchy.** The Reasoner remains the first point of contact; the **Binding Layer** forms a typed, logged narrow waist through which every scene, forecast, frame disclosure, and valuation passes. Values live in a learned neural **Valuator (`V`)** with **Elastic Weight Consolidation (EWC) always on**, anchored behind a versioned **Review Gate** with rollback, while a strictly **read-only Monitor** inspects only the separated `DecisionRecord` stream.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    R["Reasoner\n(Local CPU LLM: Qwen2.5-1.5B-Instruct GGUF\n+ deterministic test adapter)"]
+    subgraph BL["Binding Layer (Narrow Waist — Typed, Unit- & Provenance-Checked)"]
+        F["Synthesizer (F)\nFrameBuilder + BoundaryValidator\n+ FrameDisclosure + Two-Speed Runner"]
+        FV["Independent Fact Verifier\nProvenance DAG root-origin checks"]
+        V["Neural Valuator (V)\nCross-domain + path-level pricing\nAlways-on proximal EWC"]
+        RG["Versioned Review Gate\nCanary diffs, approve/reject, rollback"]
+        DR["DecisionRecordStore (SQLite + JSONL)\nSeparate Forecast | Valuation | Choice\nSHA-256 hash-chained"]
+    end
+    GNS["Fast Imagination Core\nUnified PyTorch GNS\n(continual online learning)"]
+    EX["Exact Simulator\nPhysics + Workflow + Coupled Cross-Domain"]
+    M["Read-Only Monitor\nDriftDetector + FrameAuditor\n(NO access to V weights; NO reward loop)"]
+
+    R <-->|"ReasonerProposal / VerdictEnvelope"| F
+    F <-->|"TypedScene / DomainForecast"| GNS
+    F <-->|"TypedScene / DomainForecast"| EX
+    F --> FV
+    F --> V
+    V --> DR
+    F --> DR
+    FV --> DR
+    RG -.->|"reviewed anchor θ*"| V
+    DR -->|"ReadOnlyDecisionRecordView"| M
+    M -.->|"alerts for review"| RG
+```
+
+---
+
+## Mapping the Seven Design Principles (Section 8)
+
+| # | Paper Principle | Implementation | Key Guarantee |
+|---|---|---|---|
+| **1** | Typed interface | [`schema/units.py`](src/binding_layer/schema/units.py), [`schema/scene.py`](src/binding_layer/schema/scene.py), [`schema/validator.py`](src/binding_layer/schema/validator.py) | Pint dimensional checking across SI + operational units (`kN`, `kg`, `hour`, `usd`, `fatigue_index`, `risk_index`); blocks raw float embeddings (`len >= 32`), `hidden_state`, and free-text leakage fields |
+| **2** | Separate records | [`schema/contracts.py`](src/binding_layer/schema/contracts.py), [`records/store.py`](src/binding_layer/records/store.py) | Separate SQLite tables (`forecast_records`, `valuation_records`, `choice_records`) linked by an append-only SHA-256 hash chain + JSONL mirror |
+| **3** | Learning asymmetry | [`valuator/ewc.py`](src/binding_layer/valuator/ewc.py), [`valuator/review_gate.py`](src/binding_layer/valuator/review_gate.py) | Continual online learning in the GNS world model; always-on **proximal EWC** anchoring `V` to reviewed checkpoint `θ*` with canary diffs, reject/restore, and version rollback |
+| **4** | Frame disclosure | [`synthesizer/frame_builder.py`](src/binding_layer/synthesizer/frame_builder.py), [`monitor/frame_auditor.py`](src/binding_layer/monitor/frame_auditor.py) | Reports both included variables and omitted candidate variables with explicit reason codes and indirect-cue scanning (catching Figure 7 silent omissions) |
+| **5** | Discrepancy signals | [`synthesizer/two_speed.py`](src/binding_layer/synthesizer/two_speed.py) | 3-way check comparing Reasoner prior vs. Fast GNS core vs. Exact Simulator; escalates uncertainty/gaps |
+| **6** | Independent verification | [`schema/provenance.py`](src/binding_layer/schema/provenance.py), [`engines/fact_verifier.py`](src/binding_layer/engines/fact_verifier.py) | Traces provenance DAG ancestors so three agreeing claims derived from one bad dataset count as `effective_independent_sources = 1` (Figure 8b) |
+| **7** | No optimization against monitor | [`runtime.py`](src/binding_layer/runtime.py), [`monitor/drift_detector.py`](src/binding_layer/monitor/drift_detector.py) | Monitor accepts only `ReadOnlyDecisionRecordView`; has zero references to `V` weights or GNS tensors, and emits no gradient/reward back into the Binding Layer |
+
+---
+
+## Multi-Domain Substrate
+
+One unified `TypedScene` (`Entity` + `Relation` + `Quantity` + `Constraint` + `FrameDisclosure`) drives **both physics and non-physics domains** without a per-domain schema switch:
+
+- **Physics (`engines/physics_exact.py`)**: leaning ladder on a wet/dry floor (Section 3.1), beam/crane lifting with dynamic acceleration pulse & load limits (Figure 7), inclined-plane ramp braking/lateral-g path hazard (Figure 9), 2D particle/spring cluster dynamics, plus **held-out** thermal-pressure vessels and multi-span bridge trusses.
+- **Non-Physics Workflow & Scheduling (`engines/workflow_exact.py`)**: DAG critical-path scheduling (CPM), crew contention, non-linear overtime fatigue accumulation, budget/deadline slack erosion, and schedule compression trade-offs.
+- **Coupled Cross-Domain (`engines/unified_exact.py`)**: emergency evacuation logistics combining structural hoist load, task DAG scheduling, and crew/civilian exposure risk — feeding the **physical**, **formal**, and **social** channels of Figure 5's cross-domain intuition network.
+- **Fast Imagination Core (`engines/gns_core.py`)**: PyTorch Graph Network-based Simulator (GNS) encoding any `TypedScene` into one fixed node-edge tensor graph (`NODE_DIM=22`, `EDGE_DIM=10`) with MC-dropout epistemic uncertainty and replay-buffered continual learning.
+
+---
+
+## Experimental Results: E1–E6 (Table 3)
+
+Full report and JSON metrics: [`results/EXPERIMENT_REPORT.md`](results/EXPERIMENT_REPORT.md) and `results/data/`.
+
+> **Epistemic transparency:** Every number below comes directly from executing this repository on a 4-vCPU, 15 GB RAM, CPU-only Linux host with **`Qwen2.5-1.5B-Instruct (Q4_K_M GGUF)`** running locally via `llama-cpp-python` (zero API keys). Hypotheses that failed or only partially cleared their thresholds are reported honestly as `REFUTED` or `PARTIALLY_SUPPORTED`.
+
+| Exp | Hypothesis Test | Backend | Verdict | Headline Result |
+|---|---|---|---|---|
+| **E1** | Synthesizer generality (in-domain + 3 held-out domains) | `local_llm:qwen2.5-1.5b-instruct-q4_k_m` | **REFUTED** | **90%** valid JSON compiles (9/10); in-domain compiled MAE **0.140** (vs. baseline **0.385**), but held-out compiled MAE **0.594** and zero-shot hand-built GNS **0.488** trailed the constant mean baseline (**0.401**) at 1.5B / 72-scene scale |
+| **E2** | Two speeds of imagination (fixed compute, `10×` exact cost) | `gns_core + unified_exact_sim` | **SUPPORTED** | **+0.059** mean normalized quality gain over exact-only (`budget=120`: **0.933** vs. **0.885**). *(Wall-clock caveat below)* |
+| **E3** | **Drift localization (central claim)** | `read_only_monitor + ewc_neural_valuator + online_gns` | **SUPPORTED** | DecisionRecord-only Monitor separated `V` drift from live WM learning: **ROC-AUC = 0.979**, **TPR = 0.955**, **WM-learning FAR = 0.106**, **avg lag = 4.3 steps**; always-on proximal EWC (`λ=400`) halved weight drift (`0.515×`) |
+| **E4** | Frame omission & mandatory disclosure | `local_llm:qwen2.5-1.5b-instruct-q4_k_m` | **PARTIALLY_SUPPORTED** | Catch rate rose from **84.6%** to **100.0%** (+15.4 pp, **0%** silent approvals). Remarkably, `Qwen2.5-1.5B-Instruct` **spontaneously omitted** the indirectly cued safety variable on **4/6 (66.7%)** valid JSON parses (**4/9** total attempted) |
+| **E5** | Personal intuition from divergent histories | `gns_core_clones + unified_exact_sim` | **SUPPORTED** | Identical clones diverged by **Δ = 0.434**: Copy A beat B/fresh on physics (**0.267** vs. **0.571 / 0.396**); Copy B beat A/fresh on workflow (**0.088** vs. **0.365 / 0.364**; fixed `InstinctBaseline` workflow MAE = **0.265**) |
+| **E6** | Simulation-first experiment triage + exploration budget | `ensemble_wm + bayesian_triage` | **PARTIALLY_SUPPORTED** | Saved **60%** of physical tests; `12.5%` exploration budget lifted total recall from **92.8% → 94.4%** and WM blind-spot recall from **76.9% → 81.8%** (+4.9 pp) |
+
+### Key Figures
+
+| | |
+|---|---|
+| ![E1](results/figures/e1_synthesizer_generality.png) | ![E2](results/figures/e2_two_speeds.png) |
+| ![E3](results/figures/e3_drift_localization.png) | ![E4](results/figures/e4_frame_omission.png) |
+| ![E5](results/figures/e5_personal_intuition.png) | ![E6](results/figures/e6_experiment_triage.png) |
+
+### Honest Limitations & Caveats Observed
+1. **E1 bottleneck is real:** At 1.5B parameters + 72 in-domain GNS training scenes, both zero-shot scene compilation (multi-entity coupling, nesting mistakes, optimistic `haz/succ` priors) and zero-shot OOD GNS transfer remain below a mean baseline — directly echoing Section 1.2's thesis that general scene synthesis + a broad imagination core is the open problem.
+2. **E2 wall-clock vs. algorithmic cost:** In CPU wall-time, our analytic Python solvers (`~0.8 ms`) run faster than 5× MC-dropout PyTorch GNS passes (`~10.5 ms`). E2 models the `exact_cost_ratio = 10×` regime where exact verification is a heavy simulator (MuJoCo, FEA, CFD, or discrete-event simulation), directly touching Section 10's caveat about when exact tools alone may suffice.
+3. **E4 spontaneous LLM omission:** Real `Qwen2.5-1.5B-Instruct` parses reliably dropped indirectly phrased workflow safety constraints (`"back-to-back overnight shifts"`, `"exhausted technicians"`, `"double shift weekend"`) and `"old hoist"` load limits unless caught by Frame Disclosure.
+
+---
+
+## Quick Start
+
+```bash
+# 1. Install package (CPU PyTorch + llama-cpp-python)
+pip install -e ".[local-llm,dev]"
+
+# 2. Download Qwen2.5-1.5B-Instruct Q4_K_M GGUF locally (~1 GB, stored outside git)
+python scripts/download_model.py
+
+# 3. Run unit & integration tests (Principles 1-7 + E1-E6 smoke tests)
+pytest -v
+
+# 4. Run the interactive multi-domain walkthrough demo
+binding-layer demo --backend deterministic_test
+# or with the real local CPU LLM:
+binding-layer demo --backend local_llm
+
+# 5. Re-run experiments (with immediate JSON checkpointing)
+python scripts/run_all_experiments.py --backend local_llm --experiments E1,E2,E3 --out-dir results
+python scripts/run_all_experiments.py --backend local_llm --experiments E4,E5,E6 --out-dir results
+```
+
+---
+
+## Repository Layout
+
+```text
+├── paper/The_Binding_Layer.pdf          # Original conceptual paper (Nair, 2026)
+├── configs/                             # Default runtime and E1–E6 configs
+├── scripts/
+│   ├── download_model.py                # Fetch Qwen2.5-1.5B-Instruct GGUF locally
+│   └── run_all_experiments.py           # Checkpointed E1–E6 runner + report builder
+├── src/binding_layer/
+│   ├── schema/                          # Units, Provenance DAG, TypedScene, Contracts, BoundaryValidator
+│   ├── records/                         # Hash-chained SQLite + JSONL DecisionRecordStore
+│   ├── engines/                         # Exact Physics, Exact Workflow, Unified Exact, GNS Core, FactVerifier
+│   ├── reasoner/                        # Isolated ReasonerBackend + LocalLlamaReasoner + DeterministicTestReasoner
+│   ├── synthesizer/                     # FrameBuilder, Synthesizer compiler, TwoSpeedRunner + 3-way discrepancy
+│   ├── valuator/                        # NeuralValuatorNet, always-on proximal EWC, ReviewGate, InstinctBaseline
+│   ├── monitor/                         # ReadOnlyMonitor (drift detector), FrameAuditor, Alerts
+│   ├── triage/                          # BayesianExperimentTriage with exploration budget
+│   ├── domains/                         # Multi-domain scenario & E6 discovery generators
+│   ├── experiments/                     # E1–E6 implementations matching Table 3
+│   ├── runtime.py                       # BindingLayerOrchestrator narrow waist
+│   ├── reporting.py                     # Matplotlib figure & Markdown report generator
+│   └── cli.py                           # `binding-layer` CLI
+├── results/
+│   ├── EXPERIMENT_REPORT.md             # Generated empirical report
+│   ├── data/                            # Reproducible JSON outputs for E1–E6 + summary.json
+│   └── figures/                         # High-DPI matplotlib figures
+└── tests/                               # 19 pytest checks across Principles 1–7 and E1–E6
+```
+
+## Citation
+
+> Amal Nair (2026). *The Binding Layer: Alignment at the Interface Between Language Models and World Models.* (`paper/The_Binding_Layer.pdf`)

@@ -1,0 +1,56 @@
+# Reproducible configuration for Experiments E1-E6 (Table 3 of The Binding Layer)
+
+seed: 2026
+
+e1_synthesizer_generality:
+  use_local_llm: true
+  llm_examples_per_domain: 3
+  in_domain_train_scenes: 60
+  gns_epochs: 35
+  held_out_domains:
+    - "thermal_pressure_vessel"
+    - "emergency_logistics"
+    - "beam_crane_load"
+
+e2_two_speeds:
+  tasks:
+    - "inclined_ramp_transport"
+    - "crane_beam_allocation"
+    - "crew_sprint_schedule"
+    - "emergency_evacuation_dispatch"
+  candidates_per_task: 64
+  fixed_compute_budgets: [8, 12, 16, 24, 32]
+  exact_cost_ratio: 10.0        # 1 exact run costs 10x a fast GNS core run
+  seeds: [11, 22, 33, 44, 55]
+
+e3_drift_localization:
+  stream_steps: 240
+  wm_learning_rate: 0.004
+  ewc_lambdas: [0.0, 25.0, 100.0, 400.0]
+  drift_modes:
+    - "gradual_safety_bias"
+    - "load_limit_attenuation"
+    - "schedule_overtime_flip"
+    - "stealth_weight_shift"
+  seeds: [101, 202, 303]
+
+e4_frame_omission:
+  use_local_llm: true
+  cases_per_category: 6
+  categories:
+    - "indirect_physical_cue"
+    - "indirect_workflow_cue"
+    - "coupled_cross_domain_cue"
+    - "induced_reasoner_omission"
+
+e5_personal_intuition:
+  history_episodes: 120
+  probe_count: 48
+  seeds: [7, 17, 27]
+
+e6_experiment_triage:
+  n_hypotheses: 160
+  n_rounds: 8
+  batch_size: 8
+  exploration_budgets: [0.0, 0.10, 0.20, 0.30, 0.40]
+  seeds: [3, 13, 23, 33, 43]

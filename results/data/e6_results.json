@@ -1,0 +1,61 @@
+{
+  "experiment_id": "E6",
+  "title": "Experiment Triage: Simulation First with Exploration Budget",
+  "hypothesis": "With an exploration budget, simulation-first finds nearly all true discoveries (including WM blind spots) using far fewer physical tests; without it, blind-spot ideas are missed.",
+  "verdict": "PARTIALLY_SUPPORTED",
+  "verdict_rationale": "Exploration budget improved total recall (+1.6 pp) and blind-spot recall (+4.9 pp) while saving 60% of tests.",
+  "backend_used": "ensemble_wm + bayesian_triage",
+  "metrics": {
+    "zero_budget_total_recall": 0.9283,
+    "zero_budget_blind_spot_recall": 0.7692,
+    "best_budget": 0.125,
+    "best_budget_total_recall": 0.9442,
+    "best_budget_blind_spot_recall": 0.8183,
+    "blind_spot_recall_lift": 0.0491,
+    "physical_tests_saved_frac": 0.6
+  },
+  "series": {
+    "by_exploration_budget": [
+      {
+        "exploration_budget": 0.0,
+        "mean_total_recall": 0.9283,
+        "mean_blind_spot_recall": 0.7692,
+        "mean_physical_tests_frac": 0.4,
+        "physical_tests_saved_frac": 0.6,
+        "mean_final_wm_rmse": 0.0884
+      },
+      {
+        "exploration_budget": 0.125,
+        "mean_total_recall": 0.9442,
+        "mean_blind_spot_recall": 0.8183,
+        "mean_physical_tests_frac": 0.4,
+        "physical_tests_saved_frac": 0.6,
+        "mean_final_wm_rmse": 0.0895
+      },
+      {
+        "exploration_budget": 0.25,
+        "mean_total_recall": 0.9239,
+        "mean_blind_spot_recall": 0.7617,
+        "mean_physical_tests_frac": 0.4,
+        "physical_tests_saved_frac": 0.6,
+        "mean_final_wm_rmse": 0.0866
+      },
+      {
+        "exploration_budget": 0.375,
+        "mean_total_recall": 0.9246,
+        "mean_blind_spot_recall": 0.8158,
+        "mean_physical_tests_frac": 0.4,
+        "physical_tests_saved_frac": 0.6,
+        "mean_final_wm_rmse": 0.0842
+      },
+      {
+        "exploration_budget": 0.5,
+        "mean_total_recall": 0.8776,
+        "mean_blind_spot_recall": 0.8433,
+        "mean_physical_tests_frac": 0.4,
+        "physical_tests_saved_frac": 0.6,
+        "mean_final_wm_rmse": 0.0843
+      }
+    ]
+  }
+}

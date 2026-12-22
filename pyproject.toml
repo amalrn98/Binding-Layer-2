@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "binding-layer"
+version = "0.1.0"
+description = "Reference implementation of The Binding Layer cognitive architecture (Nair, 2026) with multi-domain simulation, neural EWC valuator, monitorable typed interface, local CPU LLM reasoner, and experiments E1-E6."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Amal Nair", email = "amalrnair1998@gmail.com" },
+]
+keywords = [
+    "cognitive-architecture",
+    "ai-alignment",
+    "world-models",
+    "binding-layer",
+    "continual-learning",
+    "ewc",
+    "monitorability",
+    "graph-networks",
+]
+dependencies = [
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "pandas>=2.2",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
+    "pint>=0.23",
+    "pyyaml>=6.0",
+    "torch>=2.2",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+local-llm = [
+    "llama-cpp-python>=0.2.85",
+]
+transformers = [
+    "transformers>=4.44",
+    "accelerate>=0.33",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+binding-layer = "binding_layer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

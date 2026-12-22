@@ -1,0 +1,87 @@
+{
+  "experiment_id": "E2",
+  "title": "Two Speeds of Imagination (Fixed-Compute Optimization)",
+  "hypothesis": "Fast GNS core screening plus exact verification reaches higher design quality per unit of compute than exact-only simulation.",
+  "verdict": "SUPPORTED",
+  "verdict_rationale": "Two-speed screening outperformed exact-only by +0.059 normalized quality on average (at budget=120: 0.933 vs 0.885).",
+  "backend_used": "gns_core + unified_exact_sim",
+  "metrics": {
+    "mean_quality_gain": 0.0588,
+    "mid_budget_units": 120,
+    "mid_budget_exact_only_quality": 0.8855,
+    "mid_budget_two_speed_quality": 0.9334,
+    "candidates_per_task": 64,
+    "exact_cost_ratio": 10.0
+  },
+  "series": {
+    "budget_curve": [
+      {
+        "budget_units": 40,
+        "exact_only_quality": 0.8305,
+        "two_speed_quality": 0.8889,
+        "exact_only_regret": 0.7502,
+        "two_speed_regret": 0.4244,
+        "two_speed_exact_runs": 3.0,
+        "exact_only_exact_runs": 4.0
+      },
+      {
+        "budget_units": 80,
+        "exact_only_quality": 0.8782,
+        "two_speed_quality": 0.8924,
+        "exact_only_regret": 0.4943,
+        "two_speed_regret": 0.4044,
+        "two_speed_exact_runs": 7.0,
+        "exact_only_exact_runs": 8.0
+      },
+      {
+        "budget_units": 120,
+        "exact_only_quality": 0.8855,
+        "two_speed_quality": 0.9334,
+        "exact_only_regret": 0.4467,
+        "two_speed_regret": 0.2427,
+        "two_speed_exact_runs": 11.0,
+        "exact_only_exact_runs": 12.0
+      },
+      {
+        "budget_units": 160,
+        "exact_only_quality": 0.8902,
+        "two_speed_quality": 0.9566,
+        "exact_only_regret": 0.4269,
+        "two_speed_regret": 0.1632,
+        "two_speed_exact_runs": 15.0,
+        "exact_only_exact_runs": 16.0
+      },
+      {
+        "budget_units": 240,
+        "exact_only_quality": 0.8915,
+        "two_speed_quality": 0.9984,
+        "exact_only_regret": 0.4179,
+        "two_speed_regret": 0.0094,
+        "two_speed_exact_runs": 23.0,
+        "exact_only_exact_runs": 24.0
+      }
+    ],
+    "per_task_mid_budget": {
+      "inclined_ramp_transport": {
+        "exact_only_norm_quality": 0.9854,
+        "two_speed_norm_quality": 0.9973,
+        "gain": 0.0119
+      },
+      "ladder_rigging": {
+        "exact_only_norm_quality": 0.9941,
+        "two_speed_norm_quality": 0.9987,
+        "gain": 0.0046
+      },
+      "crew_sprint_schedule": {
+        "exact_only_norm_quality": 0.6106,
+        "two_speed_norm_quality": 0.7547,
+        "gain": 0.1441
+      },
+      "emergency_evacuation": {
+        "exact_only_norm_quality": 0.9519,
+        "two_speed_norm_quality": 0.983,
+        "gain": 0.0311
+      }
+    }
+  }
+}

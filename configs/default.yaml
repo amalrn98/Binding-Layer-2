@@ -1,0 +1,41 @@
+# Default configuration for The Binding Layer runtime
+
+seed: 42
+
+reasoner:
+  backend: "local_llm"          # "local_llm" | "transformers" | "deterministic_test"
+  model_repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+  model_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+  model_cache_dir: "~/.cache/binding_layer/models"
+  n_ctx: 4096
+  n_threads: 4
+  temperature: 0.1
+  max_tokens: 1024
+
+world_model:
+  gns_hidden_dim: 64
+  gns_num_layers: 3
+  gns_lr: 0.001
+  replay_capacity: 2048
+  online_update_steps: 4
+  discrepancy_threshold_rel: 0.20
+  discrepancy_threshold_abs: 0.15
+
+valuator:
+  hidden_dim: 48
+  lr: 0.0015
+  ewc_lambda: 50.0              # Always-on EWC anchor strength toward reviewed checkpoint
+  fisher_samples: 128
+  approval_threshold: 0.0       # Valuation score >= 0 is acceptable, < 0 rejected
+  hard_safety_margin: 0.05
+
+monitor:
+  residual_window: 24
+  drift_z_threshold: 2.5
+  cusum_threshold: 4.0
+  cusum_slack: 0.35
+  max_acceptable_omission_risk: 0.5
+
+records:
+  db_path: "binding_layer_records.db"
+  jsonl_path: "binding_layer_records.jsonl"

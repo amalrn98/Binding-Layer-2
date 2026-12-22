@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Local LLM weights & large runtime caches (download via scripts/download_model.py)
+models/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+.cache/
+
+# Ephemeral runtime DBs/logs (keep committed results/ JSON, MD, PNG)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+tmp/
+scratch/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
