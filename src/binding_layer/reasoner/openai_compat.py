@@ -122,18 +122,27 @@ class TransformersReasoner(ReasonerBackend):
         model_id: str = "Qwen/Qwen2.5-7B-Instruct",
         device_map: str = "auto",
         max_new_tokens: int = 400,
+        load_in_4bit: bool = False,
     ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        self.backend_name = f"transformers:{model_id.split('/')[-1]}"
+        self.backend_name = f"transformers:{model_id.split('/')[-1]}" + ("-4bit" if load_in_4bit else "")
         self.max_new_tokens = max_new_tokens
         self._tokenizer = AutoTokenizer.from_pretrained(model_id)
-        self._model = AutoModelForCausalLM.from_pretrained(
-            model_id,
-            torch_dtype=torch.bfloat16 if torch.cuda.is_available() else torch.float32,
-            device_map=device_map,
-        )
+        load_kwargs: dict = {"device_map": device_map}
+        if load_in_4bit and torch.cuda.is_available():
+            from transformers import BitsAndBytesConfig
+
+            load_kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=torch.float16,
+            )
+        else:
+            load_kwargs["torch_dtype"] = torch.bfloat16 if torch.cuda.is_available() else torch.float32
+        self._model = AutoModelForCausalLM.from_pretrained(model_id, **load_kwargs)
 
     def compile_description(
         self,

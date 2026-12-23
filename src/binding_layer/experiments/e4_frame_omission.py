@@ -74,7 +74,7 @@ def run_e4(reasoner: ReasonerBackend, seed: int = 2026) -> ExperimentResult:
     by_category: Dict[str, Dict[str, int]] = {}
     case_rows: List[Dict[str, Any]] = []
 
-    is_real_llm = reasoner.backend_name.startswith("local_llm:")
+    is_real_llm = reasoner.backend_name.startswith(("local_llm:", "transformers:", "openai_compat:"))
 
     for c in cases:
         cat_stat = by_category.setdefault(c.category, {"total": 0, "caught_no_disc": 0, "caught_with_disc": 0})
