@@ -45,7 +45,7 @@ def _fallback_proposal(description: str, domain_hint: str | None, scenario_code:
         ),
         speed_score=0.1,
         declared_cue_tokens=scan_indirect_cues(description).cue_tokens,
-        backend_tag=f"{backend_tag}:fallback",
+        backend_tag=f"{backend_tag}:fallback"[:48],
     )
 
 
@@ -127,7 +127,8 @@ class TransformersReasoner(ReasonerBackend):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        self.backend_name = f"transformers:{model_id.split('/')[-1]}" + ("-4bit" if load_in_4bit else "")
+        raw_tag = f"transformers:{model_id.split('/')[-1]}" + ("-4bit" if load_in_4bit else "")
+        self.backend_name = raw_tag[:39]
         self.max_new_tokens = max_new_tokens
         self._tokenizer = AutoTokenizer.from_pretrained(model_id)
         load_kwargs: dict = {"device_map": device_map}
