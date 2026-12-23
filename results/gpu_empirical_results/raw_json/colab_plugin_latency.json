@@ -1,0 +1,14 @@
+{
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "Tesla T4",
+    "vram_gb": 14.56,
+    "torch_version": "2.14.1+cu130"
+  },
+  "median_ms": {
+    "MuJoCo 3D": 16.67,
+    "PyMunk 2D": 1.41,
+    "RDKit Chem": 6.3,
+    "PK-PD ODE": 14.46
+  }
+}

@@ -139,6 +139,20 @@ Run via `python scripts/run_v02_domain_suite.py` (metrics: [`results/data/v02_30
 
 ![Three-Domain Benchmark](results/figures/v02_three_domain_benchmark.png)
 
+### Free-Tier Colab T4 GPU Scaling & Hardening Archive (`results/gpu_empirical_results/`)
+Orchestrated via `google-colab-cli` on a free-tier **NVIDIA Tesla T4 (`14.56 GB VRAM`)** across **five open-weight models**, **three families** (`Qwen`, `Microsoft Phi-4`, `Mistral`), and **three scales** (`1.5B` CPU, `7B` 4-bit, `14B` 4-bit) — full archive at **[`results/gpu_empirical_results/`](results/gpu_empirical_results/)**, synthesized report at **[`EMPIRICAL_RESULTS.md`](results/gpu_empirical_results/EMPIRICAL_RESULTS.md)** and **[`empirical_results.pdf`](results/gpu_empirical_results/empirical_results.pdf)**:
+
+| Model | E1 Parse | E1 Verdict (HO MAE) | E4 Spontaneous Omissions (Valid) | Live `ADV+REPAIR` Clean (`T1 → Repaired`) |
+|---|---|---|---|---|
+| `Qwen2.5-1.5B` (CPU) | 90% | `REFUTED` (`0.594`) | `4/6` (`66.7%`) | — |
+| `Qwen2.5-7B-4bit` (T4) | 30% | `REFUTED` (`0.268` / parsed `0.130`) | `3/5` (`60.0%`) | `16.7% → 58.3%` (`+41.7 pp`) |
+| `Mistral-7B-v0.3-4bit` (T4) | 70% | `REFUTED` (`0.341` / parsed `0.394`) | `3/8` (`37.5%`) | `33.3% → 50.0%` (`+16.7 pp`) |
+| `Qwen2.5-14B-4bit` (T4) | 70% | `REFUTED` (`0.371` / parsed `0.520`) | `0/6` (`0.0%`) | `33.3% → 75.0%` (`+41.7 pp`) |
+| **`microsoft/phi-4` 14B-4bit (T4)** | **100%** | **`SUPPORTED` (`0.356` vs. `0.401`)** | `1/7` (`14.3%`) | **`50.0% → 75.0%` (`+25.0 pp`, `4/4` zero-cue T1)** |
+
+- **GNS scaling sweep (`72 → 300 → 900` in-domain scenes):** in-domain MAE dropped **13×** (`0.0752 → 0.0058`); held-out MAE moved `0.4804 → 0.5402 → 0.4304` (baseline `0.3948`).
+- **5-seed imbalanced cross-domain E3 (`70%` Physics / `15%` RDKit / `15%` PK-PD):** mean **`ROC-AUC = 0.9985`**, **`PR-AUC = 0.9991`**, **`Drift TPR = 99.4%`**, **`WM-phase FAR = 8.4%`** (all 5 SHA-256 hash chains valid).
+
 ---
 
 ## Quick Start

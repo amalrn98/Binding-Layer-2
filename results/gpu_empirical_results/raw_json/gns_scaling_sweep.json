@@ -1,0 +1,31 @@
+{
+  "sweep": [
+    {
+      "n_train_per_family": 24,
+      "total_train_scenes": 72,
+      "gns_epochs": 35,
+      "in_domain_hand_built_mae": 0.0752,
+      "held_out_hand_built_mae": 0.4804,
+      "held_out_baseline_mae": 0.4006,
+      "elapsed_s": 21.98
+    },
+    {
+      "n_train_per_family": 100,
+      "total_train_scenes": 300,
+      "gns_epochs": 60,
+      "in_domain_hand_built_mae": 0.0492,
+      "held_out_hand_built_mae": 0.5402,
+      "held_out_baseline_mae": 0.3985,
+      "elapsed_s": 141.19
+    },
+    {
+      "n_train_per_family": 300,
+      "total_train_scenes": 900,
+      "gns_epochs": 75,
+      "in_domain_hand_built_mae": 0.0058,
+      "held_out_hand_built_mae": 0.4304,
+      "held_out_baseline_mae": 0.3948,
+      "elapsed_s": 532.47
+    }
+  ]
+}

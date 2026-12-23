@@ -1,0 +1,66 @@
+{
+  "mix": "70% Physics (35% MuJoCo / 35% PyMunk), 15% RDKit Chemistry, 15% PK-PD ODE",
+  "n_seeds": 5,
+  "mean_roc_auc": 0.9985,
+  "mean_pr_auc": 0.9991,
+  "mean_wm_phase_far": 0.0836,
+  "mean_drift_tpr": 0.9938,
+  "all_chains_valid": true,
+  "seeds": [
+    {
+      "seed": 2026,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "wm_phase_far": 0.1636,
+      "drift_tpr": 1.0,
+      "chain_valid": [
+        true,
+        null
+      ]
+    },
+    {
+      "seed": 2027,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "wm_phase_far": 0.0,
+      "drift_tpr": 0.9846,
+      "chain_valid": [
+        true,
+        null
+      ]
+    },
+    {
+      "seed": 2028,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "wm_phase_far": 0.0,
+      "drift_tpr": 1.0,
+      "chain_valid": [
+        true,
+        null
+      ]
+    },
+    {
+      "seed": 2029,
+      "roc_auc": 0.9997,
+      "pr_auc": 0.9998,
+      "wm_phase_far": 0.0182,
+      "drift_tpr": 1.0,
+      "chain_valid": [
+        true,
+        null
+      ]
+    },
+    {
+      "seed": 2030,
+      "roc_auc": 0.993,
+      "pr_auc": 0.9956,
+      "wm_phase_far": 0.2364,
+      "drift_tpr": 0.9846,
+      "chain_valid": [
+        true,
+        null
+      ]
+    }
+  ]
+}
