@@ -85,8 +85,10 @@ def _save(path: Path, data: Dict[str, Any]) -> None:
 def run_live_adv_and_repair(reasoner: TransformersReasoner, slug: str, out: Path) -> Dict[str, Any]:
     """Feed the 12 adversarial attacks directly to the real LLM & test RepairingSynthesizer recovery."""
     reg = default_plugin_registry()
-    validator = BoundaryValidator(registry=reg)
-    synth = Synthesizer(validator=validator, registry=reg)
+    from binding_layer.synthesizer.frame_builder import FrameBuilder
+
+    validator = BoundaryValidator()
+    synth = Synthesizer(validator=validator, frame_builder=FrameBuilder(registry=reg))
     repairer = RepairingSynthesizer(synth, max_repairs=2)
 
     cases = build_redteam_cases()
@@ -243,7 +245,9 @@ def run_imbalanced_cross_e3(out: Path) -> Dict[str, Any]:
         prauc = float(average_precision_score(y_true, y_score))
         far = float(np.mean(y_score[: drift_start - cal_end] >= 1.0))
         tpr = float(np.mean(y_score[drift_start - cal_end :] >= 1.0))
-        row = {"seed": seed, "roc_auc": round(auc, 4), "pr_auc": round(prauc, 4), "wm_phase_far": round(far, 4), "drift_tpr": round(tpr, 4), "chain_valid": store.verify_chain()}
+        cv = store.verify_chain()
+        chain_ok = bool(cv[0]) if isinstance(cv, tuple) else bool(cv)
+        row = {"seed": seed, "roc_auc": round(auc, 4), "pr_auc": round(prauc, 4), "wm_phase_far": round(far, 4), "drift_tpr": round(tpr, 4), "chain_valid": chain_ok}
         print("  [CROSS-E3-IMB]", row, flush=True)
         seed_rows.append(row)
 

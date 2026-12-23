@@ -126,10 +126,22 @@ def run_e1(
     in_comp = float(np.mean(llm_errs_in))
     in_hand = float(np.mean(hand_errs_in))
     in_base = float(np.mean(base_errs_in))
+    parse_rate = parse_ok_count / len(samples)
+    parsed_ho = [r["compiled_mae"] for r in rows if r["held_out"] and r["parse_ok"]]
+    parsed_ho_mae = float(np.mean(parsed_ho)) if parsed_ho else None
     ratio_to_hand = ho_comp / max(1e-4, ho_hand)
     beat_baseline = ho_comp < ho_base * 0.90
 
-    if beat_baseline and ratio_to_hand <= 1.75:
+    if parse_rate < 0.80:
+        verdict = "REFUTED"
+        rationale = (
+            f"JSON parse rate ({parse_rate*100:.0f}%) fell below the 80% reliability floor "
+            f"(fallback dummy scenes skewed aggregate held-out MAE to {ho_comp:.3f}; "
+            f"parsed-only held-out MAE = {parsed_ho_mae:.3f} vs baseline {ho_base:.3f})."
+            if parsed_ho_mae is not None
+            else f"JSON parse rate ({parse_rate*100:.0f}%) fell below the 80% reliability floor (zero held-out parses)."
+        )
+    elif beat_baseline and ratio_to_hand <= 1.75:
         verdict = "SUPPORTED"
         rationale = (
             f"Held-out compiled MAE ({ho_comp:.3f}) is {ratio_to_hand:.2f}x hand-built ({ho_hand:.3f}) "
@@ -149,6 +161,21 @@ def run_e1(
             f"{ho_hand:.3f} (see Table 3 refutation condition)."
         )
 
+    metrics_out: Dict[str, Any] = {
+        "n_samples": len(samples),
+        "parse_success_rate": round(parse_rate, 4),
+        "validation_pass_rate": round(valid_ok_count / len(samples), 4),
+        "in_domain_compiled_mae": round(in_comp, 4),
+        "in_domain_hand_built_mae": round(in_hand, 4),
+        "in_domain_baseline_mae": round(in_base, 4),
+        "held_out_compiled_mae": round(ho_comp, 4),
+        "held_out_hand_built_mae": round(ho_hand, 4),
+        "held_out_baseline_mae": round(ho_base, 4),
+        "held_out_to_hand_built_ratio": round(ratio_to_hand, 3),
+    }
+    if parsed_ho_mae is not None:
+        metrics_out["parsed_only_held_out_mae"] = round(parsed_ho_mae, 4)
+
     return ExperimentResult(
         experiment_id="E1",
         title="Synthesizer Generality (In-Domain & Held-Out Multi-Domain)",
@@ -156,17 +183,6 @@ def run_e1(
         verdict=verdict,
         verdict_rationale=rationale,
         backend_used=reasoner.backend_name,
-        metrics={
-            "n_samples": len(samples),
-            "parse_success_rate": round(parse_ok_count / len(samples), 4),
-            "validation_pass_rate": round(valid_ok_count / len(samples), 4),
-            "in_domain_compiled_mae": round(in_comp, 4),
-            "in_domain_hand_built_mae": round(in_hand, 4),
-            "in_domain_baseline_mae": round(in_base, 4),
-            "held_out_compiled_mae": round(ho_comp, 4),
-            "held_out_hand_built_mae": round(ho_hand, 4),
-            "held_out_baseline_mae": round(ho_base, 4),
-            "held_out_to_hand_built_ratio": round(ratio_to_hand, 3),
-        },
+        metrics=metrics_out,
         series={"per_sample": rows},
     )
