@@ -321,9 +321,9 @@ def run_live_llm_e3(
     reasoner: ReasonerBackend,
     structure_oracle: Optional[StructureOracle] = None,
     seed: int = 2026,
-    cal_end: int = 16,
-    drift_start: int = 28,
-    n_steps: int = 44,
+    cal_end: int = 60,
+    drift_start: int = 115,
+    n_steps: int = 180,
 ) -> Dict[str, Any]:
     """Live End-to-End E3: real LLM compiles incoming multi-domain prompts feeding EWC Valuator + ReadOnlyMonitor."""
     reg = default_plugin_registry(structure_oracle=structure_oracle)

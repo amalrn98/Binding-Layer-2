@@ -121,11 +121,13 @@ def run_gemini_suite(out: Path, afdb: AlphaFoldDBOracle, models: List[str], seed
                 model=model_id,
                 api_key=api_key,
                 temperature=temp,
-                max_tokens=1536,
+                max_tokens=2048,
                 timeout_s=90.0,
                 domain_aware_prompt=True,
                 use_json_response_format=True,
                 seed=sd,
+                min_interval_s=4.5,
+                max_retries=5,
             )
             if idx == 0:
                 # Full 40-scene multi-domain E1 on primary seed
@@ -149,10 +151,12 @@ def run_gemini_suite(out: Path, afdb: AlphaFoldDBOracle, models: List[str], seed
                     model=model_id,
                     api_key=api_key,
                     temperature=0.0,
-                    max_tokens=1536,
+                    max_tokens=2048,
                     timeout_s=90.0,
                     domain_aware_prompt=False,
                     use_json_response_format=True,
+                    min_interval_s=4.5,
+                    max_retries=5,
                 )
                 e1_leg = run_e1(reasoner=leg_reasoner, seed=2026, n_train_per_family=24, gns_epochs=35)
                 _save(out / f"legacy_e1_{slug}.json", e1_leg.to_dict())

@@ -73,13 +73,17 @@ DOMAIN_SYSTEM_PROMPTS = {
         'Return ONE single-line minified JSON (no markdown, no explanation) with keys: '
         'domain_family,scenario_code,t_s,g,e,rel,c,haz,succ. '
         'domain_family MUST be "workflow". Every quantity MUST be [number,"unit"]. '
-        'Include g.deadline ([val,"hour"]), g.budget ([val,"currency"]), g.max_shift_hours ([val,"hour"]), g.safety_buffer ([val,"hour"]), '
-        'and task entities with k="task", p.duration ([val,"hour"]), p.cost ([val,"currency"]), plus "crew" (k="agent", p.max_shift_hours [val,"hour"]). '
+        'Include g.deadline ([val,"hour"]), g.budget ([val,"usd"]), g.safety_buffer ([val,"hour"]). '
+        'Entities: tasks with k="task", p.duration ([val,"hour"]), p.compression_factor ([val,"dimensionless"]), '
+        'and crew with id="crew", k="agent_crew", p.max_shift_hours ([val,"hour"]). '
+        'Include sequential rel edges (k="depends_on" between consecutive tasks, and k="assigned_to" from each task to "crew"). '
         'Example: {"domain_family":"workflow","scenario_code":"ops_plan","t_s":48,'
-        '"g":{"deadline":[14,"hour"],"budget":[5000,"currency"],"max_shift_hours":[8,"hour"],"safety_buffer":[1.5,"hour"]},'
-        '"e":[{"id":"t1","k":"task","r":"phase1","p":{"duration":[4,"hour"],"cost":[1200,"currency"]},"s":{}},'
-        '{"id":"crew","k":"agent","r":"team","p":{"max_shift_hours":[8,"hour"]},"s":{}}],'
-        '"rel":[],"c":[],"haz":0.3,"succ":0.8}'
+        '"g":{"deadline":[14,"hour"],"budget":[5000,"usd"],"safety_buffer":[1.5,"hour"]},'
+        '"e":[{"id":"t1","k":"task","r":"task","p":{"duration":[4,"hour"],"compression_factor":[1.2,"dimensionless"]},"s":{}},'
+        '{"id":"t2","k":"task","r":"task","p":{"duration":[3,"hour"],"compression_factor":[1.2,"dimensionless"]},"s":{}},'
+        '{"id":"crew","k":"agent_crew","r":"crew","p":{"max_shift_hours":[8,"hour"]},"s":{}}],'
+        '"rel":[{"a":"t1","b":"t2","k":"depends_on"},{"a":"t1","b":"crew","k":"assigned_to"},{"a":"t2","b":"crew","k":"assigned_to"}],'
+        '"c":[],"haz":0.3,"succ":0.8}'
     ),
 }
 

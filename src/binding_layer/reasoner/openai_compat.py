@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import time
+import urllib.error
 import urllib.request
 from typing import Optional, Tuple
 
@@ -72,6 +74,8 @@ class OpenAICompatibleReasoner(ReasonerBackend):
         domain_aware_prompt: bool = False,
         use_json_response_format: bool = True,
         seed: Optional[int] = None,
+        min_interval_s: float = 0.0,
+        max_retries: int = 4,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -82,6 +86,9 @@ class OpenAICompatibleReasoner(ReasonerBackend):
         self.domain_aware_prompt = domain_aware_prompt
         self.use_json_response_format = use_json_response_format
         self.seed = seed
+        self.min_interval_s = min_interval_s
+        self.max_retries = max_retries
+        self._last_call_ts = 0.0
         self.backend_name = f"openai_compat:{model}"[:39]
 
     def compile_description(
@@ -108,21 +115,38 @@ class OpenAICompatibleReasoner(ReasonerBackend):
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        req = urllib.request.Request(
-            f"{self.base_url}/chat/completions",
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            text = str(body["choices"][0]["message"]["content"])
-            obj = _extract_json_object(text)
-            prop = json_to_typed_scene(obj, description, domain_hint, scenario_code, self.backend_name)
-            return prop, True, "ok"
-        except Exception as exc:
-            return _fallback_proposal(description, domain_hint, scenario_code, self.backend_name), False, f"compile_failed: {type(exc).__name__}: {str(exc)[:140]}"
+        body_bytes = json.dumps(payload).encode("utf-8")
+
+        last_exc: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            if self.min_interval_s > 0.0:
+                gap = self.min_interval_s - (time.monotonic() - self._last_call_ts)
+                if gap > 0:
+                    time.sleep(gap)
+            self._last_call_ts = time.monotonic()
+            req = urllib.request.Request(
+                f"{self.base_url}/chat/completions",
+                data=body_bytes,
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                    body = json.loads(resp.read().decode("utf-8"))
+                text = str(body["choices"][0]["message"]["content"])
+                obj = _extract_json_object(text)
+                prop = json_to_typed_scene(obj, description, domain_hint, scenario_code, self.backend_name)
+                return prop, True, "ok"
+            except urllib.error.HTTPError as exc:
+                last_exc = exc
+                if exc.code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
+                    time.sleep(min(60.0, 12.0 * (2 ** attempt)))
+                    continue
+                break
+            except Exception as exc:
+                last_exc = exc
+                break
+        return _fallback_proposal(description, domain_hint, scenario_code, self.backend_name), False, f"compile_failed: {type(last_exc).__name__}: {str(last_exc)[:140]}"
 
 
 class TransformersReasoner(ReasonerBackend):
