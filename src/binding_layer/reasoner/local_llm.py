@@ -260,9 +260,20 @@ def json_to_typed_scene(
             )
         )
 
+    def _scalar(raw: Any, default: float) -> float:
+        if isinstance(raw, (list, tuple)) and raw:
+            raw = raw[0]
+        elif isinstance(raw, dict) and "value" in raw:
+            raw = raw["value"]
+        try:
+            v = float(raw)
+            return v if v == v else default
+        except (TypeError, ValueError):
+            return default
+
     gparams = _safe_qty_dict(obj.get("global_parameters", obj.get("g", {})), backend_tag)
-    horizon_s = float(obj.get("time_horizon_s", obj.get("t_s", 10.0)))
-    horizon_s = max(1.0, min(86400.0, horizon_s if horizon_s == horizon_s else 10.0))
+    horizon_s = _scalar(obj.get("time_horizon_s", obj.get("t_s", 10.0)), 10.0)
+    horizon_s = max(1.0, min(86400.0, horizon_s))
     dt_s = max(0.05, min(horizon_s / 5.0, 1.0))
 
     included_vars = [
