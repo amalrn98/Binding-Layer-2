@@ -8,8 +8,12 @@ from binding_layer.plugins.mujoco_plugin import MuJoCo3DPlugin
 from binding_layer.plugins.pharmacology_plugin import PharmacologyPKPDPlugin, make_pkpd_dosing_scene
 from binding_layer.plugins.pymunk_plugin import PyMunk2DPlugin
 from binding_layer.plugins.structure_oracle import (
+    DEFAULT_PDB_TARGETS,
+    DEFAULT_UNIPROT_TARGETS,
+    AlphaFoldDBOracle,
     ExternalAF3JSONOracle,
     HeuristicBindingSurrogate,
+    RCSBPDBOracle,
     StructureBindingForecast,
     StructureBindingRequest,
     StructureOracle,
@@ -46,4 +50,8 @@ __all__ = [
     "StructureBindingForecast",
     "ExternalAF3JSONOracle",
     "HeuristicBindingSurrogate",
+    "AlphaFoldDBOracle",
+    "RCSBPDBOracle",
+    "DEFAULT_UNIPROT_TARGETS",
+    "DEFAULT_PDB_TARGETS",
 ]

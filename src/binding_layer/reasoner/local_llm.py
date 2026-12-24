@@ -36,7 +36,20 @@ DEFAULT_MODEL_PATH = Path("~/.cache/binding_layer/models/qwen2.5-1.5b-instruct-q
 _ALLOWED_ENTITY_KINDS = {k.value: k for k in EntityKind}
 _ALLOWED_REL_KINDS = {k.value: k for k in RelationKind}
 _ALLOWED_DOMAINS = {d.value: d for d in DomainChannel}
-_ALLOWED_DOM_FAMILIES = {"physics", "workflow", "coupled", "thermal_vessel", "bridge_truss"}
+_ALLOWED_DOM_FAMILIES = {
+    "physics",
+    "workflow",
+    "coupled",
+    "thermal_vessel",
+    "bridge_truss",
+    "mujoco_3d",
+    "rigid_3d",
+    "pymunk_2d",
+    "rigid_2d",
+    "chemistry",
+    "pharmacology",
+    "structural_bio",
+}
 
 
 def _sanitize_token(raw: str, fallback: str = "item") -> str:
@@ -81,7 +94,14 @@ def _safe_qty_dict(d: Any, source_id: str, origin: OriginClass = OriginClass.REA
 
 
 def _extract_json_object(text: str) -> Dict[str, Any]:
-    """Extract the first valid JSON object from an LLM reply."""
+    """Extract the first valid JSON object from an LLM reply (strips DeepSeek-R1 <think> traces)."""
+    # Strip <think>...</think> blocks emitted by reasoning models (DeepSeek-R1, QwQ, etc.)
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    # If an unclosed <think> precedes a final JSON block, try trimming after last </think> or keep fallback
+    if "<think>" in text.lower() and "</think>" not in text.lower():
+        last_brace = text.rfind("{")
+        if last_brace != -1:
+            text = text[last_brace:]
     text = text.strip()
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?", "", text).strip()
@@ -89,10 +109,30 @@ def _extract_json_object(text: str) -> Dict[str, Any]:
     try:
         return json.loads(text)
     except json.JSONDecodeError:
+        # Try fenced JSON block first if reasoning prose surrounds it
+        fenced = re.findall(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.DOTALL)
+        for cand in reversed(fenced):
+            try:
+                return json.loads(cand)
+            except json.JSONDecodeError:
+                continue
+        # Fallback: greedy match from outermost braces; also try reversed balanced brace spans
         match = re.search(r"\{.*\}", text, flags=re.DOTALL)
         if not match:
             raise
-        return json.loads(match.group(0))
+        try:
+            return json.loads(match.group(0))
+        except json.JSONDecodeError:
+            starts = [m.start() for m in re.finditer(r"\{", text)]
+            for s_idx in reversed(starts):
+                snippet = text[s_idx:]
+                end_idx = snippet.rfind("}")
+                if end_idx > 0:
+                    try:
+                        return json.loads(snippet[: end_idx + 1])
+                    except json.JSONDecodeError:
+                        continue
+            raise
 
 
 def json_to_typed_scene(
@@ -104,8 +144,16 @@ def json_to_typed_scene(
 ) -> ReasonerProposal:
     """Convert raw LLM JSON output (compact or verbose keys) into a strictly typed `ReasonerProposal`."""
     df_raw = str(obj.get("domain_family", domain_hint or "physics")).lower()
-    dom_family = df_raw if df_raw in _ALLOWED_DOM_FAMILIES else (domain_hint if domain_hint in _ALLOWED_DOM_FAMILIES else "physics")
+    hint_low = domain_hint.lower() if domain_hint else None
+    dom_family = df_raw if df_raw in _ALLOWED_DOM_FAMILIES else (hint_low if hint_low in _ALLOWED_DOM_FAMILIES else "physics")
     scode = _sanitize_token(str(obj.get("scenario_code", scenario_code)), scenario_code)
+
+    top_smiles = obj.get("smiles")
+    top_smiles_str = str(top_smiles).replace(" ", "") if isinstance(top_smiles, str) and top_smiles.strip() else ""
+    top_target = str(obj.get("target_id", "")).strip() if isinstance(obj.get("target_id"), str) else ""
+
+    def _encode_smiles_tags(smi: str, chunk: int = 32) -> List[str]:
+        return [f"smi{i}:{smi[pos : pos + chunk]}" for i, pos in enumerate(range(0, len(smi), chunk))]
 
     raw_entities = obj.get("entities") or obj.get("e") or []
     entities: List[Entity] = []
@@ -120,6 +168,15 @@ def json_to_typed_scene(
         kind_raw = str(ed.get("kind", ed.get("k", "rigid_body"))).lower()
         kind = _ALLOWED_ENTITY_KINDS.get(kind_raw, EntityKind.RIGID_BODY)
         role = _sanitize_token(ed.get("role", ed.get("r", kind.value)), kind.value)
+        raw_tags = ed.get("tags") or []
+        tags = [str(t)[:48] for t in raw_tags if isinstance(t, str)][:12]
+        ed_smi = ed.get("smiles")
+        if isinstance(ed_smi, str) and ed_smi.strip() and not any(t.startswith(("smi0:", "smiles:")) for t in tags):
+            tags.extend(_encode_smiles_tags(ed_smi.replace(" ", "")))
+        if top_smiles_str and kind in (EntityKind.MOLECULE, EntityKind.DRUG_DOSE) and not any(t.startswith(("smi0:", "smiles:")) for t in tags):
+            tags.extend(_encode_smiles_tags(top_smiles_str))
+        if top_target and kind == EntityKind.PROTEIN and role == kind.value:
+            role = _sanitize_token(top_target, role)
         entities.append(
             Entity(
                 entity_id=eid,
@@ -127,6 +184,7 @@ def json_to_typed_scene(
                 role=role,
                 properties=_safe_qty_dict(ed.get("properties", ed.get("p", {})), backend_tag),
                 state=_safe_qty_dict(ed.get("state", ed.get("s", {})), backend_tag),
+                tags=tags,
             )
         )
 

@@ -9,7 +9,7 @@ from typing import Optional, Tuple
 
 from binding_layer.reasoner.base import ReasonerBackend
 from binding_layer.reasoner.local_llm import _extract_json_object, json_to_typed_scene
-from binding_layer.reasoner.prompts import SYSTEM_COMPILE_PROMPT, USER_COMPILE_TEMPLATE
+from binding_layer.reasoner.prompts import get_compile_prompts
 from binding_layer.schema.contracts import ReasonerPrediction, ReasonerProposal
 from binding_layer.schema.provenance import OriginClass
 from binding_layer.schema.scene import (
@@ -53,9 +53,10 @@ class OpenAICompatibleReasoner(ReasonerBackend):
     """Connects to ANY OpenAI-compatible `/v1/chat/completions` endpoint.
 
     Works seamlessly with:
+      - Google AI Studio Gemini OpenAI-compat (`https://generativelanguage.googleapis.com/v1beta/openai/`)
       - Colab GPU vLLM / Ollama tunnels
       - Local Ollama (`http://localhost:11434/v1`)
-      - OpenAI, Gemini OpenAI-compat, Together, Fireworks, Groq, OpenRouter
+      - OpenAI, Together, Fireworks, Groq, OpenRouter
     Uses Python stdlib `urllib` so zero extra client dependencies are required.
     """
 
@@ -66,8 +67,11 @@ class OpenAICompatibleReasoner(ReasonerBackend):
         api_key: Optional[str] = None,
         api_key_env: str = "OPENAI_API_KEY",
         temperature: float = 0.0,
-        max_tokens: int = 512,
-        timeout_s: float = 60.0,
+        max_tokens: int = 1024,
+        timeout_s: float = 90.0,
+        domain_aware_prompt: bool = False,
+        use_json_response_format: bool = True,
+        seed: Optional[int] = None,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -75,7 +79,10 @@ class OpenAICompatibleReasoner(ReasonerBackend):
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.timeout_s = timeout_s
-        self.backend_name = f"openai_compat:{model}"
+        self.domain_aware_prompt = domain_aware_prompt
+        self.use_json_response_format = use_json_response_format
+        self.seed = seed
+        self.backend_name = f"openai_compat:{model}"[:39]
 
     def compile_description(
         self,
@@ -84,16 +91,20 @@ class OpenAICompatibleReasoner(ReasonerBackend):
         scenario_code: str = "generic_scene",
         base_scene: TypedScene | None = None,
     ) -> Tuple[ReasonerProposal, bool, str]:
-        payload = {
+        sys_p, usr_t = get_compile_prompts(domain_hint, domain_aware=self.domain_aware_prompt)
+        payload: dict = {
             "model": self.model,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
-            "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": SYSTEM_COMPILE_PROMPT},
-                {"role": "user", "content": USER_COMPILE_TEMPLATE.format(description=description, domain_hint=domain_hint or "auto_detect")},
+                {"role": "system", "content": sys_p},
+                {"role": "user", "content": usr_t.format(description=description, domain_hint=domain_hint or "auto_detect")},
             ],
         }
+        if self.use_json_response_format:
+            payload["response_format"] = {"type": "json_object"}
+        if self.seed is not None and "generativelanguage.googleapis.com" not in self.base_url:
+            payload["seed"] = self.seed
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
@@ -111,25 +122,35 @@ class OpenAICompatibleReasoner(ReasonerBackend):
             prop = json_to_typed_scene(obj, description, domain_hint, scenario_code, self.backend_name)
             return prop, True, "ok"
         except Exception as exc:
-            return _fallback_proposal(description, domain_hint, scenario_code, self.backend_name), False, f"compile_failed: {type(exc).__name__}: {str(exc)[:120]}"
+            return _fallback_proposal(description, domain_hint, scenario_code, self.backend_name), False, f"compile_failed: {type(exc).__name__}: {str(exc)[:140]}"
 
 
 class TransformersReasoner(ReasonerBackend):
-    """HuggingFace Transformers backend ideal for Google Colab / cloud GPUs (1B–8B+ open models)."""
+    """HuggingFace Transformers backend ideal for Google Colab / cloud GPUs (1B–14B+ open models)."""
 
     def __init__(
         self,
         model_id: str = "Qwen/Qwen2.5-7B-Instruct",
         device_map: str = "auto",
-        max_new_tokens: int = 400,
+        max_new_tokens: int = 512,
         load_in_4bit: bool = False,
+        load_in_8bit: bool = False,
+        domain_aware_prompt: bool = False,
+        temperature: float = 0.0,
+        seed: Optional[int] = None,
     ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        raw_tag = f"transformers:{model_id.split('/')[-1]}" + ("-4bit" if load_in_4bit else "")
+        if load_in_4bit and load_in_8bit:
+            raise ValueError("Specify at most one of load_in_4bit or load_in_8bit.")
+        q_suffix = "-4bit" if load_in_4bit else ("-8bit" if load_in_8bit else "")
+        raw_tag = f"transformers:{model_id.split('/')[-1]}{q_suffix}"
         self.backend_name = raw_tag[:39]
         self.max_new_tokens = max_new_tokens
+        self.domain_aware_prompt = domain_aware_prompt
+        self.temperature = temperature
+        self.seed = seed
         self._tokenizer = AutoTokenizer.from_pretrained(model_id)
         load_kwargs: dict = {"device_map": device_map}
         if load_in_4bit and torch.cuda.is_available():
@@ -141,6 +162,10 @@ class TransformersReasoner(ReasonerBackend):
                 bnb_4bit_use_double_quant=True,
                 bnb_4bit_compute_dtype=torch.float16,
             )
+        elif load_in_8bit and torch.cuda.is_available():
+            from transformers import BitsAndBytesConfig
+
+            load_kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
         else:
             load_kwargs["torch_dtype"] = torch.bfloat16 if torch.cuda.is_available() else torch.float32
         self._model = AutoModelForCausalLM.from_pretrained(model_id, **load_kwargs)
@@ -154,19 +179,32 @@ class TransformersReasoner(ReasonerBackend):
     ) -> Tuple[ReasonerProposal, bool, str]:
         import torch
 
+        sys_p, usr_t = get_compile_prompts(domain_hint, domain_aware=self.domain_aware_prompt)
         messages = [
-            {"role": "system", "content": SYSTEM_COMPILE_PROMPT},
-            {"role": "user", "content": USER_COMPILE_TEMPLATE.format(description=description, domain_hint=domain_hint or "auto_detect")},
+            {"role": "system", "content": sys_p},
+            {"role": "user", "content": usr_t.format(description=description, domain_hint=domain_hint or "auto_detect")},
         ]
         try:
             prompt = self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
             inputs = self._tokenizer([prompt], return_tensors="pt").to(self._model.device)
+            gen_kwargs: dict = {"max_new_tokens": self.max_new_tokens}
+            if self.temperature > 0.0:
+                if self.seed is not None:
+                    torch.manual_seed(self.seed)
+                    if torch.cuda.is_available():
+                        torch.cuda.manual_seed_all(self.seed)
+                gen_kwargs["do_sample"] = True
+                gen_kwargs["temperature"] = self.temperature
+                gen_kwargs["top_p"] = 0.95
+            else:
+                gen_kwargs["do_sample"] = False
             with torch.no_grad():
-                out = self._model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+                out = self._model.generate(**inputs, **gen_kwargs)
             gen_ids = out[0][inputs["input_ids"].shape[1] :]
             text = self._tokenizer.decode(gen_ids, skip_special_tokens=True)
             obj = _extract_json_object(text)
             prop = json_to_typed_scene(obj, description, domain_hint, scenario_code, self.backend_name)
             return prop, True, "ok"
         except Exception as exc:
-            return _fallback_proposal(description, domain_hint, scenario_code, self.backend_name), False, f"compile_failed: {type(exc).__name__}: {str(exc)[:120]}"
+            return _fallback_proposal(description, domain_hint, scenario_code, self.backend_name), False, f"compile_failed: {type(exc).__name__}: {str(exc)[:140]}"
+
