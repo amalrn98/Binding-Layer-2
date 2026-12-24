@@ -1,0 +1,12 @@
+{
+  "backend": "openai_compat:gemini-3.1-flash-lite",
+  "seed": 2026,
+  "n_unique_prompts_compiled": 25,
+  "compile_elapsed_s": 324.9,
+  "stream_parse_rate": 0.6556,
+  "roc_auc": 0.9986,
+  "pr_auc": 0.9989,
+  "wm_phase_far": 0.1636,
+  "drift_tpr": 1.0,
+  "chain_valid": true
+}

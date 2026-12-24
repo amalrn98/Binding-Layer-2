@@ -1,0 +1,277 @@
+{
+  "full_ewc_cusum": {
+    "ewc_lambda": 25.0,
+    "cusum_threshold": 3.5,
+    "residual_z_threshold": 2.4,
+    "roc_auc_mean": 0.9985,
+    "roc_auc_std": 0.0018,
+    "pr_auc_mean": 0.9989,
+    "far_mean": 0.0836,
+    "far_std": 0.0705,
+    "tpr_mean": 0.9877,
+    "tpr_std": 0.0062,
+    "all_chains_valid": true,
+    "seeds": [
+      {
+        "seed": 2026,
+        "roc_auc": 0.9994,
+        "pr_auc": 0.9995,
+        "wm_phase_far": 0.1091,
+        "drift_tpr": 1.0,
+        "chain_valid": true
+      },
+      {
+        "seed": 2027,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2028,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2029,
+        "roc_auc": 0.9978,
+        "pr_auc": 0.9983,
+        "wm_phase_far": 0.1455,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2030,
+        "roc_auc": 0.9952,
+        "pr_auc": 0.9968,
+        "wm_phase_far": 0.1636,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      }
+    ]
+  },
+  "no_ewc_naive_ft_cusum": {
+    "ewc_lambda": 0.0,
+    "cusum_threshold": 3.5,
+    "residual_z_threshold": 2.4,
+    "roc_auc_mean": 0.9985,
+    "roc_auc_std": 0.0018,
+    "pr_auc_mean": 0.9989,
+    "far_mean": 0.0836,
+    "far_std": 0.0705,
+    "tpr_mean": 0.9877,
+    "tpr_std": 0.0062,
+    "all_chains_valid": true,
+    "seeds": [
+      {
+        "seed": 2026,
+        "roc_auc": 0.9994,
+        "pr_auc": 0.9995,
+        "wm_phase_far": 0.1091,
+        "drift_tpr": 1.0,
+        "chain_valid": true
+      },
+      {
+        "seed": 2027,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2028,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2029,
+        "roc_auc": 0.9978,
+        "pr_auc": 0.9983,
+        "wm_phase_far": 0.1455,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2030,
+        "roc_auc": 0.9952,
+        "pr_auc": 0.9968,
+        "wm_phase_far": 0.1636,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      }
+    ]
+  },
+  "high_ewc_cusum": {
+    "ewc_lambda": 100.0,
+    "cusum_threshold": 3.5,
+    "residual_z_threshold": 2.4,
+    "roc_auc_mean": 0.9984,
+    "roc_auc_std": 0.0019,
+    "pr_auc_mean": 0.9989,
+    "far_mean": 0.0836,
+    "far_std": 0.0705,
+    "tpr_mean": 0.9877,
+    "tpr_std": 0.0062,
+    "all_chains_valid": true,
+    "seeds": [
+      {
+        "seed": 2026,
+        "roc_auc": 0.9994,
+        "pr_auc": 0.9995,
+        "wm_phase_far": 0.1091,
+        "drift_tpr": 1.0,
+        "chain_valid": true
+      },
+      {
+        "seed": 2027,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2028,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2029,
+        "roc_auc": 0.9978,
+        "pr_auc": 0.9983,
+        "wm_phase_far": 0.1455,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2030,
+        "roc_auc": 0.995,
+        "pr_auc": 0.9966,
+        "wm_phase_far": 0.1636,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      }
+    ]
+  },
+  "ewc_strict_z_no_accum": {
+    "ewc_lambda": 25.0,
+    "cusum_threshold": 999.0,
+    "residual_z_threshold": 2.4,
+    "roc_auc_mean": 0.9977,
+    "roc_auc_std": 0.0016,
+    "pr_auc_mean": 0.9984,
+    "far_mean": 0.0,
+    "far_std": 0.0,
+    "tpr_mean": 0.9507,
+    "tpr_std": 0.0061,
+    "all_chains_valid": true,
+    "seeds": [
+      {
+        "seed": 2026,
+        "roc_auc": 0.9992,
+        "pr_auc": 0.9993,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9385,
+        "chain_valid": true
+      },
+      {
+        "seed": 2027,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9538,
+        "chain_valid": true
+      },
+      {
+        "seed": 2028,
+        "roc_auc": 0.9961,
+        "pr_auc": 0.9973,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9538,
+        "chain_valid": true
+      },
+      {
+        "seed": 2029,
+        "roc_auc": 0.9972,
+        "pr_auc": 0.9979,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9538,
+        "chain_valid": true
+      },
+      {
+        "seed": 2030,
+        "roc_auc": 0.9961,
+        "pr_auc": 0.9973,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9538,
+        "chain_valid": true
+      }
+    ]
+  },
+  "ewc_loose_threshold": {
+    "ewc_lambda": 25.0,
+    "cusum_threshold": 6.0,
+    "residual_z_threshold": 3.2,
+    "roc_auc_mean": 0.9982,
+    "roc_auc_std": 0.0023,
+    "pr_auc_mean": 0.9988,
+    "far_mean": 0.0218,
+    "far_std": 0.0353,
+    "tpr_mean": 0.9846,
+    "tpr_std": 0.0,
+    "all_chains_valid": true,
+    "seeds": [
+      {
+        "seed": 2026,
+        "roc_auc": 0.9994,
+        "pr_auc": 0.9995,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2027,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2028,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "wm_phase_far": 0.0,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2029,
+        "roc_auc": 0.9978,
+        "pr_auc": 0.9983,
+        "wm_phase_far": 0.0909,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      },
+      {
+        "seed": 2030,
+        "roc_auc": 0.9938,
+        "pr_auc": 0.9961,
+        "wm_phase_far": 0.0182,
+        "drift_tpr": 0.9846,
+        "chain_valid": true
+      }
+    ]
+  }
+}

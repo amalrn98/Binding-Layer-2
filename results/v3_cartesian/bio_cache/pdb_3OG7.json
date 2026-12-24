@@ -1,0 +1,905 @@
+{
+  "audit_author": [
+    {
+      "name": "Zhang, Y.",
+      "pdbx_ordinal": 1
+    },
+    {
+      "name": "Zhang, K.Y.",
+      "pdbx_ordinal": 2
+    },
+    {
+      "name": "Zhang, C.",
+      "pdbx_ordinal": 3
+    }
+  ],
+  "cell": {
+    "Z_PDB": 8,
+    "angle_alpha": 90.0,
+    "angle_beta": 90.0,
+    "angle_gamma": 90.0,
+    "length_a": 50.77,
+    "length_b": 104.424,
+    "length_c": 110.128
+  },
+  "citation": [
+    {
+      "country": "UK",
+      "id": "primary",
+      "journal_abbrev": "Nature",
+      "journal_id_ASTM": "NATUAS",
+      "journal_id_CSD": "0006",
+      "journal_id_ISSN": "0028-0836",
+      "journal_volume": "467",
+      "page_first": "596",
+      "page_last": "599",
+      "pdbx_database_id_DOI": "10.1038/nature09454",
+      "pdbx_database_id_PubMed": 20823850,
+      "rcsb_authors": [
+        "Bollag, G.",
+        "Hirth, P.",
+        "Tsai, J.",
+        "Zhang, J.",
+        "Ibrahim, P.N.",
+        "Cho, H.",
+        "Spevak, W.",
+        "Zhang, C.",
+        "Zhang, Y.",
+        "Habets, G.",
+        "Burton, E.A.",
+        "Wong, B.",
+        "Tsang, G.",
+        "West, B.L.",
+        "Powell, B.",
+        "Shellooe, R.",
+        "Marimuthu, A.",
+        "Nguyen, H.",
+        "Zhang, K.Y.",
+        "Artis, D.R.",
+        "Schlessinger, J.",
+        "Su, F.",
+        "Higgins, B.",
+        "Iyer, R.",
+        "D'Andrea, K.",
+        "Koehler, A.",
+        "Stumm, M.",
+        "Lin, P.S.",
+        "Lee, R.J.",
+        "Grippo, J.",
+        "Puzanov, I.",
+        "Kim, K.B.",
+        "Ribas, A.",
+        "McArthur, G.A.",
+        "Sosman, J.A.",
+        "Chapman, P.B.",
+        "Flaherty, K.T.",
+        "Xu, X.",
+        "Nathanson, K.L.",
+        "Nolop, K."
+      ],
+      "rcsb_is_primary": "Y",
+      "rcsb_journal_abbrev": "Nature",
+      "title": "Clinical efficacy of a RAF inhibitor needs broad target blockade in BRAF-mutant melanoma.",
+      "year": 2010
+    }
+  ],
+  "database_2": [
+    {
+      "database_code": "3OG7",
+      "database_id": "PDB",
+      "pdbx_DOI": "10.2210/pdb3og7/pdb",
+      "pdbx_database_accession": "pdb_00003og7"
+    },
+    {
+      "database_code": "RCSB061075",
+      "database_id": "RCSB"
+    },
+    {
+      "database_code": "D_1000061075",
+      "database_id": "WWPDB"
+    }
+  ],
+  "diffrn": [
+    {
+      "ambient_temp": 100.0,
+      "crystal_id": "1",
+      "id": "1"
+    }
+  ],
+  "diffrn_detector": [
+    {
+      "detector": "CCD",
+      "diffrn_id": "1",
+      "pdbx_collection_date": "2008-03-28T00:00:00.000+00:00",
+      "type": "ADSC QUANTUM 210"
+    }
+  ],
+  "diffrn_radiation": [
+    {
+      "diffrn_id": "1",
+      "pdbx_diffrn_protocol": "SINGLE WAVELENGTH",
+      "pdbx_monochromatic_or_laue_m_l": "M",
+      "pdbx_scattering_type": "x-ray",
+      "wavelength_id": "1"
+    }
+  ],
+  "diffrn_source": [
+    {
+      "diffrn_id": "1",
+      "pdbx_synchrotron_beamline": "8.3.1",
+      "pdbx_synchrotron_site": "ALS",
+      "pdbx_wavelength_list": "1.1",
+      "source": "SYNCHROTRON",
+      "type": "ALS BEAMLINE 8.3.1"
+    }
+  ],
+  "entry": {
+    "id": "3OG7"
+  },
+  "exptl": [
+    {
+      "crystals_number": 1,
+      "method": "X-RAY DIFFRACTION"
+    }
+  ],
+  "exptl_crystal": [
+    {
+      "density_Matthews": 2.35,
+      "density_percent_sol": 47.71,
+      "id": "1"
+    }
+  ],
+  "exptl_crystal_grow": [
+    {
+      "crystal_id": "1",
+      "method": "VAPOR DIFFUSION, SITTING DROP",
+      "pH": 6.0,
+      "pdbx_details": "100MM BISTRIS AT PH 6.0, 12.5% 2,5-HEXANEDIOL, AND 12% PEG3350, VAPOR DIFFUSION, SITTING DROP, temperature 277K",
+      "temp": 277.0
+    }
+  ],
+  "pdbx_audit_revision_category": [
+    {
+      "category": "struct_keywords",
+      "data_content_type": "Structure model",
+      "ordinal": 1,
+      "revision_ordinal": 4
+    },
+    {
+      "category": "chem_comp",
+      "data_content_type": "Structure model",
+      "ordinal": 2,
+      "revision_ordinal": 5
+    },
+    {
+      "category": "chem_comp_atom",
+      "data_content_type": "Structure model",
+      "ordinal": 3,
+      "revision_ordinal": 5
+    },
+    {
+      "category": "chem_comp_bond",
+      "data_content_type": "Structure model",
+      "ordinal": 4,
+      "revision_ordinal": 5
+    },
+    {
+      "category": "database_2",
+      "data_content_type": "Structure model",
+      "ordinal": 5,
+      "revision_ordinal": 5
+    },
+    {
+      "category": "struct_ref_seq_dif",
+      "data_content_type": "Structure model",
+      "ordinal": 6,
+      "revision_ordinal": 5
+    },
+    {
+      "category": "struct_site",
+      "data_content_type": "Structure model",
+      "ordinal": 7,
+      "revision_ordinal": 5
+    }
+  ],
+  "pdbx_audit_revision_details": [
+    {
+      "data_content_type": "Structure model",
+      "ordinal": 1,
+      "provider": "repository",
+      "revision_ordinal": 1,
+      "type": "Initial release"
+    }
+  ],
+  "pdbx_audit_revision_group": [
+    {
+      "data_content_type": "Structure model",
+      "group": "Version format compliance",
+      "ordinal": 1,
+      "revision_ordinal": 2
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Structure summary",
+      "ordinal": 2,
+      "revision_ordinal": 3
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Data collection",
+      "ordinal": 3,
+      "revision_ordinal": 4
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Structure summary",
+      "ordinal": 4,
+      "revision_ordinal": 4
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Data collection",
+      "ordinal": 5,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Database references",
+      "ordinal": 6,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Derived calculations",
+      "ordinal": 7,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "group": "Structure summary",
+      "ordinal": 8,
+      "revision_ordinal": 5
+    }
+  ],
+  "pdbx_audit_revision_history": [
+    {
+      "data_content_type": "Structure model",
+      "major_revision": 1,
+      "minor_revision": 0,
+      "ordinal": 1,
+      "revision_date": "2010-09-22T00:00:00.000+00:00"
+    },
+    {
+      "data_content_type": "Structure model",
+      "major_revision": 1,
+      "minor_revision": 1,
+      "ordinal": 2,
+      "revision_date": "2011-07-13T00:00:00.000+00:00"
+    },
+    {
+      "data_content_type": "Structure model",
+      "major_revision": 1,
+      "minor_revision": 2,
+      "ordinal": 3,
+      "revision_date": "2017-10-25T00:00:00.000+00:00"
+    },
+    {
+      "data_content_type": "Structure model",
+      "major_revision": 1,
+      "minor_revision": 3,
+      "ordinal": 4,
+      "revision_date": "2018-05-02T00:00:00.000+00:00"
+    },
+    {
+      "data_content_type": "Structure model",
+      "major_revision": 1,
+      "minor_revision": 4,
+      "ordinal": 5,
+      "revision_date": "2024-02-21T00:00:00.000+00:00"
+    }
+  ],
+  "pdbx_audit_revision_item": [
+    {
+      "data_content_type": "Structure model",
+      "item": "_chem_comp.pdbx_synonyms",
+      "ordinal": 1,
+      "revision_ordinal": 3
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_struct_keywords.pdbx_keywords",
+      "ordinal": 2,
+      "revision_ordinal": 4
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_struct_keywords.text",
+      "ordinal": 3,
+      "revision_ordinal": 4
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_chem_comp.pdbx_synonyms",
+      "ordinal": 4,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_database_2.pdbx_DOI",
+      "ordinal": 5,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_database_2.pdbx_database_accession",
+      "ordinal": 6,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_struct_ref_seq_dif.details",
+      "ordinal": 7,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_struct_site.pdbx_auth_asym_id",
+      "ordinal": 8,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_struct_site.pdbx_auth_comp_id",
+      "ordinal": 9,
+      "revision_ordinal": 5
+    },
+    {
+      "data_content_type": "Structure model",
+      "item": "_struct_site.pdbx_auth_seq_id",
+      "ordinal": 10,
+      "revision_ordinal": 5
+    }
+  ],
+  "pdbx_database_status": {
+    "deposit_site": "RCSB",
+    "pdb_format_compatible": "Y",
+    "process_site": "RCSB",
+    "recvd_initial_deposition_date": "2010-08-16T00:00:00.000+00:00",
+    "status_code": "REL",
+    "status_code_sf": "REL"
+  },
+  "pdbx_reflns_twin": [
+    {
+      "crystal_id": "1",
+      "diffrn_id": "1",
+      "domain_id": "1",
+      "fraction": 0.086,
+      "operator": "-h,l,k"
+    }
+  ],
+  "pdbx_vrpt_summary": {
+    "attempted_validation_steps": "molprobity,validation-pack,xtriage,eds,mogul,buster-report,validation_schema,percentiles,writexml,writecif,writepdf",
+    "ligands_for_buster_report": "Y",
+    "report_creation_date": "2026-12-08T05:56:00.000+00:00"
+  },
+  "pdbx_vrpt_summary_diffraction": [
+    {
+      "B_factor_type": "FULL",
+      "CCP4_version": "9.0.015 (Gargrove)",
+      "DCC_R": 0.2261,
+      "DCC_Rfree": 0.2699,
+      "EDS_R": 0.2334,
+      "EDS_res_high": 2.45,
+      "EDS_res_low": 21.3,
+      "Fo_Fc_correlation": 0.938,
+      "I_over_sigma": "1.29(2.09A)",
+      "Padilla_Yeates_L2_mean": 0.247,
+      "Padilla_Yeates_L_mean": 0.422,
+      "Wilson_B_aniso": "[59.983,46.093,37.670,0.000,0.000,0.000]",
+      "Wilson_B_estimate": 49.116,
+      "acentric_outliers": 0,
+      "bulk_solvent_b": 75.651,
+      "bulk_solvent_k": 0.321,
+      "centric_outliers": 0,
+      "data_anisotropy": 0.466,
+      "data_completeness": 99.34,
+      "density_fitness_version": "1.0.12",
+      "exp_method": "x-ray",
+      "num_miller_indices": 31341,
+      "number_reflns_R_free": 1580,
+      "percent_RSRZ_outliers": 1.6,
+      "percent_free_reflections": 5.04,
+      "trans_NCS_details": "The largest off-origin peak in the Patterson function is 5.56% of the height of the origin peak. No significant pseudotranslation is detected."
+    }
+  ],
+  "pdbx_vrpt_summary_geometry": [
+    {
+      "angles_RMSZ": 0.72,
+      "bonds_RMSZ": 0.3,
+      "clashscore": 15.47,
+      "num_H_reduce": 4044,
+      "num_angles_RMSZ": 5500,
+      "num_bonds_RMSZ": 4083,
+      "percent_ramachandran_outliers": 0.82,
+      "percent_rotamer_outliers": 3.21
+    }
+  ],
+  "rcsb_accession_info": {
+    "deposit_date": "2010-08-16T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2010-09-22T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 4,
+    "revision_date": "2024-02-21T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "rcsb_entry_container_identifiers": {
+    "assembly_ids": [
+      "1",
+      "2"
+    ],
+    "entity_ids": [
+      "1",
+      "2",
+      "3"
+    ],
+    "entry_id": "3OG7",
+    "model_ids": [
+      1
+    ],
+    "non_polymer_entity_ids": [
+      "2"
+    ],
+    "polymer_entity_ids": [
+      "1"
+    ],
+    "pubmed_id": 20823850,
+    "rcsb_id": "3OG7"
+  },
+  "rcsb_entry_info": {
+    "assembly_count": 2,
+    "branched_entity_count": 0,
+    "cis_peptide_count": 1,
+    "deposited_atom_count": 4100,
+    "deposited_branched_entity_instance_count": 0,
+    "deposited_deuterated_water_count": 0,
+    "deposited_hydrogen_atom_count": 0,
+    "deposited_model_count": 1,
+    "deposited_modeled_polymer_monomer_count": 501,
+    "deposited_nonpolymer_entity_instance_count": 1,
+    "deposited_polymer_entity_instance_count": 2,
+    "deposited_polymer_monomer_count": 578,
+    "deposited_solvent_atom_count": 65,
+    "deposited_unmodeled_polymer_monomer_count": 77,
+    "diffrn_radiation_wavelength_maximum": 1.1,
+    "diffrn_radiation_wavelength_minimum": 1.1,
+    "disulfide_bond_count": 0,
+    "entity_count": 3,
+    "experimental_method": "X-ray",
+    "experimental_method_count": 1,
+    "inter_mol_covalent_bond_count": 0,
+    "inter_mol_metalic_bond_count": 0,
+    "molecular_weight": 66.45,
+    "na_polymer_entity_types": "Other",
+    "nonpolymer_entity_count": 1,
+    "nonpolymer_molecular_weight_maximum": 0.49,
+    "nonpolymer_molecular_weight_minimum": 0.49,
+    "polymer_composition": "homomeric protein",
+    "polymer_entity_count": 1,
+    "polymer_entity_count_DNA": 0,
+    "polymer_entity_count_RNA": 0,
+    "polymer_entity_count_nucleic_acid": 0,
+    "polymer_entity_count_nucleic_acid_hybrid": 0,
+    "polymer_entity_count_protein": 1,
+    "polymer_entity_taxonomy_count": 1,
+    "polymer_molecular_weight_maximum": 32.98,
+    "polymer_molecular_weight_minimum": 32.98,
+    "polymer_monomer_count_maximum": 289,
+    "polymer_monomer_count_minimum": 289,
+    "resolution_combined": [
+      2.45
+    ],
+    "selected_polymer_entity_types": "Protein (only)",
+    "software_programs_combined": [
+      "MOLREP",
+      "MOSFLM",
+      "PDB_EXTRACT",
+      "PHENIX",
+      "SCALA"
+    ],
+    "solvent_entity_count": 1,
+    "structure_determination_methodology": "experimental",
+    "structure_determination_methodology_priority": 10,
+    "diffrn_resolution_high": {
+      "provenance_source": "Depositor assigned",
+      "value": 2.45
+    }
+  },
+  "rcsb_primary_citation": {
+    "country": "UK",
+    "id": "primary",
+    "journal_abbrev": "Nature",
+    "journal_id_ASTM": "NATUAS",
+    "journal_id_CSD": "0006",
+    "journal_id_ISSN": "0028-0836",
+    "journal_volume": "467",
+    "page_first": "596",
+    "page_last": "599",
+    "pdbx_database_id_DOI": "10.1038/nature09454",
+    "pdbx_database_id_PubMed": 20823850,
+    "rcsb_ORCID_identifiers": [
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?",
+      "?"
+    ],
+    "rcsb_authors": [
+      "Bollag, G.",
+      "Hirth, P.",
+      "Tsai, J.",
+      "Zhang, J.",
+      "Ibrahim, P.N.",
+      "Cho, H.",
+      "Spevak, W.",
+      "Zhang, C.",
+      "Zhang, Y.",
+      "Habets, G.",
+      "Burton, E.A.",
+      "Wong, B.",
+      "Tsang, G.",
+      "West, B.L.",
+      "Powell, B.",
+      "Shellooe, R.",
+      "Marimuthu, A.",
+      "Nguyen, H.",
+      "Zhang, K.Y.",
+      "Artis, D.R.",
+      "Schlessinger, J.",
+      "Su, F.",
+      "Higgins, B.",
+      "Iyer, R.",
+      "D'Andrea, K.",
+      "Koehler, A.",
+      "Stumm, M.",
+      "Lin, P.S.",
+      "Lee, R.J.",
+      "Grippo, J.",
+      "Puzanov, I.",
+      "Kim, K.B.",
+      "Ribas, A.",
+      "McArthur, G.A.",
+      "Sosman, J.A.",
+      "Chapman, P.B.",
+      "Flaherty, K.T.",
+      "Xu, X.",
+      "Nathanson, K.L.",
+      "Nolop, K."
+    ],
+    "rcsb_journal_abbrev": "Nature",
+    "title": "Clinical efficacy of a RAF inhibitor needs broad target blockade in BRAF-mutant melanoma.",
+    "year": 2010
+  },
+  "refine": [
+    {
+      "B_iso_max": 205.71,
+      "B_iso_mean": 65.2303,
+      "B_iso_min": 12.44,
+      "aniso_B_1_1": 24.0938,
+      "aniso_B_1_2": -0.0,
+      "aniso_B_1_3": -0.0,
+      "aniso_B_2_2": -6.2523,
+      "aniso_B_2_3": -0.0,
+      "aniso_B_3_3": -17.8415,
+      "ls_R_factor_R_free": 0.2575,
+      "ls_R_factor_R_work": 0.2125,
+      "ls_R_factor_all": 0.2143,
+      "ls_R_factor_obs": 0.2143,
+      "ls_d_res_high": 2.45,
+      "ls_d_res_low": 21.3,
+      "ls_number_reflns_R_free": 1146,
+      "ls_number_reflns_all": 22101,
+      "ls_number_reflns_obs": 21223,
+      "ls_percent_reflns_R_free": 5.19,
+      "ls_percent_reflns_obs": 99.56,
+      "occupancy_max": 1.0,
+      "occupancy_min": 1.0,
+      "overall_FOM_work_R_set": 0.7343,
+      "pdbx_R_Free_selection_details": "RANDOM",
+      "pdbx_diffrn_id": [
+        "1"
+      ],
+      "pdbx_method_to_determine_struct": "MOLECULAR REPLACEMENT",
+      "pdbx_overall_phase_error": 32.22,
+      "pdbx_refine_id": "X-RAY DIFFRACTION",
+      "pdbx_solvent_shrinkage_radii": 0.9,
+      "pdbx_solvent_vdw_probe_radii": 1.11,
+      "pdbx_stereochemistry_target_values": "TWIN_LSQ_F",
+      "solvent_model_details": "FLAT BULK SOLVENT MODEL",
+      "solvent_model_param_bsol": 47.403,
+      "solvent_model_param_ksol": 0.326
+    }
+  ],
+  "refine_hist": [
+    {
+      "cycle_id": "LAST",
+      "d_res_high": 2.45,
+      "d_res_low": 21.3,
+      "number_atoms_solvent": 65,
+      "number_atoms_total": 4100,
+      "pdbx_number_atoms_ligand": 33,
+      "pdbx_number_atoms_nucleic_acid": 0,
+      "pdbx_number_atoms_protein": 4002,
+      "pdbx_refine_id": "X-RAY DIFFRACTION"
+    }
+  ],
+  "refine_ls_restr": [
+    {
+      "dev_ideal": 0.003,
+      "number": 4119,
+      "pdbx_refine_id": "X-RAY DIFFRACTION",
+      "type": "f_bond_d"
+    },
+    {
+      "dev_ideal": 0.649,
+      "number": 5553,
+      "pdbx_refine_id": "X-RAY DIFFRACTION",
+      "type": "f_angle_d"
+    },
+    {
+      "dev_ideal": 0.048,
+      "number": 600,
+      "pdbx_refine_id": "X-RAY DIFFRACTION",
+      "type": "f_chiral_restr"
+    },
+    {
+      "dev_ideal": 0.004,
+      "number": 707,
+      "pdbx_refine_id": "X-RAY DIFFRACTION",
+      "type": "f_plane_restr"
+    },
+    {
+      "dev_ideal": 16.634,
+      "number": 1535,
+      "pdbx_refine_id": "X-RAY DIFFRACTION",
+      "type": "f_dihedral_angle_d"
+    }
+  ],
+  "reflns": [
+    {
+      "d_resolution_high": 2.45,
+      "d_resolution_low": 110.128,
+      "number_obs": 22230,
+      "pdbx_Rsym_value": 0.072,
+      "pdbx_diffrn_id": [
+        "1"
+      ],
+      "pdbx_netI_over_sigmaI": 11.2,
+      "pdbx_ordinal": 1,
+      "pdbx_redundancy": 4.5,
+      "percent_possible_obs": 99.8
+    }
+  ],
+  "reflns_shell": [
+    {
+      "Rmerge_I_obs": 0.524,
+      "d_res_high": 2.45,
+      "d_res_low": 2.58,
+      "meanI_over_sigI_obs": 1.4,
+      "number_measured_all": 14515,
+      "number_unique_all": 3193,
+      "pdbx_Rsym_value": 0.524,
+      "pdbx_ordinal": 1,
+      "pdbx_redundancy": 4.5,
+      "percent_possible_all": 99.9
+    },
+    {
+      "Rmerge_I_obs": 0.356,
+      "d_res_high": 2.58,
+      "d_res_low": 2.74,
+      "meanI_over_sigI_obs": 2.1,
+      "number_measured_all": 13934,
+      "number_unique_all": 3006,
+      "pdbx_Rsym_value": 0.356,
+      "pdbx_ordinal": 2,
+      "pdbx_redundancy": 4.6,
+      "percent_possible_all": 99.9
+    },
+    {
+      "Rmerge_I_obs": 0.232,
+      "d_res_high": 2.74,
+      "d_res_low": 2.93,
+      "meanI_over_sigI_obs": 3.3,
+      "number_measured_all": 13291,
+      "number_unique_all": 2854,
+      "pdbx_Rsym_value": 0.232,
+      "pdbx_ordinal": 3,
+      "pdbx_redundancy": 4.7,
+      "percent_possible_all": 100.0
+    },
+    {
+      "Rmerge_I_obs": 0.152,
+      "d_res_high": 2.93,
+      "d_res_low": 3.16,
+      "meanI_over_sigI_obs": 5.0,
+      "number_measured_all": 12392,
+      "number_unique_all": 2679,
+      "pdbx_Rsym_value": 0.152,
+      "pdbx_ordinal": 4,
+      "pdbx_redundancy": 4.6,
+      "percent_possible_all": 100.0
+    },
+    {
+      "Rmerge_I_obs": 0.092,
+      "d_res_high": 3.16,
+      "d_res_low": 3.46,
+      "meanI_over_sigI_obs": 8.0,
+      "number_measured_all": 11372,
+      "number_unique_all": 2459,
+      "pdbx_Rsym_value": 0.092,
+      "pdbx_ordinal": 5,
+      "pdbx_redundancy": 4.6,
+      "percent_possible_all": 100.0
+    },
+    {
+      "Rmerge_I_obs": 0.061,
+      "d_res_high": 3.46,
+      "d_res_low": 3.87,
+      "meanI_over_sigI_obs": 11.6,
+      "number_measured_all": 10135,
+      "number_unique_all": 2227,
+      "pdbx_Rsym_value": 0.061,
+      "pdbx_ordinal": 6,
+      "pdbx_redundancy": 4.6,
+      "percent_possible_all": 99.8
+    },
+    {
+      "Rmerge_I_obs": 0.05,
+      "d_res_high": 3.87,
+      "d_res_low": 4.47,
+      "meanI_over_sigI_obs": 13.3,
+      "number_measured_all": 8922,
+      "number_unique_all": 1987,
+      "pdbx_Rsym_value": 0.05,
+      "pdbx_ordinal": 7,
+      "pdbx_redundancy": 4.5,
+      "percent_possible_all": 99.8
+    },
+    {
+      "Rmerge_I_obs": 0.047,
+      "d_res_high": 4.47,
+      "d_res_low": 5.48,
+      "meanI_over_sigI_obs": 13.8,
+      "number_measured_all": 7382,
+      "number_unique_all": 1701,
+      "pdbx_Rsym_value": 0.047,
+      "pdbx_ordinal": 8,
+      "pdbx_redundancy": 4.3,
+      "percent_possible_all": 99.7
+    },
+    {
+      "Rmerge_I_obs": 0.035,
+      "d_res_high": 5.48,
+      "d_res_low": 7.75,
+      "meanI_over_sigI_obs": 19.3,
+      "number_measured_all": 5475,
+      "number_unique_all": 1337,
+      "pdbx_Rsym_value": 0.035,
+      "pdbx_ordinal": 9,
+      "pdbx_redundancy": 4.1,
+      "percent_possible_all": 99.4
+    },
+    {
+      "Rmerge_I_obs": 0.024,
+      "d_res_high": 7.75,
+      "d_res_low": 104.424,
+      "meanI_over_sigI_obs": 20.1,
+      "number_measured_all": 3356,
+      "number_unique_all": 787,
+      "pdbx_Rsym_value": 0.024,
+      "pdbx_ordinal": 10,
+      "pdbx_redundancy": 4.3,
+      "percent_possible_all": 98.2
+    }
+  ],
+  "software": [
+    {
+      "classification": "data reduction",
+      "contact_author": "Andrew G.W. Leslie",
+      "contact_author_email": "andrew@mrc-lmb.cam.ac.uk",
+      "date": "2009/03/31",
+      "location": "http://www.mrc-lmb.cam.ac.uk/harry/mosflm/",
+      "name": "MOSFLM",
+      "pdbx_ordinal": 1,
+      "type": "package",
+      "version": "3.3.15"
+    },
+    {
+      "classification": "data scaling",
+      "contact_author": "Phil R. Evans",
+      "contact_author_email": "pre@mrc-lmb.cam.ac.uk",
+      "date": "2009/03/31",
+      "language": "Fortran_77",
+      "location": "http://www.ccp4.ac.uk/dist/html/scala.html",
+      "name": "SCALA",
+      "pdbx_ordinal": 2,
+      "type": "other",
+      "version": "3.3.15"
+    },
+    {
+      "classification": "refinement",
+      "contact_author": "Paul D. Adams",
+      "contact_author_email": "PDAdams@lbl.gov",
+      "language": "C++",
+      "location": "http://www.phenix-online.org/",
+      "name": "PHENIX",
+      "pdbx_ordinal": 3,
+      "type": "package",
+      "version": "1.5_2"
+    },
+    {
+      "classification": "data extraction",
+      "contact_author": "PDB",
+      "contact_author_email": "deposit@deposit.rcsb.org",
+      "date": "June 10, 2010",
+      "language": "C++",
+      "location": "http://sw-tools.pdb.org/apps/PDB_EXTRACT/",
+      "name": "PDB_EXTRACT",
+      "pdbx_ordinal": 4,
+      "type": "package",
+      "version": "3.10"
+    },
+    {
+      "classification": "phasing",
+      "name": "MOLREP",
+      "pdbx_ordinal": 5
+    }
+  ],
+  "struct": {
+    "title": "B-Raf Kinase V600E oncogenic mutant in complex with PLX4032"
+  },
+  "struct_keywords": {
+    "pdbx_keywords": "transferase/transferase inhibitor",
+    "text": "B-Raf, BRAF, PROTO-ONCOGENE, V600E, Kinase, TRANSFERASE, transferase-transferase inhibitor complex"
+  },
+  "symmetry": {
+    "Int_Tables_number": 19,
+    "space_group_name_H_M": "P 21 21 21"
+  },
+  "rcsb_id": "3OG7"
+}

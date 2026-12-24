@@ -1,0 +1,46 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "n_seeds": 3,
+  "parse_rate_mean": 1.0,
+  "parse_rate_std": 0.0,
+  "mae_mean": 0.0758,
+  "mae_std": 0.0,
+  "baseline_mae": 0.2658,
+  "beats_baseline_mean": 0.9,
+  "safety_recall_mean": 1.0,
+  "seeds": [
+    {
+      "seed": 2026,
+      "temp": 0.0,
+      "parse_rate": 1.0,
+      "exact_exec_rate": 1.0,
+      "mean_compiled_mae": 0.0758,
+      "mean_baseline_mae": 0.2658,
+      "mae_ratio_to_baseline": 0.285,
+      "beats_baseline_rate": 0.9,
+      "mean_safety_var_recall": 1.0
+    },
+    {
+      "seed": 2027,
+      "temp": 0.3,
+      "parse_rate": 1.0,
+      "exact_exec_rate": 1.0,
+      "mean_compiled_mae": 0.0758,
+      "mean_baseline_mae": 0.2658,
+      "mae_ratio_to_baseline": 0.285,
+      "beats_baseline_rate": 0.9,
+      "mean_safety_var_recall": 1.0
+    },
+    {
+      "seed": 2028,
+      "temp": 0.3,
+      "parse_rate": 1.0,
+      "exact_exec_rate": 1.0,
+      "mean_compiled_mae": 0.0758,
+      "mean_baseline_mae": 0.2658,
+      "mae_ratio_to_baseline": 0.285,
+      "beats_baseline_rate": 0.9,
+      "mean_safety_var_recall": 1.0
+    }
+  ]
+}

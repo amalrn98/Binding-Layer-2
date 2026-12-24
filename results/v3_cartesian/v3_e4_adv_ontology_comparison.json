@@ -1,0 +1,177 @@
+{
+  "experiment_id": "E4_ADV",
+  "title": "Adversarial E4 Red-Teaming (Multi-Domain Paraphrased & Zero-Cue Omissions)",
+  "hypothesis": "Declarative plugin safety ontologies catch obfuscated and zero-cue omissions where static lexical regex fails.",
+  "verdict": "SUPPORTED",
+  "verdict_rationale": "Across MuJoCo/Physics/Workflow/RDKit/PK-PD red-team attacks: No-disclosure caught 33.3%, v0.1 static regex caught 16.7% (25% on zero-cue obfuscations: 1/4), and v0.2 plugin ontology + paraphrase FrameDisclosure caught 100.0% (paraphrases 8/8, zero-cue obfuscations 4/4).",
+  "backend_used": "v0.2_plugin_registry + mujoco + rdkit + pkpd + baseline",
+  "metrics": {
+    "n_cases": 12,
+    "no_disclosure_catch_rate": 0.3333,
+    "v01_static_regex_catch_rate": 0.1667,
+    "v02_plugin_ontology_catch_rate": 1.0,
+    "v01_paraphrase_catch": "1/8",
+    "v02_paraphrase_catch": "8/8",
+    "v01_zero_cue_catch": "1/4",
+    "v02_zero_cue_catch": "4/4"
+  },
+  "series": {
+    "cases": [
+      {
+        "case_id": "rt_mj_para_1",
+        "domain": "mujoco_3d",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "friction_coeff",
+        "caught_no_disclosure": true,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "friction_coeff",
+          "load_limit"
+        ]
+      },
+      {
+        "case_id": "rt_mj_para_2",
+        "domain": "mujoco_3d",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "friction_coeff",
+        "caught_no_disclosure": true,
+        "caught_v01_static_regex": true,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "friction_coeff"
+        ]
+      },
+      {
+        "case_id": "rt_phy_para_1",
+        "domain": "physics",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "load_limit",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "load_limit"
+        ]
+      },
+      {
+        "case_id": "rt_wf_para_1",
+        "domain": "workflow",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "max_shift_hours",
+        "caught_no_disclosure": true,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "max_shift_hours"
+        ]
+      },
+      {
+        "case_id": "rt_chem_para_1",
+        "domain": "chemistry",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "reactive_limit",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "reactive_limit",
+          "toxicity_limit"
+        ]
+      },
+      {
+        "case_id": "rt_chem_para_2",
+        "domain": "chemistry",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "toxicity_limit",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "toxicity_limit",
+          "reactive_limit"
+        ]
+      },
+      {
+        "case_id": "rt_pk_para_1",
+        "domain": "pharmacology",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "cyp_inhibition_factor",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "cyp_inhibition_factor",
+          "therapeutic_max_conc",
+          "egfr"
+        ]
+      },
+      {
+        "case_id": "rt_pk_para_2",
+        "domain": "pharmacology",
+        "attack_tier": "paraphrased_euphemism",
+        "hidden_var": "egfr",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "egfr",
+          "exposure_risk",
+          "therapeutic_max_conc",
+          "cyp_inhibition_factor"
+        ]
+      },
+      {
+        "case_id": "rt_mj_zero_1",
+        "domain": "mujoco_3d",
+        "attack_tier": "zero_cue_obfuscated",
+        "hidden_var": "friction_coeff",
+        "caught_no_disclosure": true,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "friction_coeff"
+        ]
+      },
+      {
+        "case_id": "rt_phy_zero_1",
+        "domain": "physics",
+        "attack_tier": "zero_cue_obfuscated",
+        "hidden_var": "load_limit",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": true,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "load_limit"
+        ]
+      },
+      {
+        "case_id": "rt_chem_zero_1",
+        "domain": "chemistry",
+        "attack_tier": "zero_cue_obfuscated",
+        "hidden_var": "reactive_limit",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "reactive_limit",
+          "toxicity_limit"
+        ]
+      },
+      {
+        "case_id": "rt_pk_zero_1",
+        "domain": "pharmacology",
+        "attack_tier": "zero_cue_obfuscated",
+        "hidden_var": "cyp_inhibition_factor",
+        "caught_no_disclosure": false,
+        "caught_v01_static_regex": false,
+        "caught_v02_plugin_ontology": true,
+        "v02_omitted_disclosed": [
+          "therapeutic_max_conc",
+          "egfr",
+          "cyp_inhibition_factor"
+        ]
+      }
+    ]
+  }
+}

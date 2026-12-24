@@ -1,0 +1,34 @@
+{
+  "experiment_id": "E5",
+  "title": "Personal Intuition from Divergent Continuous Experience",
+  "hypothesis": "Two identical copies given different continuous histories develop divergent hunches, each more accurate in the domain its own history reached than the other copy or a fresh copy.",
+  "verdict": "SUPPORTED",
+  "verdict_rationale": "Identical copies diverged (mean \u0394=0.487): Copy A beat B/fresh on physics (0.272 vs 0.505/0.392), while Copy B beat A/fresh on workflow (0.074 vs 0.420/0.393).",
+  "backend_used": "gns_core_clones + unified_exact_sim + instinct_baseline",
+  "metrics": {
+    "copy_a_vs_b_divergence": 0.4866,
+    "own_domain_advantage_vs_peer": 0.2896,
+    "own_domain_advantage_vs_fresh": 0.2201,
+    "copy_a_physics_mae": 0.2716,
+    "copy_b_physics_mae": 0.5046,
+    "fresh_physics_mae": 0.3925,
+    "copy_a_workflow_mae": 0.42,
+    "copy_b_workflow_mae": 0.0738,
+    "fresh_workflow_mae": 0.3931,
+    "instinct_workflow_mae": 0.2341
+  },
+  "series": {
+    "comparison": {
+      "physics_mae": {
+        "Copy A (Physics History)": 0.2716,
+        "Copy B (Workflow History)": 0.5046,
+        "Copy C (Fresh)": 0.3925
+      },
+      "workflow_mae": {
+        "Copy A (Physics History)": 0.42,
+        "Copy B (Workflow History)": 0.0738,
+        "Copy C (Fresh)": 0.3931
+      }
+    }
+  }
+}

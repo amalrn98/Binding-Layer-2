@@ -1,0 +1,136 @@
+{
+  "kernel_latency_ms": {
+    "pymunk_2d": {
+      "median_ms": 1.744,
+      "p95_ms": 2.107,
+      "min_ms": 1.592,
+      "max_ms": 5.34,
+      "engine": "pymunk_7_4_cpu",
+      "phys_risk": 0.4188,
+      "path_peak_hazard": 0.4188
+    },
+    "mujoco_3d": {
+      "median_ms": 19.317,
+      "p95_ms": 19.893,
+      "min_ms": 18.934,
+      "max_ms": 26.07,
+      "engine": "mujoco_4_2_cpu",
+      "phys_risk": 0.5189,
+      "path_peak_hazard": 0.5189
+    },
+    "chemistry": {
+      "median_ms": 5.597,
+      "p95_ms": 6.772,
+      "min_ms": 5.523,
+      "max_ms": 14.536,
+      "engine": "rdkit_chem_v1",
+      "phys_risk": 0.0,
+      "path_peak_hazard": 0.38
+    },
+    "pharmacology_afdb": {
+      "median_ms": 12.238,
+      "p95_ms": 24.432,
+      "min_ms": 11.953,
+      "max_ms": 24.531,
+      "engine": "pkpd_ode_v1+alphafold_db_ebi_live:AF-P00533-F1",
+      "phys_risk": 1.0,
+      "path_peak_hazard": 1.0
+    },
+    "workflow": {
+      "median_ms": 0.883,
+      "p95_ms": 1.044,
+      "min_ms": 0.823,
+      "max_ms": 1.272,
+      "engine": "exact_workflow_v1",
+      "phys_risk": 0.4808,
+      "path_peak_hazard": 1.0
+    }
+  },
+  "e2_5seed": {
+    "experiment_id": "E2",
+    "title": "Two Speeds of Imagination (Fixed-Compute Optimization)",
+    "hypothesis": "Fast GNS core screening plus exact verification reaches higher design quality per unit of compute than exact-only simulation.",
+    "verdict": "SUPPORTED",
+    "verdict_rationale": "Two-speed screening outperformed exact-only by +0.104 normalized quality on average (at budget=120: 0.961 vs 0.863).",
+    "backend_used": "gns_core + unified_exact_sim",
+    "metrics": {
+      "mean_quality_gain": 0.1044,
+      "mid_budget_units": 120,
+      "mid_budget_exact_only_quality": 0.8625,
+      "mid_budget_two_speed_quality": 0.9614,
+      "candidates_per_task": 64,
+      "exact_cost_ratio": 10.0
+    },
+    "series": {
+      "budget_curve": [
+        {
+          "budget_units": 40,
+          "exact_only_quality": 0.6881,
+          "two_speed_quality": 0.8929,
+          "exact_only_regret": 1.5916,
+          "two_speed_regret": 0.4262,
+          "two_speed_exact_runs": 3.0,
+          "exact_only_exact_runs": 4.0
+        },
+        {
+          "budget_units": 80,
+          "exact_only_quality": 0.8444,
+          "two_speed_quality": 0.9362,
+          "exact_only_regret": 0.7683,
+          "two_speed_regret": 0.2132,
+          "two_speed_exact_runs": 7.0,
+          "exact_only_exact_runs": 8.0
+        },
+        {
+          "budget_units": 120,
+          "exact_only_quality": 0.8625,
+          "two_speed_quality": 0.9614,
+          "exact_only_regret": 0.6543,
+          "two_speed_regret": 0.1014,
+          "two_speed_exact_runs": 11.0,
+          "exact_only_exact_runs": 12.0
+        },
+        {
+          "budget_units": 160,
+          "exact_only_quality": 0.8987,
+          "two_speed_quality": 0.962,
+          "exact_only_regret": 0.4109,
+          "two_speed_regret": 0.1003,
+          "two_speed_exact_runs": 15.0,
+          "exact_only_exact_runs": 16.0
+        },
+        {
+          "budget_units": 240,
+          "exact_only_quality": 0.9108,
+          "two_speed_quality": 0.9744,
+          "exact_only_regret": 0.3627,
+          "two_speed_regret": 0.0521,
+          "two_speed_exact_runs": 23.0,
+          "exact_only_exact_runs": 24.0
+        }
+      ],
+      "per_task_mid_budget": {
+        "inclined_ramp_transport": {
+          "exact_only_norm_quality": 0.9975,
+          "two_speed_norm_quality": 0.9953,
+          "gain": -0.0022
+        },
+        "ladder_rigging": {
+          "exact_only_norm_quality": 0.8912,
+          "two_speed_norm_quality": 0.9987,
+          "gain": 0.1075
+        },
+        "crew_sprint_schedule": {
+          "exact_only_norm_quality": 0.7254,
+          "two_speed_norm_quality": 0.8742,
+          "gain": 0.1488
+        },
+        "emergency_evacuation": {
+          "exact_only_norm_quality": 0.8359,
+          "two_speed_norm_quality": 0.9775,
+          "gain": 0.1416
+        }
+      }
+    }
+  }
+}
