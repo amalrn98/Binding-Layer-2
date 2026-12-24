@@ -19,7 +19,8 @@ Last saved: 2026-12-24 UTC (branch `main`, GitHub remote `amalrn98/Binding-Layer
 4. **`gemini-3.1-flash-lite` (40-scene MD-E1 merged after `t_s` fix):**
    - `md_e1_gemini_3_1_flash_lite_s2026_merged.json`: **`100.0%` parse (`40/40`)**, **`100.0%` exec**, **`0.0786` MAE** (vs `0.2658` baseline, `87.5%` beat baseline, `100.0%` safety recall).
    - `live_e3_gemini_3_1_flash_lite_s2026.json` saved.
-   - `adv_repair_gemini_3_1_flash_lite.json` & `legacy_e4_gemini_3_1_flash_lite.json` in progress (`task-987`).
+   - `adv_repair_gemini_3_1_flash_lite.json`: Turn-1 valid `100.0%`, Turn-1 clean `50.0%` (omitted `load_limit` on `rt_phy_para_1`) -> **Repaired clean `100.0%` (`12/12`, `+50.0 pp`)**, ontology protection **`100.0%`**.
+   - `legacy_e4_gemini_3_1_flash_lite.json`: `9/9` valid JSON, `0/9` (`0.0%`) spontaneous omissions.
 5. **Local 5-Seed Ablations (`v3_e2_*`, `v3_e3_*`, `v3_e4_adv_*`, `v3_e5_*`, `v3_e6_*`):**
    - Cross-domain exact kernel latencies (25 trials): `workflow 0.88 ms`, `pymunk_2d 1.74 ms`, `chemistry 5.60 ms`, `pharmacology_afdb 12.24 ms`, `mujoco_3d 19.32 ms`.
    - 5-domain x 5-seed E3 ablations: `full_ewc_cusum AUC=0.9985±0.0018`, `no_ewc AUC=0.9985±0.0018`, `strict_z_no_accum FAR=0.000 TPR=0.951`, `loose FAR=0.022 TPR=0.985`.
