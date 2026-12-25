@@ -41,7 +41,7 @@ Every package version below comes directly from `importlib.metadata` on the actu
 
 ## 3. Environment Variable Names (Values Never Committed)
 - `GEMINI_API_KEY`: Google AI Studio OpenAI-compatible endpoint (`generativelanguage.googleapis.com/v1beta/openai/`) for `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`.
-- `HF_TOKEN`: Optional Hugging Face token (not required; all `unsloth/*-bnb-4bit`, `Qwen/*`, and `facebook/vjepa2-*` checkpoints used in V3 are ungated).
+- `HF_TOKEN`: Optional Hugging Face token (not required, all `unsloth/*-bnb-4bit`, `Qwen/*`, and `facebook/vjepa2-*` checkpoints used in V3 are ungated).
 
 ## 4. API Model Sampling Settings and Dates
 - **Gemini runs:** 24 to 25 December 2026, `temperature = 0.0` (seed `2026`), `temperature = 0.3` (seeds `2027`, `2028`), `max_tokens = 2048`, `min_interval_s = 4.5`, exponential backoff `max_retries = 5`.

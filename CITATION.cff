@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "The Binding Layer: Alignment at the Interface Between Language Models and World Models"
-message: "If you use this software or reference the architecture, please cite the Zenodo preprint below."
+message: "If you use this software or reference the architecture, please cite the Zenodo preprint records below (V3 DOI pending publication)."
 type: software
 authors:
   - family-names: Nair
@@ -11,8 +11,8 @@ repository-code: "https://github.com/amalrn98/Binding-Layer-2"
 url: "https://doi.org/10.5281/zenodo.25524881"
 doi: "10.5281/zenodo.25524881"
 license: Apache-2.0
-version: "0.2.0"
-date-released: "2026-12-22"
+version: "0.3.0"
+date-released: "2026-12-25"
 keywords:
   - cognitive-architecture
   - ai-alignment
@@ -21,13 +21,15 @@ keywords:
   - continual-learning
   - monitorability
   - value-drift
-  - intuition
-  - frame-construction
-  - graph-neural-networks
-  - elastic-weight-consolidation
+  - frame-disclosure
+  - v-jepa-2
+  - alphafold-db
+  - rcsb-pdb
+  - mujoco
+  - rdkit
 preferred-citation:
   type: article
-  title: "The Binding Layer: Alignment at the Interface Between Language Models and World Models"
+  title: "The Binding Layer V2: Domain-Agnostic Plugin Architecture and Empirical Evaluation"
   authors:
     - family-names: Nair
       given-names: Amal
@@ -35,7 +37,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0004-3136-3127"
   year: 2026
   month: 12
-  date-published: "2026-12-09"
+  date-published: "2026-12-22"
   doi: "10.5281/zenodo.25524881"
   url: "https://zenodo.org/records/25524881"
   publisher:

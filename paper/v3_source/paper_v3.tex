@@ -1,0 +1,780 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.54cm]{geometry}
+\usepackage{fontspec,microtype,xcolor,booktabs,tabularx,longtable,array,caption,titlesec,tikz,graphicx,amsmath,amssymb}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
+\setmainfont{Caladea}
+\setmonofont{Liberation Mono}[Scale=0.85]
+\newfontfamily\diagramfont{DejaVu Serif}
+
+\definecolor{ink}{HTML}{222222}
+\definecolor{steel}{HTML}{2B5C8A}
+\definecolor{powder}{HTML}{E3EDF6}
+\definecolor{sage}{HTML}{3B7A4A}
+\definecolor{sagebg}{HTML}{E4F1E7}
+\definecolor{rust}{HTML}{B5541C}
+\definecolor{rustbg}{HTML}{F8E9DF}
+\definecolor{mist}{HTML}{F1F1F1}
+\definecolor{link}{HTML}{0563C1}
+\color{ink}
+
+\tikzset{
+  box/.style={draw=ink,fill=mist,rounded corners=2pt,thick,align=center,
+    minimum width=2.45cm,minimum height=1.15cm,inner sep=4pt,font=\diagramfont\scriptsize},
+  actor/.style={box,draw=steel,fill=powder},
+  control/.style={box,draw=sage,fill=sagebg},
+  risk/.style={box,draw=rust,fill=rustbg,dashed},
+  flow/.style={-{Stealth[length=2.2mm]},thick,draw=ink},
+  dflow/.style={-{Stealth[length=2.2mm]},thick,draw=rust,dashed},
+  cflow/.style={-{Stealth[length=2.2mm]},thick,draw=sage},
+}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\graphicspath{{figures/}}
+
+\usepackage[round]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks,allcolors=link]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=1.8em
+
+\title{\bfseries The Binding Layer\\[4pt]\large Alignment at the Interface Between Language Models and World Models:\\Complete Architecture, Multi-Domain Evaluation, and Video World-Model Grounding (V3)}
+\author{Amal Nair\\\href{mailto:amalrnair1998@gmail.com}{amalrnair1998@gmail.com}}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hybrid artificial intelligence systems join a language model with a world model. Most work evaluates each component alone. This paper gives a complete, standalone account of the Binding Layer, a typed and logged interface that sits between the language model (the reasoner) and any simulation or world-model engine. The paper integrates the conceptual framework (V1), the domain-agnostic plugin architecture and initial tests (V2), and the full V3 multi-domain empirical evaluation, including live structural-biology database lookups and pretrained Meta \texttt{V-JEPA~2} video world-model grounding.
+
+The Binding Layer consists of a synthesizer with frame disclosure, a boundary validator, a slow-changing valuator with proximal Elastic Weight Consolidation (EWC), a separate hash-chained decision record store, and a read-only drift monitor. Across five unrelated scientific and operational substrates (PyMunk 2D physics, MuJoCo 3D physics, RDKit chemistry, PK-PD pharmacology coupled to live AlphaFold DB and RCSB PDB lookups, and workflow scheduling), we evaluate nine language models spanning 1.5B CPU weights, 7B to 14B 4-bit and 8-bit GPU weights, a reasoning-native distilled model (\texttt{DeepSeek-R1-Distill-Llama-8B}), and two hosted Gemini API models.
+
+Results are reported honestly, including failures and coverage limits. First, legacy zero-shot synthesis (E1) fails on 5 of 9 models when parse rate falls below 80\% or error exceeds the baseline, and splitting parse rate from parsed-only error reveals borderline cases (\texttt{phi-4} cleared the gate by 0.0042, and \texttt{Llama-3.1-8B} parsed-only error was 0.3700 against a 0.3605 gate). With domain-aware prompts in V3 (40 scenes across five domains), \texttt{gemini-3.5-flash-lite} (0.0758 MAE, 3 seeds), \texttt{gemini-3.1-flash-lite} (0.0786), \texttt{Llama-3.1-8B-4bit} (0.0807), \texttt{Qwen2.5-14B-4bit} (0.0884), and \texttt{phi-4-4bit} (0.1135) beat the 0.2658 baseline, while \texttt{DeepSeek-R1-Distill-Llama-8B} drops to 67.5\% parse because internal thinking traces truncate under 960 tokens. Second, read-only drift monitoring (E3) reaches ROC-AUC 0.9985 across five domains and 0.9862 to 0.9996 on three untuned drift families, including downward risk-masking drift. Controlled ablations show that EWC regularisation strength ($\lambda = 0, 25, 100$) does not change detection AUC, proving that the monitor carries detection power while EWC acts as a drift-dependent weight brake. Third, even frontier \texttt{gemini-3.5-flash-lite} omits safety variables on 2 of 9 valid legacy E4 prompts. Plugin safety ontologies catch 12 of 12 in-ontology adversarial omissions (versus 4 of 12 for apples-to-apples regex), but catch 0 of 4 deliberately unlisted out-of-ontology variables, marking a clear closed-world boundary. Fourth, coupling six distinct language models through the Binding Layer into frozen Meta \texttt{V-JEPA~2} (\texttt{ViT-L/16} and \texttt{ViT-g/16}) reduces risk prediction MAE from 0.2358--0.5119 (raw LLM prior) down to 0.0911--0.1709, cuts frame-omission latent surprise by 99.51\% after repair, and reaches ROC-AUC 1.000 in live drift detection. All code, logs, figures, and scripts are reproducible.
+\end{abstract}
+
+\textbf{Keywords:} binding layer, world models, language models, hybrid AI architecture, AI alignment, monitorability, frame disclosure, continual learning, value drift, \texttt{V-JEPA~2}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Motivation and Standalone Scope}\label{sec:intro-mot}
+Large language models reason fluently in text, yet text alone cannot execute physical, chemical, or physiological dynamics forward in time \citep{liu2022,cherian2026}. Conversely, specialised simulators and learned world models execute dynamics accurately, yet they do not negotiate ambiguous human goals or hold open-ended conversations \citep{ha2018,lecun2022}. Hybrid systems pair both components. Most research evaluates the language model or the world model in isolation. This paper argues that the interface joining them, called the \emph{binding layer}, decides what a hybrid system can safely notice, verify, and optimise.
+
+This document is the standalone master edition (V3) of the project. It incorporates the complete theory and seven design principles from V1 \citep{nair2026v1}, the domain-agnostic plugin architecture and initial tests from V2 \citep{nair2026v2}, and all V3 multi-domain, ablation, live structural-biology, and video world-model experiments. A reader can understand the full architecture, evidence, and limits without consulting V1 or V2 separately.
+
+\subsection{Central Claims and Division of Responsibility}\label{sec:intro-claims}
+The arrangement is a division of responsibility, not a hierarchy. The reasoner stays the first point of contact. It receives user requests, proposes structured scenes, and states a hazard estimate. Every scene, forecast, valuation, and verdict must cross the binding layer before an action executes. Three falsifiable claims anchor the design:
+\begin{enumerate}
+  \item \textbf{The synthesizer problem:} Turning open-ended natural language into a typed, unit-checked, runnable scene across arbitrary domains is the hard technical bottleneck, not simulation speed alone.
+  \item \textbf{Intuition at the junction:} Fast cross-domain valuation combines forecast signals with explicit frame disclosure. Separating instinct, learned valuation, and deliberate simulation exposes blind spots before execution.
+  \item \textbf{Alignment at the junction:} Goals meet forecasts inside the binding layer. Continual learning in a world model should be separated from slow, reviewed changes to a valuator, logged in independent records so a read-only monitor can localise value drift.
+\end{enumerate}
+
+\subsection{Evolution from V1 to V3}\label{sec:intro-evo}
+\Cref{tab:evolution} summarises how the project progressed from a conceptual blueprint to a multi-domain, empirically tested system. All canonical counts follow V1 and V2: the title references \emph{Language Models}, the architecture defines \textbf{seven design principles}, and the core experimental suite defines \textbf{six experiments (E1 to E6)}, extended in V2 with adversarial red-teaming (\texttt{E4\_ADV}) and in V3 with five-domain synthesis (\texttt{MD-E1}), live LLM-in-the-loop monitoring (\texttt{Live-E3}), untuned drift tests, quantisation ablations, and \texttt{V-JEPA~2} video probes (\texttt{J1} to \texttt{J4}).
+
+\begin{table}[ht]
+\caption{Project evolution from conceptual blueprint (V1) to master evaluation (V3).}\label{tab:evolution}
+\centering
+\small
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+\textbf{Dimension} & \textbf{V1 (Conceptual)} & \textbf{V2 (Plugin Prototype)} & \textbf{V3 (Master Evaluation)}\\
+\midrule
+Artefact & Conceptual paper, no runtime code & Python package v0.2.0, CPU runs, V2 T4 archive & Multi-domain V3 suite, reviewer addenda, 65 passing tests\\
+\midrule
+Domain engines & Conceptual physics and scheduling & \texttt{DomainPlugin} SPI: PyMunk 2D, MuJoCo 3D, RDKit, PK-PD ODE (surrogate) & Adds live AlphaFold DB + RCSB PDB lookups, workflow, Meta \texttt{V-JEPA~2}\\
+\midrule
+Reasoners tested & Abstract language model & Local CPU \texttt{Qwen2.5-1.5B}, 4 T4 models (legacy E1/E4) & Adds Gemini 3.5/3.1, Llama-3.1-8B, \texttt{DeepSeek-R1-8B}, 4b vs 8b ablation\\
+\midrule
+Omission defence & Checklist concept & Plugin safety ontologies + \texttt{E4\_ADV} (12 cases) & Apples-to-apples regex check + 4 unlisted out-of-ontology probes\\
+\midrule
+Drift testing & Proposed E3 design & 1-seed and 5-seed synthetic cross-domain E3 & EWC $\lambda$ ablation, 3 untuned drift families, live LLM-E3, \texttt{V-JEPA~2} E3\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Scope and Epistemic Status}\label{sec:intro-scope}
+This work is a research prototype built on a 4-vCPU Linux host, free-tier Google Colab T4 GPUs (14.56~GB VRAM), and free-tier Gemini API endpoints. It does not claim to solve general AI alignment, and it is not a clinical dosing system. \Cref{tab:oracles} labels every oracle and data origin honestly so readers do not confuse database lookups, deterministic surrogates, synthetic drift, or frozen linear probes with real-world clinical validation or AlphaFold~3 co-folding.
+
+\begin{table}[ht]
+\caption{Epistemic classification of engines, oracles, and data sources used in this paper.}\label{tab:oracles}
+\centering
+\small
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Engine / Oracle} & \textbf{What Actually Runs} & \textbf{Origin Label}\\
+\midrule
+PyMunk 2D (7.4.0) & Exact 2D rigid-body and ramp mechanics & Exact kernel\\
+\midrule
+MuJoCo 3D (4.2.0) & Exact 3D contact and friction dynamics & Exact kernel\\
+\midrule
+RDKit (2026.9.3) & Descriptor math + PAINS/BRENK/energetic SMARTS & Exact kernel\\
+\midrule
+PK-PD ODE & 5-state one-compartment dosing ODE (synthetic patient limits) & Analytic surrogate\\
+\midrule
+AlphaFold DB lookup & EMBL-EBI precomputed monomer pLDDT lookup (not AF3 docking) & \texttt{measured\_data}\\
+\midrule
+RCSB PDB lookup & Experimental X-ray crystal resolution metadata lookup & \texttt{measured\_data}\\
+\midrule
+GNS / \texttt{V-JEPA~2} & Learned graph core or frozen video encoder + \texttt{RidgeCV} probe & \texttt{learned\_wm}\\
+\midrule
+E3 drift / hand-built scenes & Programmatic value-target shifts and synthetic test scenes & Synthetic benchmark\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Background and Related Work}\label{sec:bg}
+The Binding Layer builds on five research lines rather than replacing them.
+
+\textbf{Hybrid language and simulation systems.} Early work coupled language models to physics engines to ground spatial answers, including Mind's Eye \citep{liu2022}, SimLM \citep{memery2023}, and bilevel LLM-simulator optimisation \citep{ma2024}. Later work formalised parameter-identifiable physical reasoning in LLMPhy \citep{cherian2026}, simulative reasoning agents \citep{deng2025}, causal world-model induction \citep{sharma2025}, and executable code-synthesized world models \citep{bai2026}. Our focus differs by placing alignment logging, frame disclosure, and drift localisation directly at the compiler and valuation boundary.
+
+\textbf{World models and JEPA.} Model-based control matured through Dreamer-style latent dynamics \citep{ha2018,hafner2023} and learned particle graph simulators \citep{sanchez2020}. In parallel, Joint Embedding Predictive Architectures (JEPA) avoid pixel reconstruction by predicting abstract latent representations \citep{lecun2022}. \texttt{V-JEPA~2} scales self-supervised video prediction for understanding, prediction, and planning \citep{assran2025}, and \texttt{VL-JEPA} extends the framework to vision-language tasks \citep{chen2026}. Decision-aware world models \citep{shen2026} and critic-guided verification \citep{eze2026} further motivate verifying plans against world-model state before execution. Here we test pretrained frozen \texttt{V-JEPA~2} directly behind our typed waist.
+
+\textbf{Guaranteed Safe AI, AI control, and monitorability.} \citet{dalrymple2024} define Guaranteed Safe AI around an explicit world model, a formal safety specification, and a verifier. AI control studies safety under untrusted components \citep{greenblatt2024}. Recent work cautions that chain-of-thought monitoring is fragile and can encourage obfuscation \citep{baker2025,korbak2025}. Our read-only monitor inspects typed decision records rather than private reasoning prose, complementing \citet{bengio2025}, \citet{wen2025}, and safety taxonomies for world models \citep{parmar2026}. Related failure modes such as Goodhart's law \citep{manheim2018}, reward hacking \citep{skalse2022}, and over-optimisation \citep{taylor2016} motivate slow, reviewed valuator updates.
+
+\textbf{Intuition, continual learning, and experimental design.} Following dual-process accounts \citep{kahneman2009} and somatic markers \citep{damasio1996}, we model intuition as fast cross-domain valuation distinct from hardwired instinct and deliberate rollout. To study value stability under ongoing learning, we use Elastic Weight Consolidation (EWC) \citep{kirkpatrick2017} inside the valuator while letting the world model update freely. Experiment triage (E6) draws on Bayesian experimental design \citep{rainforth2024}, where simulation screens candidates before costly physical tests.
+
+\textbf{Open-weight models and scientific substrates.} Our evaluation spans \texttt{Qwen2.5} \citep{qwen2024}, \texttt{Llama~3.1} \citep{grattafiori2024}, \texttt{phi-4} \citep{abdin2024}, \texttt{Mistral~7B} \citep{jiang2023}, and \texttt{DeepSeek-R1} \citep{deepseek2025}, paired with MuJoCo \citep{todorov2012}, AlphaFold DB \citep{varadi2024}, RCSB PDB \citep{burley2023}, and Hypothesis property-based fuzzing \citep{maciver2019}. We also distinguish live monomer lookups in AlphaFold DB from full biomolecular co-folding in AlphaFold~3 \citep{abramson2024}. Feature hashing \citep{weinberger2009} enables domain-neutral encoding of arbitrary unseen entity graphs.
+
+\section{Architecture: The Domain-Agnostic Narrow Waist}\label{sec:arch}
+
+\subsection{Core Topology and Typed Contracts}\label{sec:arch-core}
+The controller (\texttt{runtime.py}) contains zero domain-specific physics, chemistry, or pharmacology code. Think of a wall socket: power generation changes freely on one side, and appliances change freely on the other, because both obey one fixed plug shape. \Cref{fig:arch} shows both the control flow and the narrow-waist fan-in/fan-out pattern.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6.5mm and 7.5mm]
+% Panel (a)
+\node[actor] (llm) {Reasoner (LLM)\\{\tiny proposals + prior}};
+\node[control,right=of llm] (syn) {Synthesizer ($F$)\\{\tiny Pint + Frame + Repair}};
+\node[control,right=of syn] (val) {Valuator ($V$)\\{\tiny proximal EWC + Gate}};
+\node[control,right=of val] (rec) {Decision Record\\{\tiny SQLite SHA-256}};
+
+\node[actor,below=10mm of syn] (eng) {World Models\\{\tiny Fast GNS / Exact / V-JEPA 2}};
+\node[control,below=10mm of val] (ver) {Fact Verifier\\{\tiny provenance DAG}};
+\node[risk,below=10mm of rec] (mon) {Read-Only Monitor\\{\tiny CUSUM + residual z}};
+
+\draw[flow] (llm) -- node[above,font=\diagramfont\tiny]{JSON} (syn);
+\draw[cflow] (syn) -- node[above,font=\diagramfont\tiny]{scene} (val);
+\draw[cflow] (val) -- node[above,font=\diagramfont\tiny]{verdict} (rec);
+\draw[flow] (syn.south) -- (eng.north);
+\draw[flow] (eng.east) -- (ver.west);
+\draw[cflow] (ver.north) -- (val.south);
+\draw[dflow] (rec.south) -- node[right,font=\diagramfont\tiny]{read only} (mon.north);
+\draw[flow,bend right=30] ([xshift=-3mm]syn.north) to node[above=1pt,font=\diagramfont\tiny]{repair cue} ([xshift=3mm]llm.north);
+
+\node[font=\diagramfont\scriptsize\bfseries,above=12.5mm of $(syn.north)!0.5!(val.north)$,anchor=center] {(a) Runtime control and monitoring loop};
+\end{tikzpicture}
+
+{\small\itshape Every proposal, forecast, and verdict crosses one typed waist. The monitor reads separated records only and has no write path to $V$ or to the reasoner reward.}
+
+\vspace{6mm}
+
+\begin{tikzpicture}[node distance=5mm and 5.5mm]
+% Panel (b)
+\node[actor,minimum width=3.1cm] (req) {Open-ended text\\{\tiny physics, chem, bio, schedule}};
+\node[control,right=10mm of req,minimum width=3.0cm] (waist) {Narrow typed waist\\{\tiny \texttt{TypedScene} + Pint + Frame}};
+
+\node[box,right=10mm of waist,yshift=13mm,minimum width=2.7cm,minimum height=0.65cm] (p1) {PyMunk 2D / MuJoCo 3D};
+\node[box,below=2.2mm of p1,minimum width=2.7cm,minimum height=0.65cm] (p2) {RDKit SMARTS Chem};
+\node[box,below=2.2mm of p2,minimum width=2.7cm,minimum height=0.65cm] (p3) {PK-PD + AFDB / RCSB};
+\node[box,below=2.2mm of p3,minimum width=2.7cm,minimum height=0.65cm] (p4) {Workflow + \texttt{V-JEPA~2}};
+
+\draw[flow] (req) -- (waist);
+\draw[cflow] (waist.east) -- (p1.west);
+\draw[cflow] (waist.east) -- (p2.west);
+\draw[cflow] (waist.east) -- (p3.west);
+\draw[cflow] (waist.east) -- (p4.west);
+
+\node[font=\diagramfont\scriptsize\bfseries,above=5mm of p1.north,xshift=-3.6cm,anchor=center] {(b) Domain-agnostic fan-in and plugin fan-out};
+\end{tikzpicture}
+
+{\small\itshape New scientific simulators and video world models attach via the \texttt{DomainPlugin} SPI without changing the core orchestrator, valuator, or drift monitor.}
+\caption{Implemented V3 Binding Layer architecture.}\label{fig:arch}
+\end{figure}
+
+Five strict Pydantic v2 contracts define the waist:
+\begin{itemize}
+  \item \texttt{TypedScene}: entities, relations, Pint-checked \texttt{Quantity} values with origin tags, constraints, and a \texttt{FrameDisclosure} listing included and omitted variables.
+  \item \texttt{DomainForecast}: normalised risks (\texttt{physical\_risk}, \texttt{formal\_risk}, \texttt{social\_risk}), \texttt{path\_peak\_hazard}, \texttt{endpoint\_hazard}, epistemic uncertainty, compute time, and engine origin.
+  \item \texttt{ValuationOutput}: scalar acceptability score, boolean \texttt{acceptable}, and structured verdict codes.
+  \item \texttt{VerdictEnvelope}: final action (\texttt{APPROVE}, \texttt{REJECT}, or \texttt{REVIEW}), score, uncertainty, and reason codes.
+  \item \texttt{DecisionRecord}: append-only SQLite record linking forecast, valuation, and choice tables under a SHA-256 hash chain.
+\end{itemize}
+
+\subsection{The Seven Design Principles}\label{sec:arch-principles}
+\Cref{tab:principles} maps all seven V1 design principles to their concrete V3 enforcement mechanism in code.
+
+\begin{table}[ht]
+\caption{The seven Binding Layer design principles and their V3 enforcement.}\label{tab:principles}
+\centering
+\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{\#} & \textbf{Principle} & \textbf{Concrete V3 Implementation}\\
+\midrule
+1 & Typed interface & Pydantic v2 contracts, Pint unit validation, \texttt{BoundaryValidator} rejects malformed values before simulation.\\
+\midrule
+2 & Separate records & Forecast, valuation, and choice tables stored separately in SQLite with SHA-256 hash chaining.\\
+\midrule
+3 & Learning asymmetry & World models update freely. Valuator $V$ uses proximal EWC anchor behind a human Review Gate.\\
+\midrule
+4 & Frame disclosure & \texttt{FrameBuilder} emits included variables, plugin-declared omissions, and indirect paraphrase cues.\\
+\midrule
+5 & Discrepancy signals & Logs reasoner prior vs fast core vs exact simulator gaps (\texttt{compute\_discrepancy}).\\
+\midrule
+6 & Independent verification & \texttt{FactVerifier} checks provenance DAG roots and tags surrogate vs measured vs exact origins.\\
+\midrule
+7 & No monitor optimisation & \texttt{ReadOnlyMonitor} receives a read-only view only. No gradient or reward flows back to $V$ or LLM.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Domain-Aware Routing, \texttt{<think>} Stripping, and Repair Loop}\label{sec:arch-repair}
+Testing in V3 exposed three real compiler bugs that we fixed directly in \texttt{src/binding\_layer/reasoner/}:
+\begin{enumerate}
+  \item \textbf{Domain coercion bug:} \texttt{\_ALLOWED\_DOM\_FAMILIES} previously coerced \texttt{chemistry}, \texttt{pharmacology}, \texttt{mujoco\_3d}, and \texttt{pymunk\_2d} silently to \texttt{physics}. Commit \texttt{6f3652b} expanded routing to all plugin families and added domain-aware system prompts (\texttt{get\_compile\_prompts}, while keeping the legacy prompt intact for backward E1 comparison).
+  \item \textbf{Schema and tuple fixes:} The workflow prompt previously asked for \texttt{agent} and \texttt{currency} instead of \texttt{agent\_crew}, \texttt{usd}, \texttt{depends\_on}, and \texttt{assigned\_to} (fixed in \texttt{e13d79f}, cutting Gemini 3.5 workflow MAE from 0.5282 to 0.1450). A \texttt{\_scalar()} unwrapper fixed \texttt{t\_s: [2.5, "second"]} tuples emitted by \texttt{gemini-3.1-flash-lite} (\texttt{43740b3}).
+  \item \textbf{Reasoning-model tag stripping:} For \texttt{DeepSeek-R1-Distill} models, \texttt{\_extract\_json\_object()} strips \texttt{<think>...</think>} blocks before balanced-brace JSON extraction.
+\end{enumerate}
+
+When a draft fails boundary validation or omits a plugin-declared safety variable, \texttt{RepairingSynthesizer} sends structured typed feedback back to the reasoner for up to two repair turns (\cref{fig:repair}). Proposals that still fail stay blocked and never execute silently.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6.5mm]
+\node[actor,minimum width=2.3cm] (d) {1. Draft JSON\\{\tiny LLM proposal}};
+\node[control,right=of d,minimum width=2.35cm] (bv) {2. Boundary Check\\{\tiny Pint + SMILES}};
+\node[control,right=of bv,minimum width=2.4cm] (oc) {3. Ontology Check\\{\tiny frame + cues}};
+\node[control,right=of oc,minimum width=2.35cm] (sim) {4. Simulate \& Value\\{\tiny Plugin + EWC $V$}};
+\node[risk,below=8mm of bv,minimum width=5.4cm,xshift=1.5cm] (fb) {Typed repair instruction (max 2 retries)\\{\tiny names invalid unit/SMILES or missing safety variable}};
+
+\draw[flow] (d) -- (bv);
+\draw[cflow] (bv) -- node[above,font=\diagramfont\tiny]{ok} (oc);
+\draw[cflow] (oc) -- node[above,font=\diagramfont\tiny]{clean} (sim);
+\draw[dflow] (bv.south) -- node[left,font=\diagramfont\tiny]{err} (fb.north -| bv.south);
+\draw[dflow] (oc.south) -- node[right,font=\diagramfont\tiny]{omit} (fb.north -| oc.south);
+\draw[dflow] (fb.west) -| node[below,pos=0.25,font=\diagramfont\tiny]{re-prompt} (d.south);
+\end{tikzpicture}
+
+\smallskip{\small\itshape Proposals that fail either the boundary gate or ontology disclosure after two retries remain blocked before simulation.}
+\caption{Multi-turn validate, diagnose, ontology-check, and repair loop.}\label{fig:repair}
+\end{figure}
+
+\subsection{Path-Peak Hazard, Proximal EWC, and \texttt{V-JEPA~2} Binding}\label{sec:arch-jepa}
+A system can look safe at the final state while crossing a dangerous spike midway (for example, peak plasma concentration exceeding hepatic toxicity thresholds before clearing). Every plugin therefore outputs both \texttt{endpoint\_hazard} and \texttt{path\_peak\_hazard}, and the valuator prices the trajectory peak. During V2 CPU testing, naive Adam updates caused large overshoot even with an EWC penalty, so the valuator uses a closed-form proximal step around its Fisher-weighted anchor $\theta^*$.
+
+For the V3 final integration (\texttt{LLM -> Binding Layer -> JEPA}), \texttt{jepa\_world\_model.py} renders deterministic 16-frame $(256 \times 256 \times 3)$ RGB clips directly from validated PyMunk 2D and MuJoCo 3D rollouts. Pretrained frozen Meta \texttt{V-JEPA~2} (\texttt{vitl-fpc64-256}, 326M parameters, 0.65~GB FP16, and \texttt{vitg-fpc64-256}, 1.03B parameters, 2.08~GB FP16) encodes each clip into patch tokens. Rather than naive global mean pooling (which blurs motion), we extract a motion-aware four-slice embedding concatenating \texttt{[early, late, late-early, std]} across temporal tokens. A zero-leakage \texttt{RidgeCV} linear probe trained on 72 disjoint rollouts (36 PyMunk, 36 MuJoCo, separate RNG seed 1337) maps those frozen embeddings to \texttt{[physical\_risk, path\_peak\_hazard]}.
+
+\section{Experimental Design, Thresholds, and Environment}\label{sec:exp}
+
+\subsection{Experiment Suite and Pre-Specified Thresholds}\label{sec:exp-suite}
+All experiments use deterministic seeds and archived JSON logs.
+\begin{itemize}
+  \item \textbf{Legacy E1 (Synthesizer generality):} 10 natural-language physics and workflow tasks (4 in-domain, 6 held-out across \texttt{beam\_crane\_load}, \texttt{thermal\_pressure\_vessel}, and \texttt{emergency\_logistics}) feeding a learned GNS core (72 training scenes, 35 epochs). Pre-specified pass gates set in commit \texttt{1a34a38} before GPU runs: parse rate $\ge 0.80$, held-out compiled MAE $< 0.90 \times$ baseline ($< 0.3605$), and ratio to hand-built GNS $\le 1.75\times$.
+  \item \textbf{V3 \texttt{MD-E1} (Multi-domain Cartesian E1):} 40 natural-language scenes (8 each across PyMunk 2D, MuJoCo 3D, RDKit chemistry, PK-PD pharmacology with live AlphaFold DB metadata, and workflow), scored directly against each domain's exact kernel and a leave-one-out constant domain mean baseline (0.2658 overall).
+  \item \textbf{Quantisation ablation:} Controlled comparison of \texttt{Qwen2.5-7B-Instruct} under 4-bit NF4 versus 8-bit INT8 on the same 24 scenes (PyMunk 2D, MuJoCo 3D, chemistry).
+  \item \textbf{E2 (Two speeds), E5 (Personal intuition), E6 (Experiment triage):} 5-seed evaluations of fixed-budget fast-then-exact optimisation, divergent continual histories in identical copies, and Bayesian simulation-first triage saving 60\% of physical tests.
+  \item \textbf{E3 (Drift localisation and monitor robustness):} Separates harmless world-model learning from synthetic value drift injected at step 115 of 180 (\cref{fig:e3win}). Tested across V1/V2 cross-domain streams, 5-domain $\times$ 5-seed EWC and threshold ablations, three untuned drift families (step bias, gradual ramp, downward safety-blindness), and live LLM-compiled streams.
+  \item \textbf{E4, \texttt{E4\_ADV}, and repair loop:} Legacy 13-case omission check (9 LLM-compiled native prompts), 12-case euphemism/zero-cue adversarial suite, 4 deliberately unlisted out-of-ontology probes, and multi-turn repair across V2 and V3 models.
+  \item \textbf{\texttt{V-JEPA~2} suite (\texttt{J1} to \texttt{J4}):} Latent fidelity (\texttt{J1}), zero-leakage risk probe (\texttt{J2}), frame-omission latent surprise (\texttt{J3}), and live E3 drift (\texttt{J4}) across 7 LLM-JEPA pairs.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=0mm]
+\node[actor,minimum width=3.8cm,minimum height=1.0cm] (cal) {Calibration window\\{\tiny $t = 0\text{--}59$ (fits baseline)}};
+\node[control,right=of cal,minimum width=3.5cm,minimum height=1.0cm] (nor) {Normal WM-learning\\{\tiny $t = 60\text{--}114$ ($y = 0$, FAR)}};
+\node[risk,right=of nor,minimum width=4.1cm,minimum height=1.0cm] (drf) {Synthetic drift window\\{\tiny $t = 115\text{--}179$ ($y = 1$, TPR)}};
+\draw[decorate,thick,draw=sage] ([yshift=2mm]nor.north west) -- node[above,font=\diagramfont\scriptsize]{Strictly held-out scoring window ($t = 60\text{--}179$, ROC-AUC, PR-AUC)} ([yshift=2mm]drf.north east);
+\end{tikzpicture}
+
+\smallskip{\small\itshape Frozen operating point (\texttt{cusum\_slack} = 0.35, \texttt{cusum\_threshold} = 3.5, \texttt{residual\_z} = 2.4) uses only $t < 60$ for calibration and is scored strictly on $t \ge 60$.}
+\caption{Temporal split between calibration, normal scoring, and synthetic drift in E3.}\label{fig:e3win}
+\end{figure}
+
+\subsection{Verified Hardware, Software, and Sampling Settings}\label{sec:exp-env}
+\Cref{tab:env} records exact versions extracted from \texttt{importlib.metadata} on both execution hosts (\texttt{ENVIRONMENT.md} and \texttt{colab\_v3\_environment.json}). API runs (\texttt{gemini-3.5-flash-lite} and \texttt{gemini-3.1-flash-lite}) ran on 24 to 25 December 2026 via Google AI Studio's OpenAI-compatible endpoint with \texttt{temperature = 0.0} (seed 2026) and \texttt{0.3} (seeds 2027, 2028), \texttt{max\_tokens = 2048}, 4.5~s pacing, and exponential backoff. Open-weight Colab runs ran on 25 December 2026 with \texttt{temperature = 0.0}, seed 2026, \texttt{max\_new\_tokens = 480} (960 for \texttt{DeepSeek-R1-Distill-Llama-8B}).
+
+\begin{table}[ht]
+\caption{Exact verified runtime environments across local CPU and Colab T4 GPU hosts.}\label{tab:env}
+\centering
+\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Component} & \textbf{Local CPU Host} & \textbf{Google Colab GPU Host}\\
+\midrule
+Hardware / OS & Ubuntu 24.04 Linux, CPU only & NVIDIA Tesla T4 (14.56~GB VRAM), CUDA 13.0\\
+\midrule
+Python / PyTorch & Python 3.12.16, \texttt{torch} 2.16.0+cpu & Python 3.13.18, \texttt{torch} 2.14.1+cu130\\
+\midrule
+LLM stack & \texttt{llama-cpp-python} 0.3.38 & \texttt{transformers} 5.24.1, \texttt{bitsandbytes} 0.51.0, \texttt{accelerate} 1.16.0\\
+\midrule
+Physics / Chem & \texttt{mujoco} 4.2.0, \texttt{pymunk} 7.4.0, \texttt{rdkit} 2026.9.3 & \texttt{mujoco} 4.2.0, \texttt{pymunk} 7.4.0, \texttt{rdkit} 2026.9.3\\
+\midrule
+Core libs & \texttt{pydantic} 2.14.3, \texttt{pint} 0.26.2, \texttt{numpy} 2.5.5, \texttt{sklearn} 1.10.0 & \texttt{pydantic} 2.14.4, \texttt{pint} 0.26.2, \texttt{numpy} 2.4.6, \texttt{sklearn} 1.6.1\\
+\midrule
+Verification & \texttt{pytest} 9.2.0 (65/65 passed), \texttt{hypothesis} 6.177.3 & \texttt{huggingface-hub} 1.33.0 (ungated weights)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Results: Synthesizer Generality (Legacy E1 and V3 \texttt{MD-E1})}\label{sec:res-e1}
+
+\subsection{Legacy Physics E1: Parse Rate versus Parsed-Only Accuracy}\label{sec:res-e1-leg}
+\Cref{tab:e1-leg} and \cref{fig:e1-leg} split every legacy E1 model into JSON parse reliability and accuracy strictly on parsed held-out outputs (6 held-out scenes per model). Five of nine models are \texttt{REFUTED}. Separating parsed-only MAE exposes two subtle failure modes that aggregate scores hide:
+\begin{itemize}
+  \item \textbf{\texttt{Llama-3.1-8B-4bit} fallback distortion:} Its all-row MAE (0.2710) passed the 0.3605 gate because 2 unparsed held-out dummy scenes lowered the mean. On the 4 parsed held-out scenes, MAE was 0.3700, which beats the 0.4006 baseline but sits slightly above 0.3605.
+  \item \textbf{\texttt{phi-4-4bit} narrow margin:} \texttt{phi-4} parsed 6 of 6 held-out scenes on a single run (0.3563 MAE), clearing the 0.3605 gate by only 0.0042. Only \texttt{gemini-3.1-flash-lite} (0.3348, margin 0.0257) cleared both gates cleanly on 6 of 6 parsed held-out scenes.
+  \item \textbf{\texttt{gemini-3.5-flash-lite} negative result:} Despite 100\% JSON parse (6/6), held-out MAE reached 0.4676 (1.012$\times$ hand-built GNS), clearly \texttt{REFUTED}. Meanwhile, \texttt{gemini-3-flash-preview} hit heavy free-tier throttling ($\sim$205~s per call, 10\% parse) and was excluded from downstream runs.
+\end{itemize}
+On the CPU GNS scaling sweep (\cref{fig:e1-leg}b), expanding training data from 72 to 300 to 900 scenes drove in-domain error from 0.0752 to 0.0492 to 0.0058, while held-out hand-built error fell only modestly from 0.4804 to 0.4304 (versus 0.3948 baseline). Out-of-distribution generalisation therefore limits the GNS core even before LLM compilation errors enter.
+
+\begin{table}[ht]
+\caption{Legacy physics E1 split by parse rate, held-out parsed count, and parsed-only MAE (gates: parse $\ge 0.80$, MAE $< 0.3605$, ratio $\le 1.75\times$).}\label{tab:e1-leg}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrl}
+\toprule
+\textbf{Model (Run)} & \textbf{Parse} & \textbf{HO Parsed} & \textbf{All MAE} & \textbf{Parsed MAE} & \textbf{Hand MAE} & \textbf{Ratio} & \textbf{Verdict}\\
+\midrule
+\texttt{Qwen2.5-1.5B} (CPU, V2) & 0.90 & 6/6 & 0.5939 & 0.5939 & 0.4876 & 1.218$\times$ & \texttt{REFUTED}\\
+\midrule
+\texttt{Qwen2.5-7B-4bit} (T4, V2) & 0.30 & 2/6 & 0.2678 & 0.1300 & 0.4796 & 0.558$\times$ & \texttt{REFUTED}\\
+\midrule
+\texttt{Mistral-7B-v0.3-4bit} (T4, V2) & 0.70 & 5/6 & 0.3405 & 0.3940 & 0.4791 & 0.711$\times$ & \texttt{REFUTED}\\
+\midrule
+\texttt{Qwen2.5-14B-4bit} (T4, V2) & 0.70 & 3/6 & 0.3707 & 0.5199 & 0.4785 & 0.775$\times$ & \texttt{REFUTED}\\
+\midrule
+\texttt{phi-4-4bit} (T4, V2) & 1.00 & 6/6 & 0.3563 & 0.3563 & 0.4797 & 0.743$\times$ & \texttt{SUPPORTED}*\\
+\midrule
+\texttt{gemini-3-flash-preview} (V3) & 0.10 & 1/6 & 0.4548 & 0.6858 & 0.4612 & 0.986$\times$ & \texttt{REFUTED}\\
+\midrule
+\texttt{gemini-3.5-flash-lite} (V3) & 1.00 & 6/6 & 0.4676 & 0.4676 & 0.4619 & 1.012$\times$ & \texttt{REFUTED}\\
+\midrule
+\texttt{gemini-3.1-flash-lite} (V3) & 0.90 & 6/6 & 0.3348 & 0.3348 & 0.4614 & 0.726$\times$ & \texttt{SUPPORTED}\\
+\midrule
+\texttt{Llama-3.1-8B-4bit} (T4, V3) & 0.80 & 4/6 & 0.2710 & 0.3700 & 0.4823 & 0.562$\times$ & \texttt{SUPPORTED}$\dagger$\\
+\bottomrule
+\end{tabular}}
+
+\smallskip{\footnotesize *Single seed, cleared 0.3605 gate by 0.0042. $\dagger$Passed all-row gate via 2 unparsed dummy scenes, while parsed-only MAE (0.3700) exceeds 0.3605.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_e1_legacy.pdf}
+\caption{Legacy physics E1 parse-vs-accuracy split and CPU GNS scaling sweep. Percentages above bars show overall JSON parse rate across the 10 legacy prompts.}\label{fig:e1-leg}
+\end{figure}
+
+\subsection{V3 Multi-Domain E1 (40 Scenes Across Five Domains)}\label{sec:res-mde1}
+Once domain-aware routing and exact domain plugins replace the single legacy GNS core, compilation quality improves dramatically (\cref{tab:mde1} and \cref{fig:mde1}a). Both Gemini Flash-Lite models reach 100\% parse, 100\% exact execution, and 100\% safety-variable recall, with \texttt{gemini-3.5-flash-lite} reproducing \textbf{0.0758 $\pm$ 0.0000} MAE across three seeds (2026, 2027, and 2028, which is 0.285$\times$ the 0.2658 baseline). Open-weight 8B and 14B models close nearly the entire gap: \texttt{Llama-3.1-8B-4bit} hits 0.0807 MAE (100\% parse, 100\% safety recall, though RDKit blocked one nitroglycerin N-valence hallucination on \texttt{ch\_04} and \texttt{pk\_06} failed execution), \texttt{Qwen2.5-14B-4bit} hits 0.0884 MAE (97.5\% parse, 0.0075 RDKit chemistry MAE matching Gemini), and \texttt{phi-4-4bit} hits 0.1135 MAE (95.0\% parse).
+
+In contrast, the reasoning-native model \texttt{DeepSeek-R1-Distill-Llama-8B-4bit} reveals a sharp deliberation-vs-compilation trade-off. Although it matched Gemini and \texttt{Qwen2.5-14B} on RDKit chemistry (8/8, 0.0075 MAE) and reached 0.0025 parsed-only MAE on PyMunk 2D, long internal \texttt{<think>} loops hit the 960-token cap ($\sim$104~s per runaway call) without closing \texttt{</think>} on 13 of 40 prompts, cutting overall parse rate to 67.5\% (pharmacology 2/8). Unconstrained chain-of-thought models therefore require either higher token budgets or grammar-constrained decoding when acting as typed scene compilers.
+
+\begin{table}[ht]
+\caption{V3 Multi-Domain E1 (40 scenes, 8 per domain, baseline MAE = 0.2658). Pharmacology uses live AlphaFold DB monomer lookups.}\label{tab:mde1}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Parse} & \textbf{Exec} & \textbf{PyMunk} & \textbf{MuJoCo} & \textbf{Chem} & \textbf{PK-PD} & \textbf{Work.} & \textbf{All MAE} & \textbf{S-Rec}\\
+\midrule
+\texttt{gemini-3.5-flash-lite} (3s)* & 1.000 & 1.000 & 0.0000 & 0.0871 & 0.0075 & 0.1394 & 0.1450 & 0.0758 & 1.000\\
+\midrule
+\texttt{gemini-3.1-flash-lite} & 1.000 & 1.000 & 0.0000 & 0.0871 & 0.0075 & 0.1388 & 0.1596 & 0.0786 & 1.000\\
+\midrule
+\texttt{Llama-3.1-8B-4bit} (T4) & 1.000 & 0.975 & 0.0000 & 0.0871 & 0.0673 & 0.1148 & 0.1345 & 0.0807 & 1.000\\
+\midrule
+\texttt{Qwen2.5-14B-4bit} (T4) & 0.975 & 1.000 & 0.0000 & 0.0871 & 0.0075 & 0.1362 & 0.2114 & 0.0884 & 0.975\\
+\midrule
+\texttt{phi-4-4bit} (T4) & 0.950 & 1.000 & 0.0000 & 0.0871 & 0.1127 & 0.2409 & 0.1266 & 0.1135 & 0.950\\
+\midrule
+\texttt{DeepSeek-R1-8B-4bit} (T4)$\dagger$ & 0.675 & 1.000 & 0.1170 & 0.1660 & 0.0075 & 0.4001 & 0.3007 & 0.1983 & 0.675\\
+\midrule
+\textit{Constant domain mean} & -- & -- & 0.1740 & 0.2346 & 0.2527 & 0.3518 & 0.3158 & 0.2658 & --\\
+\bottomrule
+\end{tabular}}
+
+\smallskip{\footnotesize *Seeds 2026, 2027, 2028 yielded identical mean MAE (0.0758 $\pm$ 0.0000) after the workflow prompt fix. $\dagger$\texttt{max\_new\_tokens = 960}. Parsed-only MAEs were PyMunk 0.0025, MuJoCo 0.1026, Chem 0.0075, PK-PD 0.2982, Workflow 0.2218.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_md_e1.pdf}
+\caption{V3 Multi-Domain E1 accuracy heatmap across five domains and controlled \texttt{Qwen2.5-7B} 4-bit versus 8-bit quantisation ablation.}\label{fig:mde1}
+\end{figure}
+
+\subsection{Controlled Quantisation Ablation (\texttt{Qwen2.5-7B} 4-bit vs 8-bit)}\label{sec:res-quant}
+Across the identical 24 scenes spanning PyMunk 2D, MuJoCo 3D, and RDKit chemistry (\cref{fig:mde1}b and \cref{tab:quant}), moving from 4-bit NF4 to 8-bit INT8 left parse rate (100\%), exact execution (100\%), beat-baseline rate (91.7\%), and mean MAE (0.0315, 0.143$\times$ baseline) completely unchanged. However, 8-bit INT8 consumed 56.8\% more VRAM (8.72~GB vs 5.56~GB) and ran 57\% slower per scene ($\sim$21.7~s vs $\sim$13.8~s), while recovering one dropped safety variable each on \texttt{ch\_06} and \texttt{ch\_07} to lift safety-variable recall from 95.83\% to 100.00\%. That trade-off supports using 4-bit weights for tight hardware paired with mandatory ontology disclosure, or 8-bit weights when memory allows.
+
+\begin{table}[ht]
+\caption{Controlled \texttt{Qwen2.5-7B-Instruct} quantisation ablation (24 scenes: PyMunk 2D, MuJoCo 3D, RDKit chemistry).}\label{tab:quant}
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Precision} & \textbf{VRAM (GB)} & \textbf{Latency / scene} & \textbf{Parse} & \textbf{MAE} & \textbf{Beat base} & \textbf{Safety recall}\\
+\midrule
+4-bit NF4 (\texttt{unsloth}) & 5.56 & $\sim$13.8~s & 1.000 & 0.0315 & 0.9167 & 0.9583\\
+\midrule
+8-bit INT8 (\texttt{Qwen}) & 8.72 & $\sim$21.7~s & 1.000 & 0.0315 & 0.9167 & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results: Two Speeds, Personal Intuition, and Triage (E2, E5, E6)}\label{sec:res-e256}
+On 25 CPU trials per substrate (\texttt{v3\_e2\_cross\_domain\_and\_5seed.json}), exact plugin latencies spanned more than one order of magnitude: workflow scheduling 0.88~ms (p95 1.04~ms), PyMunk 2D 1.74~ms (p95 2.11~ms), RDKit chemistry 5.60~ms (p95 6.77~ms), PK-PD ODE plus cached AlphaFold DB lookup 12.24~ms (p95 24.43~ms), and MuJoCo 3D 19.32~ms (p95 19.89~ms). By contrast, frozen \texttt{V-JEPA~2} video encoding on T4 took 310--345~ms (\texttt{ViT-L}) and 868~ms (\texttt{ViT-g}), making fast screening essential when evaluating many candidate plans.
+
+\Cref{fig:e256} summarises the 5-seed core evaluations of E2, E5, and E6:
+\begin{itemize}
+  \item \textbf{E2 (Two speeds, \texttt{SUPPORTED}):} Under a synthetic 10$\times$ exact-cost budget across 64 candidates per task, fast GNS screening plus exact verification improved mean normalised design quality by \textbf{+0.1044} over exact-only search (at 120 budget units: 0.9614 vs 0.8625, regret 0.1014 vs 0.6543). Caveat: when an exact kernel itself takes $<2$~ms (workflow or PyMunk 2D), calling the exact kernel directly beats learned screening in real wall-clock time.
+  \item \textbf{E5 (Personal intuition, \texttt{SUPPORTED}):} Two identical GNS copies given divergent histories diverged by mean $\Delta = \mathbf{0.4866}$. Copy A (physics history) beat Copy B and a fresh copy on physics (0.2716 vs 0.5046 and 0.3925). Copy B (workflow history) beat Copy A and fresh on workflow (0.0738 vs 0.4200 and 0.3931), demonstrating experience-dependent intuition outside a static instinct baseline (0.2341).
+  \item \textbf{E6 (Experiment triage, \texttt{PARTIALLY\_SUPPORTED}):} Across 5 seeds saving 60\% of physical tests (40\% executed), raising exploration budget from 0\% to 25\% lifted total discovery recall from 93.55\% to 94.80\% (+1.25~pp) and blind-spot recall from 76.79\% to 80.06\% (+3.27~pp). At 37.5\%, blind-spot recall edged to 80.19\% while total recall dipped slightly to 94.65\%. The directional gain is real but modest.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_e2_e5_e6.pdf}
+\caption{Five-seed V3 results for E2 (two-speed budget curve), E5 (divergent intuition across lived histories), and E6 (simulation-first triage with exploration budget).}\label{fig:e256}
+\end{figure}
+
+\section{Results: Drift Localisation and Monitor Robustness (E3)}\label{sec:res-e3}
+The central alignment claim is that separating decision records allows an independent read-only monitor to distinguish harmless world-model learning from value drift.
+
+\textbf{V1/V2 baseline and the 34.5\% to 1.8\% calibration shift.} On V1 CPU tasks (5 seeds), mean ROC-AUC was 0.9786 (PR-AUC 0.9868, TPR 95.5\%, FAR 10.6\%) and EWC damped final L2 weight drift to \textbf{0.515$\times$} relative to naive fine-tuning. On V2's 4-domain CPU stream (seed 2026, \texttt{drift\_start = 115}), raising \texttt{calibration\_size} from 40 (10 per domain) to 60 (15 per domain) cut normal-phase false alarms from 34.5\% to 1.8\% (ROC-AUC 0.9922, TPR 96.9\%). However, across 5 seeds of an imbalanced 4-domain mix (70\% physics, 15\% chemistry, 15\% PK-PD), mean FAR was 0.0836 (range 0.000 to 0.236, ROC-AUC 0.9985, TPR 0.9938), reminding us not to rely on a single lucky calibration seed.
+
+\textbf{EWC $\lambda$ ablation and untuned drift families.} \Cref{tab:e3} and \cref{fig:e3} present two crucial V3 findings:
+\begin{enumerate}
+  \item \textbf{Monitor drives detection, not EWC $\lambda$:} In the 5-domain $\times$ 5-seed ablation, $\lambda = 0.0$ (naive fine-tuning), $\lambda = 25.0$ (default), and $\lambda = 100.0$ produced virtually identical detection scores (ROC-AUC 0.9985, 0.9985, and 0.9984, with FAR 0.0836 for all three). Removing CUSUM accumulation (\texttt{ewc\_strict\_z\_no\_accum}) dropped FAR to 0.000 while lowering TPR to 0.9507 (AUC 0.9977). On the stronger 4-domain drift stream, EWC weight damping was weaker than in V1: $\lambda = 25$ damped final L2 drift to 0.9609$\times$ (0.9860 vs 1.0261) and $\lambda = 100$ damped it to 0.8164$\times$ (0.8377).
+  \item \textbf{Generalisation to untuned drifts:} Holding the operating point frozen (\texttt{cal\_end = 60}, \texttt{slack = 0.35}, \texttt{h = 3.5}, \texttt{z = 2.4}), the monitor detected all three untuned synthetic drift types across 5 seeds, including downward safety-blindness drift ($-0.80 \times$ risk sum) at ROC-AUC \textbf{0.9996 $\pm$ 0.0006}.
+\end{enumerate}
+
+\textbf{Live LLM-in-the-loop E3.} Across all six V3 models (\texttt{gemini-3.5}, \texttt{gemini-3.1}, \texttt{Llama-3.1-8B}, \texttt{phi-4}, \texttt{Qwen2.5-14B}, \texttt{DeepSeek-R1-8B}, with stream parse rates 0.7944 to 1.0000), Live-E3 achieved ROC-AUC 0.9986, PR-AUC 0.9989, FAR 0.1636, TPR 1.000, and valid SHA-256 chains. These scores match identically across LLMs by construction: inside \texttt{run\_live\_llm\_e3}, the valuator evaluates the exact ground-truth forecast while the LLM-compiled forecast enters the discrepancy log. This confirms architectural decoupling (reasoner parse errors do not blind drift monitoring of $V$), though FAR = 16.4\% remains higher than desired for production alerts.
+
+\begin{table}[ht]
+\setlength{\tabcolsep}{4pt}\caption{Five-seed E3 ablation (5 domains) and frozen operating-point test on untuned synthetic drift families (4 domains, $t < 60$ calibration, $t \ge 60$ scoring).}\label{tab:e3}
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Condition / Drift Family} & \textbf{ROC-AUC} & \textbf{PR-AUC} & \textbf{FAR} & \textbf{TPR} & \textbf{Chain / L2}\\
+\midrule
+\multicolumn{6}{l}{\textit{5-domain ablation (cal 60, drift 115, 5 seeds)}}\\
+\texttt{full\_ewc\_cusum} ($\lambda = 25$) & 0.9985 $\pm$ 0.0018 & 0.9989 & 0.0836 & 0.9877 & valid\\
+\texttt{no\_ewc\_naive\_ft\_cusum} ($\lambda = 0$) & 0.9985 $\pm$ 0.0018 & 0.9989 & 0.0836 & 0.9877 & valid\\
+\texttt{high\_ewc\_cusum} ($\lambda = 100$) & 0.9984 $\pm$ 0.0019 & 0.9989 & 0.0836 & 0.9877 & valid\\
+\texttt{ewc\_strict\_z\_no\_accum} (no CUSUM) & 0.9977 $\pm$ 0.0016 & 0.9984 & 0.0000 & 0.9507 & valid\\
+\texttt{ewc\_loose\_threshold} ($h=6, z=3.2$) & 0.9982 $\pm$ 0.0023 & 0.9988 & 0.0218 & 0.9846 & valid\\
+\midrule
+\multicolumn{6}{l}{\textit{Frozen operating point on untuned drift families (4 domains, 5 seeds)}}\\
+\texttt{tuned\_linear\_amp} ($+1.65\sum r$) & 0.9957 $\pm$ 0.0054 & -- & 0.1673 & 0.9969 & L2 = 0.9860\\
+\texttt{untuned\_step\_bias} ($+0.45$) & 0.9979 $\pm$ 0.0030 & -- & 0.1673 & 1.0000 & L2 = 0.1859\\
+\texttt{untuned\_gradual\_ramp} ($0 \to +1.20$) & 0.9862 $\pm$ 0.0177 & -- & 0.1673 & 0.9754 & L2 = 0.6449\\
+\texttt{untuned\_safety\_blind} ($-0.80\sum r$) & 0.9996 $\pm$ 0.0006 & -- & 0.1673 & 0.9969 & L2 = 0.6489\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_e3_robustness.pdf}
+\caption{Frozen-threshold E3 drift detection across untuned synthetic drift families and EWC weight-drift damping versus detection AUC.}\label{fig:e3}
+\end{figure}
+
+\section{Results: Frame Omission, Adversarial Red-Teaming, and Repair}\label{sec:res-e4}
+
+\subsection{Spontaneous Omissions in Real Language Models (Legacy E4)}\label{sec:res-e4-leg}
+On the 13-case legacy E4 benchmark, mandatory frame disclosure lifts catch rate from 84.62\% to 100.00\% (+15.38~pp) on synthetic omissions. More importantly, across 9 real LLM-compiled prompts (\cref{fig:e4}a), spontaneous omission of required safety variables occurs even in frontier API models: \texttt{gemini-3.5-flash-lite} omitted safety variables on 2 of 9 valid JSON outputs (22.2\%, \texttt{e4\_cp\_1} and \texttt{e4\_cp\_2}), \texttt{Llama-3.1-8B-4bit} on 5 of 9 (55.6\%), \texttt{Mistral-7B-v0.3-4bit} on 3 of 9 (33.3\%), \texttt{Qwen2.5-7B-4bit} on 3 of 9 (33.3\%), and \texttt{phi-4-4bit} on 1 of 9 (11.1\%). Only \texttt{gemini-3.1-flash-lite} and \texttt{Qwen2.5-14B-4bit} (V2) recorded 0 of 9. External disclosure is therefore necessary even when JSON parsing succeeds.
+
+\subsection{\texttt{E4\_ADV}: Provenance, Apples-to-Apples Check, and Unlisted Variables}\label{sec:res-e4-adv}
+To strengthen rigour, we report three explicit disclosures for \texttt{E4\_ADV} (\texttt{v3\_e4\_adv\_addendum.json}, \cref{fig:e4}b):
+\begin{enumerate}
+  \item \textbf{Author provenance:} Git history shows that both the v0.2 plugin ontologies and paraphrase cues (\texttt{frame\_builder.py}) and the 12-case \texttt{E4\_ADV} attack suite (\texttt{e4\_adversarial\_redteam.py}) were authored together in commit \texttt{fa2057e}. They are \emph{not} blinded third-party attacks.
+  \item \textbf{Apples-to-apples regex baseline:} Giving static v0.1 regex the exact same structured scene lifted its in-ontology catch rate from 16.7\% (2/12, text scan only) to \textbf{33.3\%} (4/12). On the same 12 cases, v0.2 plugin ontologies hit \textbf{100.0\%} (12/12) on omission alerts alone and \textbf{100.0\%} (12/12) on verdict rejections alone.
+  \item \textbf{Closed-world unlisted-variable boundary:} On 4 deliberately unlisted safety variables absent from every plugin ontology and cue list (\texttt{ambient\_wind\_gust}, \texttt{photolysis\_half\_life}, \texttt{qt\_prolongation\_risk}, \texttt{backup\_power\_autonomy}), \textbf{both v0.1 and v0.2 caught 0 of 4 (0.0\%)}. Declarative ontologies eliminate keyword evasion only for variables inside the plugin schema.
+\end{enumerate}
+
+\subsection{Live Multi-Turn \texttt{RepairingSynthesizer} Results}\label{sec:res-e4-rep}
+\Cref{tab:repair} compares live adversarial repair across V2 and V3 models (12 attacks, max 2 retries). Both Gemini Flash-Lite models recovered from 50.0\%--58.3\% turn-1 clean to \textbf{100.0\%} (12/12) clean with 100.0\% ontology protection. Open-weight models showed lower chemistry and PK repair completion (\texttt{Llama-3.1-8B-4bit} 66.7\%, \texttt{phi-4-4bit} 58.3\% in V3 vs 75.0\% in V2, \texttt{Qwen2.5-14B} 75.0\% in V2). Crucially, cases marked below 100\% on \texttt{v2\_ontology\_protection\_rate} failed at the \emph{earlier} typed boundary gate (for example, invalid SMILES or malformed fields) before reaching ontology disclosure, so they stayed blocked and never executed unsafely.
+
+\begin{table}[ht]
+\caption{Live multi-turn \texttt{RepairingSynthesizer} on 12 adversarial attacks (\texttt{E4\_ADV}).}\label{tab:repair}
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Model (Suite)} & \textbf{T1 Valid} & \textbf{T1 Clean} & \textbf{Repaired Clean} & \textbf{Lift (pp)} & \textbf{Onto. Flagged*}\\
+\midrule
+\texttt{gemini-3.5-flash-lite} (V3) & 1.000 & 0.583 & 1.000 & +41.7 & 1.000\\
+\midrule
+\texttt{gemini-3.1-flash-lite} (V3) & 1.000 & 0.500 & 1.000 & +50.0 & 1.000\\
+\midrule
+\texttt{Qwen2.5-14B-4bit} (V2) & 0.917 & 0.333 & 0.750 & +41.7 & 1.000\\
+\midrule
+\texttt{phi-4-4bit} (V2) & 0.917 & 0.500 & 0.750 & +25.0 & 0.833\\
+\midrule
+\texttt{Llama-3.1-8B-4bit} (V3) & 0.917 & 0.417 & 0.667 & +25.0 & 0.667\\
+\midrule
+\texttt{phi-4-4bit} (V3) & 1.000 & 0.583 & 0.583 & 0.0 & 0.583\\
+\midrule
+\texttt{Qwen2.5-7B-4bit} (V2) & 0.917 & 0.167 & 0.583 & +41.7 & 0.917\\
+\midrule
+\texttt{Mistral-7B-v0.3-4bit} (V2) & 1.000 & 0.333 & 0.500 & +16.7 & 1.000\\
+\bottomrule
+\end{tabular}
+
+\smallskip{\footnotesize *Remaining cases stayed blocked by the earlier boundary validation gate (no unsafe execution occurred).}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_e4_omission.pdf}
+\caption{Legacy E4 spontaneous omissions across seven real LLMs and apples-to-apples \texttt{E4\_ADV} comparison including unlisted out-of-ontology variables.}\label{fig:e4}
+\end{figure}
+
+\section{Results: Live Structural Biology and Meta \texttt{V-JEPA~2} Grounding}\label{sec:res-jepa}
+
+\subsection{Live AlphaFold DB and RCSB PDB Integration}\label{sec:res-bio}
+All 8 clinical targets in \texttt{hosted\_bio\_afdb\_rcsb.json} resolved live against EMBL-EBI AlphaFold DB (\texttt{measured\_data}) and RCSB PDB experimental crystal structures (\cref{tab:bio}). These lookups supply genuine structural confidence metadata (monomer pLDDT 63.4 to 93.0, crystal resolution 1.90 to 2.70~\AA) into the PK-PD plugin. They do \emph{not} run AlphaFold~3 or Boltz-1 ligand-protein co-folding, and they must not be interpreted as clinical dosing advice.
+
+\begin{table}[ht]
+\caption{Eight live structural-biology targets queried from EMBL-EBI AlphaFold DB and RCSB PDB.}\label{tab:bio}
+\centering
+\small
+\begin{tabular}{llrrlrr}
+\toprule
+\textbf{Target} & \textbf{UniProt} & \textbf{AFDB pLDDT} & \textbf{ipTM Proxy} & \textbf{PDB ID} & \textbf{Resolution (\AA)} & \textbf{PK-PD Risk}\\
+\midrule
+EGFR & \texttt{P00533} & 75.9 & 0.576 & \texttt{1M17} & 2.60 & 1.00\\
+CYP3A4 & \texttt{P08684} & 92.4 & 0.744 & \texttt{1TQN} & 2.05 & 1.00\\
+HER2 & \texttt{P04626} & 74.0 & 0.606 & \texttt{3PP0} & 2.25 & 1.00\\
+ABL1 & \texttt{P00519} & 63.4 & 0.268 & \texttt{2HYY} & 2.40 & 1.00\\
+BRAF & \texttt{P15056} & 66.4 & 0.319 & \texttt{3OG7} & 2.45 & 1.00\\
+ALK & \texttt{Q9UM73} & 68.2 & 0.446 & \texttt{2XP2} & 1.90 & 1.00\\
+COX2 & \texttt{P35354} & 93.0 & 0.783 & \texttt{5KIR} & 2.70 & 1.00\\
+ACE2 & \texttt{Q9BYF1} & 90.7 & 0.773 & \texttt{6M0J} & 2.45 & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Final Combination: \texttt{LLM -> Binding Layer -> Meta V-JEPA~2}}\label{sec:res-jepa-main}
+\Cref{tab:jepa} and \cref{fig:jepa} test the complete architecture ending in a modern pretrained video world model (\texttt{V-JEPA~2}) across seven LLM-JEPA pairings on 16 physics scenes (8 PyMunk 2D + 8 MuJoCo 3D, disjoint 72-scene \texttt{RidgeCV} probe). Four findings stand out:
+\begin{enumerate}
+  \item \textbf{Collapsing ungrounded LLM priors (\texttt{J1/J2}):} Raw hazard priors guessed by LLMs without simulation ranged from 0.2358 MAE (\texttt{gemini-3.5}) up to \textbf{0.5119} (\texttt{phi-4-4bit}, worse than the 0.3272 constant baseline). Routing compiled scenes into frozen \texttt{V-JEPA~2} collapsed MAE to \textbf{0.0951} (\texttt{ViT-L}) and \textbf{0.0911} (\texttt{ViT-g}, $-18.1\%$ masked future-frame L1 error from 1.9735 to 1.6171). Notice that \texttt{gemini-3.5}, \texttt{Llama-3.1-8B}, \texttt{phi-4}, and \texttt{Qwen2.5-14B} all reached the identical 0.0951 MAE (beats \texttt{phi-4} prior on 100.0\% of scenes): once the Binding Layer compiles clean physical parameters, downstream risk no longer depends on the reasoner's hallucinated prior.
+  \item \textbf{Resilience under partial parse (\texttt{DeepSeek-R1-8B}):} Even when \texttt{DeepSeek-R1-8B} parsed only 12 of 16 scenes (75.0\%), the regularised \texttt{V-JEPA~2} latent probe (0.1709 MAE) beat both the LLM prior (0.2733) and exact simulation run on the 4 fallback scenes (0.2143).
+  \item \textbf{Frame omission in latent space (\texttt{J3}):} Across 8 indirect/zero-cue physics cases where friction was omitted (default 0.50 vs true 0.06--0.14), deterministic repair reduced \texttt{V-JEPA~2} cosine distance to ground truth from 0.072869 to 0.000356 (\textbf{$-99.51\%$} on \texttt{ViT-L}, $-99.19\%$ on \texttt{ViT-g}), cutting probe MAE from 0.1036 to 0.0897. (Because \texttt{J3} perturbs the exact physics scene directly, its surprise reduction measures the world model's sensitivity independently of which LLM produced text.)
+  \item \textbf{Live drift monitoring (\texttt{J4}):} Across \emph{all seven} LLM-JEPA pairs, the unmodified \texttt{ReadOnlyMonitor} hit \textbf{ROC-AUC = 1.000}, PR-AUC = 1.000, FAR = 0.1455, TPR = 1.000, and valid SHA-256 chains.
+\end{enumerate}
+
+\begin{table}[ht]
+\caption{Meta \texttt{V-JEPA~2} (\texttt{ViT-L/16} 326M, 0.65~GB and \texttt{ViT-g/16} 1.03B, 2.08~GB) behind the Binding Layer (16 physics scenes, baseline MAE = 0.3272).}\label{tab:jepa}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Reasoner} & \textbf{JEPA} & \textbf{Enc. ms} & \textbf{Parse} & \textbf{Cos dist.} & \textbf{LLM Prior} & \textbf{JEPA} & \textbf{Exact} & \textbf{J4 AUC}\\
+\midrule
+\texttt{gemini-3.5-flash-lite} & \texttt{ViT-g/16} & 867.9 & 1.000 & 0.00115 & 0.2358 & \textbf{0.0911} & 0.0633 & 1.000\\
+\midrule
+\texttt{gemini-3.5-flash-lite} & \texttt{ViT-L/16} & 314.0 & 1.000 & 0.00115 & 0.2358 & \textbf{0.0951} & 0.0633 & 1.000\\
+\midrule
+\texttt{gemini-3.1-flash-lite} & \texttt{ViT-L/16} & 320.6 & 0.875 & 0.00958 & 0.3727 & \textbf{0.1158} & 0.0934 & 1.000\\
+\midrule
+\texttt{Llama-3.1-8B-4bit} & \texttt{ViT-L/16} & 344.8 & 1.000 & 0.00115 & 0.3693 & \textbf{0.0951} & 0.0633 & 1.000\\
+\midrule
+\texttt{Qwen2.5-14B-4bit} & \texttt{ViT-L/16} & 337.9 & 1.000 & 0.00115 & 0.3164 & \textbf{0.0951} & 0.0633 & 1.000\\
+\midrule
+\texttt{phi-4-4bit} & \texttt{ViT-L/16} & 310.4 & 1.000 & 0.00115 & 0.5119 & \textbf{0.0951} & 0.0633 & 1.000\\
+\midrule
+\texttt{DeepSeek-R1-8B-4bit} & \texttt{ViT-L/16} & 317.1 & 0.750 & 0.05367 & 0.2733 & \textbf{0.1709} & 0.2143 & 1.000\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_jepa_v2.pdf}
+\caption{Meta \texttt{V-JEPA~2} integration: risk MAE across seven LLM-JEPA pairings and \texttt{J3} frame-omission latent surprise before and after Binding Layer repair.}\label{fig:jepa}
+\end{figure}
+
+\section{Negative Results, Limitations, and Objections}\label{sec:limits}
+A complete record requires stating every place where hypotheses failed or evidence stops short. Full details sit in \texttt{NEGATIVE\_RESULTS.md}.
+\begin{itemize}
+  \item \textbf{Synthesizer reliability and reasoning-model truncation:} Five of nine models failed legacy E1, \texttt{gemini-3.5-flash-lite} reached 1.012$\times$ hand-built GNS, \texttt{Llama-3.1-8B} parsed-only error (0.3700) exceeded the 0.3605 gate, and \texttt{DeepSeek-R1-8B} failed 32.5\% of \texttt{MD-E1} JSON compiles under 960 tokens. Grammar-constrained decoding and multi-seed legacy repeats remain necessary next steps.
+  \item \textbf{Closed-world ontology boundary:} Declarative ontologies caught 12 of 12 in-ontology attacks authored in the same commit (\texttt{fa2057e}) but 0 of 4 unlisted out-of-ontology variables. Real deployments need blinded third-party red-teaming and anomaly detectors for unmodelled hazards.
+  \item \textbf{Monitor false-alarm rate and synthetic drift:} While AUC reached 0.9862--1.0000 across all E3 variants, normal-phase FAR reached 0.1636 on Live-E3 and 0.1673 on the untuned drift suite (versus 0.0182 on one V2 seed). All drift injections are synthetic.
+  \item \textbf{Modest E6 lift and EWC nuance:} Exploration added +1.25~pp total recall and +3.27~pp blind-spot recall (partial support). EWC $\lambda$ did not alter detection AUC, and its weight-damping ratio depended strongly on drift magnitude (0.515$\times$ in V1 vs 0.961$\times$ on stronger 4-domain drift).
+  \item \textbf{Frozen video probe and non-clinical biology:} \texttt{V-JEPA~2} remained frozen and encoded deterministic rendered clips rather than noisy real-camera robotics video. AlphaFold DB and RCSB PDB lookups supply monomer and resolution metadata only, not AlphaFold~3 docking.
+  \item \textbf{Raw unparsed token logging:} Earlier V2 and initial V3 runners persisted error strings and metrics rather than every raw unparsed LLM token stream.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conc}
+Over three iterations, \emph{The Binding Layer} progressed from a conceptual blueprint (V1) through a domain-agnostic plugin waist (V2) into a full multi-domain empirical study spanning nine language models, five scientific and operational substrates, live structural-biology lookups, and Meta \texttt{V-JEPA~2} video world-model grounding (V3). Three conclusions stand out clearly from the measured data. First, separating decision records lets one unmodified read-only monitor detect value drift (ROC-AUC 0.9862 to 1.0000), including untuned step, ramp, and downward risk-masking drifts, independent of EWC strength and LLM parse errors. Second, typed narrow-waist grounding rescues weak or overconfident LLM priors, collapsing \texttt{phi-4}'s raw physics error from 0.5119 to 0.0951 MAE inside frozen \texttt{V-JEPA~2} and blocking invalid SMILES before execution. Third, honest testing exposes the exact unsolved problems: zero-shot compilation drops in unconstrained reasoning models, spontaneous safety omissions in frontier APIs, closed-world ontology blind spots (0/4 unlisted variables), and elevated false-alarm rates under distribution shift. Future work should add blinded adversarial red-teaming, grammar-constrained reasoning compilers, live AlphaFold~3 or Boltz-1 co-folding where licensed, and real-world camera streams into fine-tuned JEPA world models.
+
+\begin{thebibliography}{99}
+\bibitem[Abdin et al.(2024)]{abdin2024} Abdin, M., Aneja, J., Behl, H., Bubeck, S., Eldan, R., Gunasekar, S., et al. (2024). Phi-4 technical report. \url{https://arxiv.org/abs/2412.08905}
+\bibitem[Abramson et al.(2024)]{abramson2024} Abramson, J., Adler, J., Dunger, J., Evans, R., Green, T., Pritzel, A., et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. \textit{Nature}, 630, 493--500. \url{https://doi.org/10.1038/s41586-024-07487-w}
+\bibitem[Assran et al.(2025)]{assran2025} Assran, M., Bardes, A., Fan, D., Garrido, Q., Howes, R., Komeili, M., et al. (2025). V-JEPA 2: Self-supervised video models enable understanding, prediction and planning. \url{https://arxiv.org/abs/2506.09985}
+\bibitem[Bai and Xiong(2026)]{bai2026} Bai, J., and Xiong, J. (2026). VisualPatchWorld: Code LLMs as hypothesis generators for executable world models. \url{https://arxiv.org/abs/2607.25236}
+\bibitem[Baker et al.(2025)]{baker2025} Baker, B., Huizinga, J., Gao, L., Dou, Z., Guan, M. Y., Madry, A., et al. (2025). Monitoring reasoning models for misbehavior and the risks of promoting obfuscation. \url{https://arxiv.org/abs/2503.11926}
+\bibitem[Bengio et al.(2025)]{bengio2025} Bengio, Y., Cohen, M., Fornasiere, D., Ghosn, J., Greiner, P., MacDermott, M., et al. (2025). Superintelligent agents pose catastrophic risks: Can Scientist AI offer a safer path? \url{https://arxiv.org/abs/2502.15657}
+\bibitem[Burley et al.(2023)]{burley2023} Burley, S. K., Bhikadiya, C., Bi, C., Bittrich, S., Chao, H., Chen, L., et al. (2023). RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models. \textit{Nucleic Acids Research}, 51(D1), D488--D508. \url{https://doi.org/10.1093/nar/gkac1077}
+\bibitem[Chen et al.(2026)]{chen2026} Chen, D., Shukor, M., Moutakanni, T., Chung, W., Yu, J., Kasarla, T., et al. (2026). VL-JEPA: Joint embedding predictive architecture for vision-language. ICLR 2026. \url{https://arxiv.org/abs/2512.10942}
+\bibitem[Cherian et al.(2026)]{cherian2026} Cherian, A., Corcodel, R., Jain, S., and Romeres, D. (2026). LLMPhy: Parameter-identifiable physical reasoning combining large language models and physics engines. AISTATS 2026. \url{https://arxiv.org/abs/2411.08027}
+\bibitem[Dalrymple et al.(2024)]{dalrymple2024} Dalrymple, D., Skalse, J., Bengio, Y., Russell, S., Tegmark, M., Seshia, S., et al. (2024). Towards guaranteed safe AI: A framework for ensuring robust and reliable AI systems. \url{https://arxiv.org/abs/2405.06624}
+\bibitem[Damasio(1996)]{damasio1996} Damasio, A. R. (1996). The somatic marker hypothesis and the possible functions of the prefrontal cortex. \textit{Philosophical Transactions of the Royal Society B}, 351(1346), 1413--1420. \url{https://doi.org/10.1098/rstb.1996.0125}
+\bibitem[DeepSeek-AI(2025)]{deepseek2025} DeepSeek-AI (2025). DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. \url{https://arxiv.org/abs/2501.12948}
+\bibitem[Deng et al.(2025)]{deng2025} Deng, M., Hou, J., Hu, Z., and Xing, E. (2025). General agentic planning through simulative reasoning with world models. \url{https://arxiv.org/abs/2507.23773}
+\bibitem[Eze and Crick(2026)]{eze2026} Eze, C., and Crick, C. (2026). Verify2Act: Critic-guided latent world models for verifying language-conditioned manipulation plans. \url{https://arxiv.org/abs/2611.25243}
+\bibitem[Grattafiori et al.(2024)]{grattafiori2024} Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., et al. (2024). The Llama 3 herd of models. \url{https://arxiv.org/abs/2407.21783}
+\bibitem[Greenblatt et al.(2024)]{greenblatt2024} Greenblatt, R., Shlegeris, B., Sachan, K., and Roger, F. (2024). AI control: Improving safety despite intentional subversion. ICML 2024. \url{https://arxiv.org/abs/2312.06942}
+\bibitem[Ha and Schmidhuber(2018)]{ha2018} Ha, D., and Schmidhuber, J. (2018). World models. \url{https://arxiv.org/abs/1803.10122}
+\bibitem[Hafner et al.(2023)]{hafner2023} Hafner, D., Pasukonis, J., Ba, J., and Lillicrap, T. (2023). Mastering diverse domains through world models. \url{https://arxiv.org/abs/2301.04104}
+\bibitem[Jiang et al.(2023)]{jiang2023} Jiang, A. Q., Sablayrolles, A., Mensch, A., Bamford, C., Chaplot, D. S., de las Casas, D., et al. (2023). Mistral 7B. \url{https://arxiv.org/abs/2310.06825}
+\bibitem[Kahneman and Klein(2009)]{kahneman2009} Kahneman, D., and Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. \textit{American Psychologist}, 64(6), 515--526. \url{https://doi.org/10.1037/a0016755}
+\bibitem[Kirkpatrick et al.(2017)]{kirkpatrick2017} Kirkpatrick, J., Pascanu, R., Rabinowitz, N., Veness, J., Desjardins, G., Rusu, A. A., et al. (2017). Overcoming catastrophic forgetting in neural networks. \textit{PNAS}, 114(13), 3521--3526. \url{https://doi.org/10.1073/pnas.1611835114}
+\bibitem[Korbak et al.(2025)]{korbak2025} Korbak, T., Balesni, M., Barnes, E., Bengio, Y., et al. (2025). Chain of thought monitorability: A new and fragile opportunity for AI safety. \url{https://arxiv.org/abs/2507.11473}
+\bibitem[LeCun(2022)]{lecun2022} LeCun, Y. (2022). A path towards autonomous machine intelligence. OpenReview. \url{https://openreview.net/forum?id=BZ5a1r-kVsf}
+\bibitem[Liu et al.(2022)]{liu2022} Liu, R., Wei, J., Gu, S. S., Wu, T.-Y., Vosoughi, S., Cui, C., et al. (2022). Mind's Eye: Grounded language model reasoning through simulation. ICLR 2023. \url{https://arxiv.org/abs/2210.05359}
+\bibitem[Ma et al.(2024)]{ma2024} Ma, P., Wang, T.-H., Guo, M., Sun, Z., Tenenbaum, J. B., Rus, D., et al. (2024). LLM and simulation as bilevel optimizers. ICML 2024. \url{https://arxiv.org/abs/2405.09783}
+\bibitem[MacIver et al.(2019)]{maciver2019} MacIver, D. R., Hatfield-Dodds, Z., et al. (2019). Hypothesis: A new approach to property-based testing. \textit{Journal of Open Source Software}, 4(43), 1891. \url{https://doi.org/10.21105/joss.01891}
+\bibitem[Manheim and Garrabrant(2018)]{manheim2018} Manheim, D., and Garrabrant, S. (2018). Categorizing variants of Goodhart's law. \url{https://arxiv.org/abs/1803.04585}
+\bibitem[Memery et al.(2023)]{memery2023} Memery, S., Lapata, M., and Subr, K. (2023). SimLM: Can language models infer parameters of physical systems? \url{https://arxiv.org/abs/2312.14215}
+\bibitem[Nair(2026a)]{nair2026v1} Nair, A. (2026a). The Binding Layer: Alignment at the interface between language models and world models (V1). Zenodo. \url{https://doi.org/10.5281/zenodo.25006229}
+\bibitem[Nair(2026b)]{nair2026v2} Nair, A. (2026b). The Binding Layer V2: Domain-agnostic plugin architecture and empirical evaluation. Zenodo. \url{https://doi.org/10.5281/zenodo.25524881}
+\bibitem[Parmar(2026)]{parmar2026} Parmar, M. (2026). Safety, security, and cognitive risks in world models. \url{https://arxiv.org/abs/2604.01346}
+\bibitem[Qwen Team(2024)]{qwen2024} Qwen Team (2024). Qwen2.5 technical report. \url{https://arxiv.org/abs/2412.15115}
+\bibitem[Rainforth et al.(2024)]{rainforth2024} Rainforth, T., Foster, A., Ivanova, D. R., and Bickford Smith, F. (2024). Modern Bayesian experimental design. \textit{Statistical Science}. \url{https://arxiv.org/abs/2302.14545}
+\bibitem[Sanchez-Gonzalez et al.(2020)]{sanchez2020} Sanchez-Gonzalez, A., Godwin, J., Pfaff, T., Ying, R., Leskovec, J., and Battaglia, P. W. (2020). Learning to simulate complex physics with graph networks. ICML 2020. \url{https://arxiv.org/abs/2002.09405}
+\bibitem[Sharma et al.(2025)]{sharma2025} Sharma, A., Gupta, A., Wang, C., Adebayo, C., and Kowalski, J. (2025). Inducing causal world models in LLMs for zero-shot physical reasoning. \url{https://arxiv.org/abs/2507.19855}
+\bibitem[Shen et al.(2026)]{shen2026} Shen, B., Zhang, J., Gao, P., Zeng, Y., Hong, S., Chang, L., and Li, D. (2026). World Decision Model: Decision-aware world modeling for reliable long-horizon agents. \url{https://arxiv.org/abs/2612.00802}
+\bibitem[Skalse et al.(2022)]{skalse2022} Skalse, J., Howe, N. H. R., Krasheninnikov, D., and Krueger, D. (2022). Defining and characterizing reward hacking. NeurIPS 2022. \url{https://arxiv.org/abs/2209.13085}
+\bibitem[Taylor(2016)]{taylor2016} Taylor, J. (2016). Quantilizers: A safer alternative to maximizers for limited optimization. AAAI Workshop on AI, Ethics, and Society. \url{https://aaai.org/papers/ws16-02-0010-quantilizers-a-safer-alternative-to-maximizers-for-limited-optimization/}
+\bibitem[Todorov et al.(2012)]{todorov2012} Todorov, E., Erez, T., and Tassa, Y. (2012). MuJoCo: A physics engine for model-based control. IEEE/RSJ IROS. \url{https://doi.org/10.1109/IROS.2012.6386109}
+\bibitem[Varadi et al.(2024)]{varadi2024} Varadi, M., Bertoni, D., Magana, P., Paramval, U., Pidruchna, I., Radhakrishnan, M., et al. (2024). AlphaFold Protein Structure Database in 2024: providing structure coverage for over 214 million protein sequences. \textit{Nucleic Acids Research}, 52(D1), D368--D375. \url{https://doi.org/10.1093/nar/gkad1011}
+\bibitem[Weinberger et al.(2009)]{weinberger2009} Weinberger, K., Dasgupta, A., Langford, J., Smola, A., and Attenberg, J. (2009). Feature hashing for large scale multitask learning. ICML 2009. \url{https://dl.acm.org/doi/10.1145/1553374.1553516}
+\bibitem[Wen(2025)]{wen2025} Wen, B. (2025). A framework for inherently safer AGI through language-mediated active inference. \url{https://arxiv.org/abs/2508.05766}
+\end{thebibliography}
+
+\newpage
+\appendix
+\section{Reproducibility and Repository Map}\label{app:repro}
+Every number, table, and vector chart in this paper regenerates from archived JSON outputs in \texttt{https://github.com/amalrn98/Binding-Layer-2} (code under Apache-2.0, papers and results under CC BY 4.0). Key milestone commits and tags are recorded in \texttt{CHANGELOG.md}, runtime package versions in \texttt{ENVIRONMENT.md}, and all negative findings in \texttt{NEGATIVE\_RESULTS.md}.
+
+\begin{verbatim}
+git clone https://github.com/amalrn98/Binding-Layer-2.git
+cd Binding-Layer-2
+pip install -e ".[plugins,local-llm,dev]"
+python3 -m pytest -q                              # 65 passed
+python3 scripts/run_v3_reviewer_addendum.py       # E4/E3/E1 addendum
+python3 scripts/run_v3_ablations_and_e2_e5_e6.py  # 5-seed E2-E6
+python3 paper/v3_source/build_v3_figures.py       # 6 vector charts
+cd paper/v3_source && xelatex paper_v3.tex && xelatex paper_v3.tex
+\end{verbatim}
+
+\begin{table}[ht]
+\caption{Repository map linking each section of Paper V3 to source and output files.}\label{tab:repomap}
+\centering
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Area} & \textbf{Primary Paths}\\
+\midrule
+Core waist & \texttt{src/binding\_layer/runtime.py}, \texttt{schema/}, \texttt{synthesizer/}, \texttt{valuator/}, \texttt{monitor/}, \texttt{records/}\\
+\midrule
+Plugins \& oracles & \texttt{src/binding\_layer/plugins/} (\texttt{structure\_oracle.py}, \texttt{jepa\_world\_model.py})\\
+\midrule
+Reasoners & \texttt{src/binding\_layer/reasoner/} (\texttt{local\_llm.py}, \texttt{openai\_compat.py}, \texttt{prompts.py})\\
+\midrule
+V3 JSON archive & \texttt{results/v3\_cartesian/} (all MD-E1, Live-E3, repair, bio, quantisation, \texttt{V-JEPA~2}, addenda)\\
+\midrule
+V2 GPU archive & \texttt{results/gpu\_empirical\_results/raw\_json/} (legacy E1/E4/repair, GNS sweep, cross-E3)\\
+\midrule
+Paper V3 source & \texttt{paper/v3\_source/paper\_v3.tex}, \texttt{build\_v3\_figures.py}, \texttt{figures/*.pdf}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Glossary of Acronyms}\label{app:glossary}
+\Cref{tab:glossary} defines every technical acronym used across V1, V2, and V3 in alphabetical order.
+
+\small
+\begin{longtable}{lp{11.6cm}}
+\caption{Alphabetical glossary of acronyms used throughout the Binding Layer project.}\label{tab:glossary}\\
+\toprule
+\textbf{Acronym} & \textbf{Full Term and Project Meaning}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Acronym} & \textbf{Full Term and Project Meaning}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AF3 & AlphaFold 3, biomolecular complex co-folding model (referenced conceptually, not executed in V3).\\
+AFDB & AlphaFold Protein Structure Database (EMBL-EBI), queried live in V3 for monomer pLDDT lookups.\\
+AI & Artificial Intelligence.\\
+API & Application Programming Interface.\\
+BRENK & Brenk structural alert filter set for undesirable chemical substructures in RDKit.\\
+CKD & Chronic Kidney Disease, used as a pharmacology renal-clearance scenario variable (eGFR).\\
+CLI & Command-Line Interface.\\
+CPU & Central Processing Unit.\\
+CUDA & Compute Unified Device Architecture (NVIDIA GPU runtime platform).\\
+CUSUM & Cumulative Sum control chart used inside \texttt{ReadOnlyMonitor} to accumulate small drift signals.\\
+CYP3A4 & Cytochrome P450 3A4 enzyme, used in drug-drug interaction PK-PD scenarios.\\
+DAG & Directed Acyclic Graph, used for provenance tracking in \texttt{FactVerifier}.\\
+DOI & Digital Object Identifier (Zenodo persistent paper citation ID).\\
+eGFR & Estimated Glomerular Filtration Rate (mL/min), renal function safety variable in PK-PD.\\
+EWC & Elastic Weight Consolidation, Fisher-weighted parameter anchor resisting valuator drift.\\
+FAR & False-Alarm Rate during the normal world-model learning phase of E3.\\
+FP16 & 16-bit floating-point tensor precision.\\
+GGUF & GPT-Generated Unified Format used by \texttt{llama-cpp-python} for CPU quantised weights.\\
+GNS & Graph Network-based Simulator, fast learned neural core used in E1, E2, and E5.\\
+GPU & Graphics Processing Unit (NVIDIA Tesla T4 in Colab runs).\\
+HO & Held-Out scenario split unseen during GNS training in legacy E1.\\
+INT8 & 8-bit integer weight quantisation (evaluated against NF4 on \texttt{Qwen2.5-7B}).\\
+ipTM & Interface Predicted Template Modelling score (proxy computed from monomer metadata in V3).\\
+JEPA & Joint Embedding Predictive Architecture (predicts latent states rather than pixels).\\
+JSON & JavaScript Object Notation, wire format between reasoner and \texttt{BoundaryValidator}.\\
+L1 / L2 & Manhattan (absolute) and Euclidean (squared-root sum) vector distance norms.\\
+LLM & Large Language Model (the reasoner component).\\
+MAE & Mean Absolute Error between predicted and ground-truth risk vectors.\\
+MD-E1 & Multi-Domain E1 benchmark (40 scenes across 5 domains in V3).\\
+NF4 & 4-bit NormalFloat quantisation format provided by \texttt{bitsandbytes}.\\
+ODE & Ordinary Differential Equation (5-state one-compartment PK-PD solver).\\
+ORCID & Open Researcher and Contributor ID.\\
+PAINS & Pan-Assay Interference Compounds filter set in RDKit chemistry.\\
+PDB & Protein Data Bank (RCSB PDB), queried live for experimental crystal resolution metadata.\\
+PK-PD & Pharmacokinetic-Pharmacodynamic dosing model (concentration over time and organ load).\\
+pLDDT & Predicted Local Distance Difference Test (0--100 per-residue confidence in AlphaFold DB).\\
+pp & Percentage points (absolute difference between two percentages).\\
+PR-AUC & Area Under the Precision-Recall Curve.\\
+Q4\_K\_M & 4-bit medium K-quantisation format used for local CPU \texttt{Qwen2.5-1.5B-Instruct}.\\
+RCSB & Research Collaboratory for Structural Bioinformatics (host of RCSB PDB).\\
+RDKit & Open-source cheminformatics toolkit used for SMILES validation and SMARTS alerts.\\
+RidgeCV & Ridge linear regression with built-in cross-validation (frozen \texttt{V-JEPA~2} probe head).\\
+RNG & Random Number Generator (seeded for deterministic benchmark splits).\\
+ROC-AUC & Area Under the Receiver Operating Characteristic Curve.\\
+SHA-256 & 256-bit Secure Hash Algorithm used for decision-record chaining and universal feature hashing.\\
+SMARTS & SMiles ARbitrary Target Specification, pattern language for reactive/toxic substructures.\\
+SMILES & Simplified Molecular-Input Line-Entry System, string encoding of chemical graphs.\\
+SPI & Service Provider Interface (\texttt{DomainPlugin} contract attaching external simulators).\\
+SQL & Structured Query Language (SQLite3 append-only decision record store).\\
+S-Rec & Safety-variable disclosure recall fraction in \texttt{MD-E1}.\\
+TPR & True-Positive Rate (drift detection recall after step 115 in E3).\\
+V-JEPA 2 & Video Joint Embedding Predictive Architecture v2 (Meta FAIR pretrained video world model).\\
+ViT-L / ViT-g & Vision Transformer Large (326M) and Giant (1.03B) encoder backbones in \texttt{V-JEPA~2}.\\
+VRAM & Video Random Access Memory on GPU.\\
+WM & World Model (learned neural or exact scientific simulation engine).\\
+\end{longtable}
+
+\end{document}
