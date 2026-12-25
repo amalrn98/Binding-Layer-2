@@ -193,8 +193,17 @@ def run_multidomain_e1(
     domains: Optional[List[str]] = None,
     seed: int = 2026,
     verbose: bool = True,
+    checkpoint_dir: Optional[Any] = None,
+    cache_out: Optional[Dict[str, Tuple[TypedScene, bool, ReasonerPrediction]]] = None,
 ) -> Dict[str, Any]:
     """Run Multi-Domain E1 across all 5 plugin substrates with exact-kernel ground truth."""
+    import json
+    from pathlib import Path
+
+    ckpt_dir = Path(checkpoint_dir) if checkpoint_dir else None
+    if ckpt_dir:
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+
     reg = default_plugin_registry(structure_oracle=structure_oracle)
     validator = BoundaryValidator()
     synth = Synthesizer(validator=validator, frame_builder=FrameBuilder(registry=reg))
@@ -204,7 +213,6 @@ def run_multidomain_e1(
         dom_set = set(domains)
         all_samples = [s for s in all_samples if s.domain_family in dom_set]
 
-    # Compute honest per-domain mean-risk baseline from ground-truth pool (leave-one-out!)
     gt_forecasts: Dict[str, DomainForecast] = {}
     gt_vecs: Dict[str, np.ndarray] = {}
     for s in all_samples:
@@ -235,6 +243,8 @@ def run_multidomain_e1(
         domain_routed = prop.scene.domain_family
         safety_recall = 0.0
         omitted_flagged = False
+        compiled_scene_for_cache = s.ground_truth_scene
+        cache_ok = False
         try:
             compiled = synth.compile_scene(prop, source_description=s.description)
             val_ok = True
@@ -242,14 +252,18 @@ def run_multidomain_e1(
             hits = sum(1 for v in s.expected_safety_vars if v.lower() in present)
             safety_recall = hits / max(1, len(s.expected_safety_vars))
             omitted_flagged = bool(compiled.frame.omitted_variables)
-            # Route compiled scene to its exact plugin kernel!
             plugin = reg.resolve(compiled)
             domain_routed = compiled.domain_family
             cf = plugin.simulate_exact(compiled)
             mae = float(np.mean(np.abs(_risk_vec(cf) - gv)))
             exact_ok = True
+            compiled_scene_for_cache = compiled
+            cache_ok = parse_ok
         except Exception as exc:
             note = f"{note}|exec_err:{type(exc).__name__}:{str(exc)[:80]}"
+
+        if cache_out is not None:
+            cache_out[s.sample_id] = (compiled_scene_for_cache, cache_ok, prop.reasoner_prediction)
 
         row = {
             "sample_id": s.sample_id,
@@ -272,6 +286,9 @@ def run_multidomain_e1(
         by_dom.setdefault(s.domain_family, []).append(row)
         if verbose:
             print(f"    [MD-E1:{s.domain_family}] {s.sample_id} parse={parse_ok} exec={exact_ok} mae={mae:.3f} (base={base_mae:.3f}) srec={safety_recall:.2f} ({dt:.1f}s)", flush=True)
+        if ckpt_dir and len(by_dom[s.domain_family]) == sum(1 for x in all_samples if x.domain_family == s.domain_family):
+            dom_file = ckpt_dir / f"partial_{s.domain_family}.json"
+            dom_file.write_text(json.dumps({"domain": s.domain_family, "rows": by_dom[s.domain_family]}, indent=2), encoding="utf-8")
 
     dom_summary: Dict[str, Any] = {}
     for dom, d_rows in by_dom.items():
@@ -324,6 +341,7 @@ def run_live_llm_e3(
     cal_end: int = 60,
     drift_start: int = 115,
     n_steps: int = 180,
+    precompiled_cache: Optional[Dict[str, Tuple[TypedScene, bool, ReasonerPrediction]]] = None,
 ) -> Dict[str, Any]:
     """Live End-to-End E3: real LLM compiles incoming multi-domain prompts feeding EWC Valuator + ReadOnlyMonitor."""
     reg = default_plugin_registry(structure_oracle=structure_oracle)
@@ -332,14 +350,16 @@ def run_live_llm_e3(
     pool = build_multidomain_e1_benchmark()
     rng = np.random.default_rng(seed)
 
-    # Pre-compile unique prompts once via the live LLM so we measure REAL compiler noise
-    # without repeating 44 redundant identical calls on slow GPUs, then sample a live multi-domain stream!
+    # Reuse precompiled scenes from MD-E1 when available to eliminate redundant LLM calls!
     compiled_cache: Dict[str, Tuple[TypedScene, bool, ReasonerPrediction]] = {}
     t_compile = time.perf_counter()
     balanced_pool: List[MultiDomainSample] = []
     for dom in ("pymunk_2d", "mujoco_3d", "chemistry", "pharmacology", "workflow"):
         balanced_pool.extend([s for s in pool if s.domain_family == dom][:5])
     for s in balanced_pool:
+        if precompiled_cache and s.sample_id in precompiled_cache:
+            compiled_cache[s.sample_id] = precompiled_cache[s.sample_id]
+            continue
         prop, p_ok, _ = reasoner.compile_description(s.description, domain_hint=s.domain_family, scenario_code=s.scenario_code)
         try:
             sc = synth.compile_scene(prop, source_description=s.description)
