@@ -451,6 +451,8 @@ def main() -> None:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    # Register plugin Pint units (organ_load_idx, mg_per_L, dalton, etc.) before constructing scenes!
+    default_plugin_registry()
     phys_samples = [s for s in build_multidomain_e1_benchmark() if s.domain_family in ("pymunk_2d", "mujoco_3d")]
     compiled: Dict[str, Tuple[TypedScene, bool, float]] = {}
 
