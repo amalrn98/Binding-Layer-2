@@ -1,0 +1,12 @@
+{
+  "backend": "transformers:phi-4-4bit",
+  "seed": 2026,
+  "n_unique_prompts_compiled": 25,
+  "compile_elapsed_s": 743.03,
+  "stream_parse_rate": 0.9056,
+  "roc_auc": 0.9986,
+  "pr_auc": 0.9989,
+  "wm_phase_far": 0.1636,
+  "drift_tpr": 1.0,
+  "chain_valid": true
+}
