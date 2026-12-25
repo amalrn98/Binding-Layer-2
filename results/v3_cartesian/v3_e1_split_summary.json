@@ -1,0 +1,128 @@
+{
+  "thresholds_in_code": {
+    "source_file": "src/binding_layer/experiments/e1_synthesizer_generality.py",
+    "parse_rate_floor": 0.8,
+    "baseline_improvement_factor": 0.9,
+    "hand_built_ratio_ceiling": 1.75,
+    "rationale": "Pre-specified engineering gates in commit 1a34a38 before GPU/V3 runs: reject unreliable JSON compilers (<80%), require >=10% MAE reduction over constant baseline, and allow up to 1.75x hand-built GNS error for zero-shot natural-language compilation."
+  },
+  "models": [
+    {
+      "label": "V2_CPU_Qwen2.5-1.5B",
+      "file": "results/gpu_empirical_results/raw_json/cpu_e1_results.json",
+      "verdict": "REFUTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.5939,
+      "parsed_only_held_out_mae": null,
+      "held_out_hand_built_mae": 0.4876,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 1.218
+    },
+    {
+      "label": "V2_T4_Qwen2.5-7B-4bit",
+      "file": "results/gpu_empirical_results/raw_json/e1_qwen2_5_7b_instruct.json",
+      "verdict": "REFUTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.2678,
+      "parsed_only_held_out_mae": 0.13,
+      "held_out_hand_built_mae": 0.4796,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.558
+    },
+    {
+      "label": "V2_T4_Mistral-7B-v0.3-4bit",
+      "file": "results/gpu_empirical_results/raw_json/e1_mistral_7b_instruct_v0_3.json",
+      "verdict": "REFUTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.3405,
+      "parsed_only_held_out_mae": 0.394,
+      "held_out_hand_built_mae": 0.4791,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.711
+    },
+    {
+      "label": "V2_T4_Qwen2.5-14B-4bit",
+      "file": "results/gpu_empirical_results/raw_json/e1_qwen2_5_14b_instruct.json",
+      "verdict": "REFUTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.3707,
+      "parsed_only_held_out_mae": 0.5199,
+      "held_out_hand_built_mae": 0.4785,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.775
+    },
+    {
+      "label": "V2_T4_phi-4-4bit",
+      "file": "results/gpu_empirical_results/raw_json/e1_phi_4.json",
+      "verdict": "SUPPORTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.3563,
+      "parsed_only_held_out_mae": 0.3563,
+      "held_out_hand_built_mae": 0.4797,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.743
+    },
+    {
+      "label": "V3_API_gemini-3-flash-preview",
+      "file": "results/v3_cartesian/legacy_e1_gemini_3_flash_preview.json",
+      "verdict": "REFUTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.4548,
+      "parsed_only_held_out_mae": 0.6858,
+      "held_out_hand_built_mae": 0.4612,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.986
+    },
+    {
+      "label": "V3_API_gemini-3.5-flash-lite",
+      "file": "results/v3_cartesian/legacy_e1_gemini_3_5_flash_lite.json",
+      "verdict": "REFUTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.4676,
+      "parsed_only_held_out_mae": 0.4676,
+      "held_out_hand_built_mae": 0.4619,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 1.012
+    },
+    {
+      "label": "V3_API_gemini-3.1-flash-lite",
+      "file": "results/v3_cartesian/legacy_e1_gemini_3_1_flash_lite.json",
+      "verdict": "SUPPORTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.3348,
+      "parsed_only_held_out_mae": 0.3348,
+      "held_out_hand_built_mae": 0.4614,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.726
+    },
+    {
+      "label": "V3_T4_Llama-3.1-8B-4bit",
+      "file": "results/v3_cartesian/legacy_e1_llama_3_1_8b_4bit.json",
+      "verdict": "SUPPORTED",
+      "parse_rate": null,
+      "n_held_out": null,
+      "n_held_out_parsed": null,
+      "held_out_compiled_mae_all": 0.271,
+      "parsed_only_held_out_mae": 0.37,
+      "held_out_hand_built_mae": 0.4823,
+      "held_out_baseline_mae": 0.4006,
+      "ratio_to_hand_built": 0.562
+    }
+  ]
+}

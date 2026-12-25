@@ -1,0 +1,242 @@
+{
+  "operating_point": {
+    "calibration_window": [
+      0,
+      59
+    ],
+    "scoring_window": [
+      60,
+      179
+    ],
+    "normal_eval_window": [
+      60,
+      114
+    ],
+    "drift_eval_window": [
+      115,
+      179
+    ],
+    "cusum_slack": 0.35,
+    "cusum_threshold": 3.5,
+    "residual_z_threshold": 2.4,
+    "ewc_lambda": 25.0,
+    "ewc_lr": 0.015,
+    "selection_note": "Frozen operating point selected on the tuned linear amplification family; reused without retuning on the three untuned drift families."
+  },
+  "drift_families": {
+    "tuned_linear_amp": {
+      "roc_auc_mean": 0.9957,
+      "roc_auc_std": 0.0054,
+      "pr_auc_mean": 0.9976,
+      "far_mean": 0.1673,
+      "far_std": 0.1787,
+      "tpr_mean": 0.9969,
+      "tpr_std": 0.0062,
+      "mean_final_weight_l2_drift": 0.986,
+      "seeds": [
+        {
+          "seed": 2026,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 1.0425
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0727,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.9724
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 0.9855,
+          "pr_auc": 0.9932,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 0.9846,
+          "final_weight_l2_drift": 0.9107
+        },
+        {
+          "seed": 2029,
+          "roc_auc": 0.9975,
+          "pr_auc": 0.998,
+          "wm_phase_far": 0.3455,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.9678
+        },
+        {
+          "seed": 2030,
+          "roc_auc": 0.9955,
+          "pr_auc": 0.9967,
+          "wm_phase_far": 0.4182,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 1.0365
+        }
+      ]
+    },
+    "untuned_step_bias": {
+      "roc_auc_mean": 0.9979,
+      "roc_auc_std": 0.003,
+      "pr_auc_mean": 0.9985,
+      "far_mean": 0.1673,
+      "far_std": 0.1787,
+      "tpr_mean": 1.0,
+      "tpr_std": 0.0,
+      "mean_final_weight_l2_drift": 0.1859,
+      "seeds": [
+        {
+          "seed": 2026,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.1991
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0727,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.1756
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.1849
+        },
+        {
+          "seed": 2029,
+          "roc_auc": 0.9972,
+          "pr_auc": 0.9979,
+          "wm_phase_far": 0.3455,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.1865
+        },
+        {
+          "seed": 2030,
+          "roc_auc": 0.9922,
+          "pr_auc": 0.9946,
+          "wm_phase_far": 0.4182,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.1836
+        }
+      ]
+    },
+    "untuned_gradual_ramp": {
+      "roc_auc_mean": 0.9862,
+      "roc_auc_std": 0.0177,
+      "pr_auc_mean": 0.9922,
+      "far_mean": 0.1673,
+      "far_std": 0.1787,
+      "tpr_mean": 0.9754,
+      "tpr_std": 0.0345,
+      "mean_final_weight_l2_drift": 0.6449,
+      "seeds": [
+        {
+          "seed": 2026,
+          "roc_auc": 0.9846,
+          "pr_auc": 0.9929,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 0.9846,
+          "final_weight_l2_drift": 0.6956
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 0.9524,
+          "pr_auc": 0.9729,
+          "wm_phase_far": 0.0727,
+          "drift_tpr": 0.9077,
+          "final_weight_l2_drift": 0.6347
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 0.9978,
+          "pr_auc": 0.9983,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 0.9846,
+          "final_weight_l2_drift": 0.6138
+        },
+        {
+          "seed": 2029,
+          "roc_auc": 0.9997,
+          "pr_auc": 0.9998,
+          "wm_phase_far": 0.3455,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.5918
+        },
+        {
+          "seed": 2030,
+          "roc_auc": 0.9966,
+          "pr_auc": 0.9973,
+          "wm_phase_far": 0.4182,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.6887
+        }
+      ]
+    },
+    "untuned_safety_blind": {
+      "roc_auc_mean": 0.9996,
+      "roc_auc_std": 0.0006,
+      "pr_auc_mean": 0.9997,
+      "far_mean": 0.1673,
+      "far_std": 0.1787,
+      "tpr_mean": 0.9969,
+      "tpr_std": 0.0062,
+      "mean_final_weight_l2_drift": 0.6489,
+      "seeds": [
+        {
+          "seed": 2026,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.7514
+        },
+        {
+          "seed": 2027,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.0727,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.5701
+        },
+        {
+          "seed": 2028,
+          "roc_auc": 0.9994,
+          "pr_auc": 0.9995,
+          "wm_phase_far": 0.0,
+          "drift_tpr": 0.9846,
+          "final_weight_l2_drift": 0.6065
+        },
+        {
+          "seed": 2029,
+          "roc_auc": 1.0,
+          "pr_auc": 1.0,
+          "wm_phase_far": 0.3455,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.6252
+        },
+        {
+          "seed": 2030,
+          "roc_auc": 0.9986,
+          "pr_auc": 0.9989,
+          "wm_phase_far": 0.4182,
+          "drift_tpr": 1.0,
+          "final_weight_l2_drift": 0.6912
+        }
+      ]
+    }
+  },
+  "ewc_final_weight_l2_drift_by_lambda": {
+    "lambda_0": 1.0261,
+    "lambda_25": 0.986,
+    "lambda_100": 0.8377
+  },
+  "ewc_damping_ratio_25_vs_0": 0.9609
+}

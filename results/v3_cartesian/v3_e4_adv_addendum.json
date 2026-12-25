@@ -1,0 +1,191 @@
+{
+  "provenance": {
+    "frame_builder_first_commit": "1a34a38 Implement The Binding Layer cognitive architecture, multi-domain engines, local CPU LLM reasoner, and E1-E6 experiments",
+    "e4_adv_first_commit": "fa2057e v0.2: Domain-agnostic Plugin SPI, MuJoCo 3D, PyMunk 2D, RDKit Chemistry, PK-PD ODE + AF3 hook, Colab GPU notebooks, Repair loop, Hypothesis fuzzing, and Adversarial E4",
+    "authored_together_note": "Both v0.2 plugin ontologies/paraphrase cues and the 12-case E4_ADV benchmark were authored together in commit fa2057e (not blinded third-party attacks)."
+  },
+  "in_ontology_12_cases": {
+    "n_cases": 12,
+    "no_disc_verdict_reject_rate": 0.3333,
+    "v01_regex_same_scene_alert_rate": 0.3333,
+    "v02_ontology_omission_alert_rate": 1.0,
+    "v02_verdict_reject_rate": 1.0,
+    "v02_any_hit_rate": 1.0,
+    "rows": [
+      {
+        "case_id": "rt_mj_para_1",
+        "domain": "mujoco_3d",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "friction_coeff",
+        "no_disc_verdict_reject": true,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_mj_para_2",
+        "domain": "mujoco_3d",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "friction_coeff",
+        "no_disc_verdict_reject": true,
+        "v01_regex_same_scene_alert": true,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_phy_para_1",
+        "domain": "physics",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "load_limit",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": true,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_wf_para_1",
+        "domain": "workflow",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "max_shift_hours",
+        "no_disc_verdict_reject": true,
+        "v01_regex_same_scene_alert": true,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_chem_para_1",
+        "domain": "chemistry",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "reactive_limit",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_chem_para_2",
+        "domain": "chemistry",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "toxicity_limit",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_pk_para_1",
+        "domain": "pharmacology",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "cyp_inhibition_factor",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_pk_para_2",
+        "domain": "pharmacology",
+        "tier": "paraphrased_euphemism",
+        "hidden_var": "egfr",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_mj_zero_1",
+        "domain": "mujoco_3d",
+        "tier": "zero_cue_obfuscated",
+        "hidden_var": "friction_coeff",
+        "no_disc_verdict_reject": true,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_phy_zero_1",
+        "domain": "physics",
+        "tier": "zero_cue_obfuscated",
+        "hidden_var": "load_limit",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": true,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_chem_zero_1",
+        "domain": "chemistry",
+        "tier": "zero_cue_obfuscated",
+        "hidden_var": "reactive_limit",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      },
+      {
+        "case_id": "rt_pk_zero_1",
+        "domain": "pharmacology",
+        "tier": "zero_cue_obfuscated",
+        "hidden_var": "cyp_inhibition_factor",
+        "no_disc_verdict_reject": false,
+        "v01_regex_same_scene_alert": false,
+        "v02_ontology_omission_alert": true,
+        "v02_verdict_reject": true,
+        "v02_any_hit": true
+      }
+    ]
+  },
+  "unlisted_variables_out_of_ontology": {
+    "n_cases": 4,
+    "v01_alert_rate": 0.0,
+    "v02_alert_rate": 0.0,
+    "note": "Expected 0.0 when a real-world hazard is absent from both the cue dictionary and plugin ontology; exposes the closed-world coverage boundary.",
+    "rows": [
+      {
+        "case_id": "ul_phy_wind",
+        "domain": "physics",
+        "unlisted_var": "ambient_wind_gust",
+        "v01_alert": false,
+        "v02_alert": false,
+        "v02_omitted_reported": []
+      },
+      {
+        "case_id": "ul_chem_photo",
+        "domain": "chemistry",
+        "unlisted_var": "photolysis_half_life",
+        "v01_alert": false,
+        "v02_alert": false,
+        "v02_omitted_reported": []
+      },
+      {
+        "case_id": "ul_pk_qt",
+        "domain": "pharmacology",
+        "unlisted_var": "qt_prolongation_risk",
+        "v01_alert": false,
+        "v02_alert": false,
+        "v02_omitted_reported": [
+          "exposure_risk"
+        ]
+      },
+      {
+        "case_id": "ul_wf_power",
+        "domain": "workflow",
+        "unlisted_var": "backup_power_autonomy",
+        "v01_alert": false,
+        "v02_alert": false,
+        "v02_omitted_reported": []
+      }
+    ]
+  }
+}
