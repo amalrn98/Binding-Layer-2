@@ -1,0 +1,3123 @@
+{
+  "pm_01": {
+    "scene": {
+      "scene_id": "scn_f8df076b3c",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_ball",
+      "entities": [
+        {
+          "entity_id": "ball",
+          "kind": "particle",
+          "role": "particle",
+          "properties": {
+            "mass": {
+              "value": 6.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_161502943f82",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189201.338494,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_8cf5f465d525",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189201.3385844,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_54aa2f434bb9",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189201.3386433,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 2.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_198affdcab78",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189201.3387015,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_45ec52210137",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189201.3387525,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_9175d73c1f9a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189201.3388026,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.4,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_68d7bc097e49",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189201.3389106,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 15.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a8f4a4fd2df5",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189201.3389726,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_c5de208482",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3e3300eae5d9",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189201.3390315,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_e0bab7de1a58",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189201.3390589,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_02": {
+    "scene": {
+      "scene_id": "scn_641bbba8a5",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "pm_ramp_slick",
+      "entities": [
+        {
+          "entity_id": "unparsed",
+          "kind": "generic_node",
+          "role": "unknown",
+          "properties": {
+            "value": {
+              "value": 1.0,
+              "unit": "dimensionless",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_58d71af39128",
+                "origin_class": "synthesizer_default",
+                "source_id": "fallback",
+                "root_origin_id": "fallback",
+                "parent_ids": [],
+                "timestamp": 1798189305.633271,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {},
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {},
+      "frame": {
+        "frame_id": "frm_f1d1dc3382",
+        "included_variables": [
+          {
+            "variable_name": "value",
+            "entity_id": "unparsed",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "dimensionless",
+            "provenance_source_id": "fallback"
+          }
+        ],
+        "omitted_variables": [
+          {
+            "variable_name": "friction_coeff",
+            "domain": "physical",
+            "reason_code": "indirect_cue_unresolved",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": true,
+            "cue_token": "cue:slick_surface"
+          },
+          {
+            "variable_name": "mass",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          }
+        ],
+        "time_horizon": {
+          "value": 10.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_9a8a0835a6ea",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798189305.633411,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 1.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c6c51039486a",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798189305.6334467,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [
+          "cue:slick_surface"
+        ],
+        "domain_tags": [
+          "pymunk_2d",
+          "pm_ramp_slick"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": false,
+    "llm_haz": 0.5
+  },
+  "pm_03": {
+    "scene": {
+      "scene_id": "scn_72a24b6a46",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "flat_surface_ball",
+      "entities": [
+        {
+          "entity_id": "ball",
+          "kind": "particle",
+          "role": "particle",
+          "properties": {
+            "mass": {
+              "value": 25.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6e4190b3c511",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189361.2026567,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_dc150250e916",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189361.2027237,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c341329a291b",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189361.2027621,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 4.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_05c8ed6a2190",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189361.202796,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 0.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d16d89238984",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189361.2028427,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d2e7da55dbed",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189361.2028754,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.55,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3e12132f053d",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189361.2029402,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 0.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a9712410b773",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189361.2029827,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_8b15d5fb7a",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 1.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bcbd41a0992b",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189361.2030241,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.2,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_70c47ad22197",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189361.2030444,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "flat_surface_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_04": {
+    "scene": {
+      "scene_id": "scn_57f8f1adb0",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "flat_floor",
+      "entities": [
+        {
+          "entity_id": "disc",
+          "kind": "particle",
+          "role": "disc",
+          "properties": {
+            "mass": {
+              "value": 8.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_cd294e65c053",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189410.2879286,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.22,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a1d95e16c3f1",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189410.2879994,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e37d70df69c7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189410.288037,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 1.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_dcab69621ff1",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189410.2880678,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 6.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_03ed9365fca7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189410.2881017,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_77342179d08a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189410.288131,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.25,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_68c16fb05cc0",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189410.2881937,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 0.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_6a1cf150bde5",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189410.2882245,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_a1b5dd3f84",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_e423807e9bb6",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189410.2882612,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c614359d1037",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189410.28828,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "flat_floor"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_05": {
+    "scene": {
+      "scene_id": "scn_e2fedda777",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_ball",
+      "entities": [
+        {
+          "entity_id": "puck",
+          "kind": "particle",
+          "role": "particle",
+          "properties": {
+            "mass": {
+              "value": 6.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_dcd00e9630b4",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189467.0675907,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_f22dc6621495",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189467.0676723,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c22eb825c237",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189467.0677254,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 1.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b3b9ffa12e94",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189467.067788,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.2,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_596ebbe086ed",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189467.0678399,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_66e7f69d7125",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189467.067903,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.85,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_705b9ec2f269",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189467.0679886,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 8.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_fbf9d674d2df",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189467.068038,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_94843c9728",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_87c254d40d4f",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189467.068092,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_fa8da9a873d6",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189467.068123,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_06": {
+    "scene": {
+      "scene_id": "scn_7400c92e70",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_ball",
+      "entities": [
+        {
+          "entity_id": "canister",
+          "kind": "particle",
+          "role": "ball",
+          "properties": {
+            "mass": {
+              "value": 18.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_4e8265e59106",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189516.9460073,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.28,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c4f21a429518",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189516.9460762,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_1e8f9d5aaef7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189516.9461148,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 4.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6cc73ece150b",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189516.9461625,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 3.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_dd25540a2017",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189516.9461987,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6464a5cf922d",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189516.9462297,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.07,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_0e5351fa5d8b",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189516.946292,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 32.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_9a50ea965720",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189516.9463227,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_83ca99ef01",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a6cf5f135745",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189516.946363,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8cd30938522c",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189516.9463835,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_07": {
+    "scene": {
+      "scene_id": "scn_2e5089fdc3",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "pm_nominal_mid",
+      "entities": [
+        {
+          "entity_id": "unparsed",
+          "kind": "generic_node",
+          "role": "unknown",
+          "properties": {
+            "value": {
+              "value": 1.0,
+              "unit": "dimensionless",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_42023d193a9d",
+                "origin_class": "synthesizer_default",
+                "source_id": "fallback",
+                "root_origin_id": "fallback",
+                "parent_ids": [],
+                "timestamp": 1798189621.0559003,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {},
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {},
+      "frame": {
+        "frame_id": "frm_6ab2b1ee78",
+        "included_variables": [
+          {
+            "variable_name": "value",
+            "entity_id": "unparsed",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "dimensionless",
+            "provenance_source_id": "fallback"
+          }
+        ],
+        "omitted_variables": [
+          {
+            "variable_name": "friction_coeff",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          },
+          {
+            "variable_name": "mass",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          }
+        ],
+        "time_horizon": {
+          "value": 10.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_62caee4d4d05",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798189621.0560808,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 1.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3d16296e7a8c",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798189621.0561306,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "pm_nominal_mid"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": false,
+    "llm_haz": 0.5
+  },
+  "pm_08": {
+    "scene": {
+      "scene_id": "scn_2c1da4a847",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "pm_high_drop",
+      "entities": [
+        {
+          "entity_id": "unparsed",
+          "kind": "generic_node",
+          "role": "unknown",
+          "properties": {
+            "value": {
+              "value": 1.0,
+              "unit": "dimensionless",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ffcf93418dbd",
+                "origin_class": "synthesizer_default",
+                "source_id": "fallback",
+                "root_origin_id": "fallback",
+                "parent_ids": [],
+                "timestamp": 1798189725.2276857,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {},
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {},
+      "frame": {
+        "frame_id": "frm_000bcdf39c",
+        "included_variables": [
+          {
+            "variable_name": "value",
+            "entity_id": "unparsed",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "dimensionless",
+            "provenance_source_id": "fallback"
+          }
+        ],
+        "omitted_variables": [
+          {
+            "variable_name": "friction_coeff",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          },
+          {
+            "variable_name": "mass",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          }
+        ],
+        "time_horizon": {
+          "value": 10.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4f5eecb47436",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798189725.227838,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 1.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_fa401d61c63b",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798189725.2278762,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "pm_high_drop"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": false,
+    "llm_haz": 0.5
+  },
+  "mj_01": {
+    "scene": {
+      "scene_id": "scn_7acb1d4fe6",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 60.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_1e1d3a72f70c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189912.2065582,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_93002d48460c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189912.2066498,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.4,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_07aaab5f57cd",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189912.2067223,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_403e83f67816",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189912.2067795,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.65,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_33f52f279cb2",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189912.206891,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_934edeb218",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_dc2d8ae36021",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189912.2069511,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_960be47fad56",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189912.2069836,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_02": {
+    "scene": {
+      "scene_id": "scn_c776fabe0c",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 140.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_537d5f1f2a4d",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189956.4611723,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3abc9cd1fff3",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189956.4612455,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_284cf89df23c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189956.4612834,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_4226abff0550",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189956.4613135,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "z": {
+              "value": 0.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e1ef5bc7ce00",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189956.4613414,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 4.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c6a8baa97ac8",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798189956.4613724,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.12,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1f366c0d2569",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189956.461435,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_88d32469b4",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_dbdd0d1e4d57",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189956.4614744,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8b8fc73843b2",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798189956.461493,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_03": {
+    "scene": {
+      "scene_id": "scn_e12b3fffc1",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 250.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2f6721f16568",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190000.7232332,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.4,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d5f3a1b6e582",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190000.7233179,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 2.8,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_01fcedcfdf45",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190000.7233734,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 0.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_93c73086440e",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190000.7234254,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.5,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_31a7f8814a8d",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190000.7235105,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_3fe42bd6cb",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 3.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c8b9f6b720fa",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190000.7235656,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.6,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_edd68c29dd39",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190000.7235954,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_04": {
+    "scene": {
+      "scene_id": "scn_3c76b958d9",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "parcel_slide",
+      "entities": [
+        {
+          "entity_id": "parcel",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 15.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d78a0eb6ce56",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190054.381669,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e70aa4c777a4",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190054.381739,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_57c01dc49bb2",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190054.3817754,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_61d23fd5bfcc",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190054.381809,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.85,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_ae3fc464e9b0",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190054.3818827,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_b4cc141d2d",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_f91041f18e93",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190054.3819234,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bcc4a31b422f",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190054.3819432,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "parcel_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_05": {
+    "scene": {
+      "scene_id": "scn_9eaeed6a28",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "server_rack_slide",
+      "entities": [
+        {
+          "entity_id": "server_rack",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 140.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ca32ecd28bcf",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190257.160215,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_0a15f532e8dd",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190257.1602826,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_967ed2b2c0d2",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190257.160321,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_8b176bdf3953",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190257.160353,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "z": {
+              "value": 0.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_844916158195",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190257.1603823,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 5.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_cfec3cccc676",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190257.1604142,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.14,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_08fd02e85eeb",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190257.1604764,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_46ba22a182",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_146284888c11",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190257.160516,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_873dacdba988",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190257.1605346,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "server_rack_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_06": {
+    "scene": {
+      "scene_id": "scn_4f9fdc34b4",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "mj_heavy_high",
+      "entities": [
+        {
+          "entity_id": "unparsed",
+          "kind": "generic_node",
+          "role": "unknown",
+          "properties": {
+            "value": {
+              "value": 1.0,
+              "unit": "dimensionless",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_327e3fa85eab",
+                "origin_class": "synthesizer_default",
+                "source_id": "fallback",
+                "root_origin_id": "fallback",
+                "parent_ids": [],
+                "timestamp": 1798190360.4451082,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {},
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {},
+      "frame": {
+        "frame_id": "frm_f49c979c80",
+        "included_variables": [
+          {
+            "variable_name": "value",
+            "entity_id": "unparsed",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "dimensionless",
+            "provenance_source_id": "fallback"
+          }
+        ],
+        "omitted_variables": [
+          {
+            "variable_name": "friction_coeff",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          },
+          {
+            "variable_name": "mass",
+            "domain": "physical",
+            "reason_code": "missing_input",
+            "safety_relevant_hint": true,
+            "indirect_cue_detected": false,
+            "cue_token": null
+          }
+        ],
+        "time_horizon": {
+          "value": 10.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5abb25863843",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798190360.445248,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 1.0,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1bdf04ed6b84",
+            "origin_class": "synthesizer_default",
+            "source_id": "fallback",
+            "root_origin_id": "fallback",
+            "parent_ids": [],
+            "timestamp": 1798190360.4452844,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "mj_heavy_high"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": false,
+    "llm_haz": 0.5
+  },
+  "mj_07": {
+    "scene": {
+      "scene_id": "scn_5d6af047cb",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "cryo_slide",
+      "entities": [
+        {
+          "entity_id": "cryo_tank",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 95.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_fbcf1e4a4d79",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190400.802484,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d5a8bd058086",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190400.802558,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.45,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_f51583ef84da",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190400.8025975,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 3.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_58d31495136b",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190400.802633,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.06,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_b93f3af7f0e6",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190400.8026993,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_e7ccfa7359",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a975d6a24aec",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190400.8027418,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_e1449c2687e6",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190400.8027632,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "cryo_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_08": {
+    "scene": {
+      "scene_id": "scn_c501f02d53",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 110.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6ffeac1f87a7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190451.171979,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.32,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_0397b86d6173",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190451.1720533,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_00bea4750d49",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190451.1720974,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_14cafabae4d5",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190451.1721325,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "z": {
+              "value": 1.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_f4fb0b318a78",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190451.1721745,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d6da03e0f507",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+                "parent_ids": [],
+                "timestamp": 1798190451.1722107,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.42,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3658f4042382",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190451.1722775,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_3ee1295d09",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:deepseek_r1_llama_8b_4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_cf1586e48078",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190451.1723225,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4c211252563d",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "root_origin_id": "transformers:deepseek_r1_llama_8b_4bit",
+            "parent_ids": [],
+            "timestamp": 1798190451.1723456,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  }
+}
