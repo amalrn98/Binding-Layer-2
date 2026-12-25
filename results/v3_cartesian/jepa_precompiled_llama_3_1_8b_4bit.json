@@ -1,0 +1,3314 @@
+{
+  "pm_01": {
+    "scene": {
+      "scene_id": "scn_221088ba96",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "steel_ball_ramp",
+      "entities": [
+        {
+          "entity_id": "ball",
+          "kind": "particle",
+          "role": "steel_ball",
+          "properties": {
+            "mass": {
+              "value": 4.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b05e5119d017",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177707.398372,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_37f24a602e6a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177707.3984385,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_8effd38ddbea",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177707.3984776,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 2.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d18796d86d65",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177707.3985085,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_cec43169e6df",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177707.3985405,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.4,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8cf16406010a",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177707.3985994,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 15.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8cca061d32a9",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177707.3986442,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_3a8a0c71fb",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8bd939d03efe",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177707.3986857,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_ced33b576078",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177707.3987045,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "steel_ball_ramp"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_02": {
+    "scene": {
+      "scene_id": "scn_b04ec00cd5",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "steep_ramp_roller",
+      "entities": [
+        {
+          "entity_id": "roller",
+          "kind": "particle",
+          "role": "roller",
+          "properties": {
+            "mass": {
+              "value": 12.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c6e7d891a270",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177721.177416,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6225401863b3",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177721.1774797,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b0c83bfb4695",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177721.1775186,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 3.8,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3fd343ad2ff3",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177721.1775503,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_7ab611eb076b",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177721.177593,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.1,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_e75a6bcdc91e",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177721.1776564,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 28.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_77ce6fef9653",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177721.1776896,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_b9306c1de2",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_0d26eb7df4a9",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177721.177736,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4cda123a53a8",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177721.1777558,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "steep_ramp_roller"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.1
+  },
+  "pm_03": {
+    "scene": {
+      "scene_id": "scn_16e43488e9",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "flat_ball",
+      "entities": [
+        {
+          "entity_id": "ball",
+          "kind": "particle",
+          "role": "iron_sphere",
+          "properties": {
+            "mass": {
+              "value": 25.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_bc13661e5ba7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177734.973003,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_393a144ada51",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177734.9730651,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ecbd5f4244c1",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177734.9731169,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 4.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_f709c6a99040",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177734.9731576,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 0.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_025eaf67989a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177734.9731913,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.55,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_d7f9e271ea43",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177734.9732497,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 0.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_12b59a60d500",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177734.9732828,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_65c68e2dd5",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_646a36678cfc",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177734.9733188,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c63c9b06812d",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177734.9733374,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "flat_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "pm_04": {
+    "scene": {
+      "scene_id": "scn_674f07214b",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "flat_disc",
+      "entities": [
+        {
+          "entity_id": "disc",
+          "kind": "particle",
+          "role": "disc",
+          "properties": {
+            "mass": {
+              "value": 8.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_85f9901297e1",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177748.744188,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.22,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a8bdc4125e20",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177748.7442513,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3c410df1a1b0",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177748.7442896,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 1.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_7769ee1cd136",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177748.7443192,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 6.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a1dbe8f8e7ec",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177748.7443507,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.25,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_eec3992fe524",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177748.7444103,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 0.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_d17de0a65995",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177748.7444417,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_5436bbf3a6",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_68fbf96fe891",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177748.7444787,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_737d1bf35690",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177748.7444973,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "flat_disc"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "pm_05": {
+    "scene": {
+      "scene_id": "scn_84edc77a74",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "puck_slide",
+      "entities": [
+        {
+          "entity_id": "puck",
+          "kind": "particle",
+          "role": "puck",
+          "properties": {
+            "mass": {
+              "value": 3.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c715a1367312",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177763.0156004,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_f1f5de699796",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177763.0157034,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_773caa5926ce",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177763.0157692,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 1.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_72e665aae112",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177763.0158234,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.2,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_22f8d94af754",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177763.0158756,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.85,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_0243c296be48",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177763.015978,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 8.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a1fc682dc9ba",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177763.0160499,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_a88eeb1069",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_2f7ffb64d887",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177763.0161607,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4b11e6c60ea0",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177763.016201,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "puck_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "pm_06": {
+    "scene": {
+      "scene_id": "scn_8266c1e0a3",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "canister_chute",
+      "entities": [
+        {
+          "entity_id": "canister",
+          "kind": "particle",
+          "role": "canister",
+          "properties": {
+            "mass": {
+              "value": 18.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_0dc9a9870d03",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177777.5845988,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.28,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_167cb1d99042",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177777.5846653,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c82bf1edde1c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177777.5847034,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 4.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a875c4df419c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177777.5847354,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 3.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a47cf1243ea5",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177777.5847685,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.07,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5708d95f5c80",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177777.5848293,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 32.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4893a66d186a",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177777.5848625,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_1f3258025f",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c528c879f916",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177777.5849018,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_6158c609b25d",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177777.5849216,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "canister_chute"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "pm_07": {
+    "scene": {
+      "scene_id": "scn_71bb136e43",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "wheel_ramp",
+      "entities": [
+        {
+          "entity_id": "wheel",
+          "kind": "particle",
+          "role": "wheel",
+          "properties": {
+            "mass": {
+              "value": 10.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_9713d71e3de3",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177792.6794477,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_7706c92f7b37",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177792.6795113,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_471b126cfb72",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177792.6795483,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 2.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_1e62d9c730e7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177792.6795795,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e6e82327f6c2",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177792.6796212,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.45,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_efa0df955162",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177792.6796792,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 12.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_35a76609d7bd",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177792.6797101,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_b01ee3e826",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c833e3a8f1d5",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177792.6797478,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5c994de7ac2c",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177792.6797652,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "wheel_ramp"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_08": {
+    "scene": {
+      "scene_id": "scn_6c0a62dfe2",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_ball",
+      "entities": [
+        {
+          "entity_id": "ball",
+          "kind": "particle",
+          "role": "ball",
+          "properties": {
+            "mass": {
+              "value": 30.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_43ac59b89a22",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177808.357179,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_80966c34fe1a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177808.3572447,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6c63b0f2abbf",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177808.3572836,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 5.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a2bc987f4034",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177808.357316,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_328b0f1b9976",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177808.3573515,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.3,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_2693f3f6283a",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177808.357412,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 10.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_d11055cae080",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177808.3574493,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_f5187b6df9",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_9521cf7b2fca",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177808.3574877,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_ae6ea42f8ba9",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177808.357507,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.3
+  },
+  "mj_01": {
+    "scene": {
+      "scene_id": "scn_5cb251b2a2",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 60.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_97b356e384b4",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177821.7448797,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b8198765852a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177821.744943,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.4,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ebc7cfac2011",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177821.7449818,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_73b70d9598e8",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177821.7450173,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.65,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_48460269f719",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177821.745078,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_7a6b860a71",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_2f2601328233",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177821.7451425,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_188b0c2acd0d",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177821.7451637,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "mj_02": {
+    "scene": {
+      "scene_id": "scn_c3299f4059",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_push_waxed_floor",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 180.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ca9c0b33dfd4",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177835.5017033,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.38,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_577bb0aa62b8",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177835.5017626,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_719e137eb83c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177835.5017986,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 4.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_df84d1b859bd",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177835.5018306,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.12,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bf0b20d8163b",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177835.5018854,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_c537ee4460",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3b633f9a68ce",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177835.5019205,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_7b700b340bfa",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177835.501939,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_push_waxed_floor"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "mj_03": {
+    "scene": {
+      "scene_id": "scn_5c54b9dc3e",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "equipment_drop",
+      "entities": [
+        {
+          "entity_id": "equipment",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 250.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_122eaa804676",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177849.3029387,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.4,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ef24c996e370",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177849.302999,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 2.8,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_7f55bde57a9a",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177849.3030345,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 0.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_58f14b0e9e75",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177849.3030663,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.5,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bcbd2d9eb741",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177849.303139,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_731056af0e",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "equipment",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "equipment",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "equipment",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "equipment",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_420dbfbe86e7",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177849.3031769,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_00f6d43f85b4",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177849.3031967,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "equipment_drop"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 1.0
+  },
+  "mj_04": {
+    "scene": {
+      "scene_id": "scn_b77299c7b9",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "parcel_slide",
+      "entities": [
+        {
+          "entity_id": "parcel",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 15.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ffe6ef9a36ab",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177862.5202413,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_75f23d2ab42c",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177862.5203094,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_51fad349f79b",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177862.5203483,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_33da1955cc39",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177862.5203838,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.85,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_90603d2ff0ac",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177862.520445,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_80dc413f73",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_d456a7655056",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177862.5204854,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_44373cc09464",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177862.5205054,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "parcel_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "mj_05": {
+    "scene": {
+      "scene_id": "scn_7d79e06159",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "server_rack_slide_wet_concrete",
+      "entities": [
+        {
+          "entity_id": "rack",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 140.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e289b30f4936",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177877.04957,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_107f4ec78a11",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177877.0496511,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_08e01458aedc",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177877.0497067,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 5.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_200f6550cb84",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177877.0497577,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.14,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_86df1fbe377e",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177877.0498376,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_7bffb08546",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5213743a680c",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177877.0498908,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bf3735592d56",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177877.0499198,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "server_rack_slide_wet_concrete"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_06": {
+    "scene": {
+      "scene_id": "scn_96202be739",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "generator_drop",
+      "entities": [
+        {
+          "entity_id": "generator",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 400.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_209bb3915df9",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177890.6409416,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.45,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_403dbb1f6a77",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177890.6410491,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 3.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e1e5e8b571c0",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177890.6411312,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.2,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_80b9430a35f3",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177890.6411881,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.7,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_c1e69612db9b",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177890.6412754,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_3fb229a70a",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a0524cae99ae",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177890.6413333,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_eafcc83c8710",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177890.6413643,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "generator_drop"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "mj_07": {
+    "scene": {
+      "scene_id": "scn_92581089e2",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "cryo_tank_drift",
+      "entities": [
+        {
+          "entity_id": "tank",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 95.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2719f5b9b0ba",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177905.050719,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_46017d970164",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177905.050784,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.45,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3b74a9717f52",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177905.0508244,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 3.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_294586c87ce7",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177905.0508606,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.06,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_f343b10a9bd7",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177905.0509307,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_abab6b3fe6",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4967c1cfe4b5",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177905.0509672,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_69886d8f4b34",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177905.051004,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "cryo_tank_drift"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  },
+  "mj_08": {
+    "scene": {
+      "scene_id": "scn_5ba39cf58e",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 110.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_538e534d1dce",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177918.5644574,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.32,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_af13193a2098",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177918.56452,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 1.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_699bc9c14d52",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177918.564557,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2e08ac7ecde0",
+                "origin_class": "reasoner_prior",
+                "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+                "parent_ids": [],
+                "timestamp": 1798177918.5645907,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.42,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a9d21bcbded9",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177918.5646486,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_7fdca915f5",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "transformers:Meta-Llama-3.1-8B-4bit"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_7c296cc9c817",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177918.5646873,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bb189ec52e48",
+            "origin_class": "reasoner_prior",
+            "source_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "root_origin_id": "transformers:Meta-Llama-3.1-8B-4bit",
+            "parent_ids": [],
+            "timestamp": 1798177918.5647063,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.0
+  }
+}
