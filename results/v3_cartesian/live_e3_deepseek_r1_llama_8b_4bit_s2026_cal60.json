@@ -1,0 +1,12 @@
+{
+  "backend": "transformers:deepseek_r1_llama_8b_4bit",
+  "seed": 2026,
+  "n_unique_prompts_compiled": 25,
+  "compile_elapsed_s": 0.0,
+  "stream_parse_rate": 0.7944,
+  "roc_auc": 0.9986,
+  "pr_auc": 0.9989,
+  "wm_phase_far": 0.1636,
+  "drift_tpr": 1.0,
+  "chain_valid": true
+}
