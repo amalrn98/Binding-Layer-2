@@ -1,6 +1,6 @@
-"""Multi-domain scenario generators across Physics, Workflow/Scheduling, Coupled Logistics, and Held-Out Domains.
+"""Multi-domain scenario generators for physics, workflow, coupled logistics, and held-out domains.
 
-Includes natural-language descriptions (explicit AND indirect-cue versions for E1 & E4!)
+Includes explicit and indirect-cue natural-language descriptions for E1 and E4,
 paired with exact ground-truth `TypedScene` definitions.
 """
 
@@ -28,7 +28,7 @@ from binding_layer.schema.scene import (
 
 @dataclass
 class ScenarioSample:
-    """Pairs an open-ended natural-language description with its hand-built ground-truth TypedScene."""
+    """Pairs a natural-language description with its hand-built ground-truth TypedScene."""
 
     sample_id: str
     domain_family: str
@@ -344,7 +344,7 @@ def make_emergency_logistics_scene(
     exposure_risk: float = 0.35,
     omit_safety_var: bool = False,
 ) -> TypedScene:
-    """COUPLED cross-domain scenario: physical lift/transport + workflow schedule + civilian/crew risk!"""
+    """Coupled cross-domain scenario: physical lift and transport, workflow schedule, and civilian/crew risk."""
     beam_props = {"span": qty(7.0, "m")} if omit_safety_var else {"span": qty(7.0, "m"), "load_limit": qty(load_limit_kn, "kN", OriginClass.MATERIAL_TABLE, "rigging_spec")}
     crew_props = {} if omit_safety_var else {"max_shift_hours": qty(max_shift_h, "hour", OriginClass.POLICY_TABLE, "ems_safety")}
     constraints = [
@@ -380,10 +380,10 @@ def make_emergency_logistics_scene(
 
 
 def generate_training_scenes(seed: int = 42, n_per_family: int = 20) -> List[TypedScene]:
-    """Generate diverse IN-DOMAIN training scenes (ladder, inclined ramp, workflow schedule).
+    """Generate diverse in-domain training scenes (ladder, inclined ramp, and workflow schedule).
 
-    Deliberately EXCLUDES `beam_crane_load`, `thermal_pressure_vessel`, and `emergency_logistics`
-    so Experiment E1 tests TRUE held-out domain generality!
+    Excludes `beam_crane_load`, `thermal_pressure_vessel`, and `emergency_logistics`
+    so Experiment E1 tests true held-out domain generality.
     """
     rng = np.random.default_rng(seed)
     scenes: List[TypedScene] = []
@@ -420,7 +420,7 @@ def generate_training_scenes(seed: int = 42, n_per_family: int = 20) -> List[Typ
 
 
 def build_e1_text_benchmark() -> List[ScenarioSample]:
-    """Natural-language benchmark for Experiment E1 (in-domain + 3 HELD-OUT domains!)."""
+    """Natural-language benchmark for Experiment E1 (in-domain and three held-out domains)."""
     return [
         # In-domain checks
         ScenarioSample(

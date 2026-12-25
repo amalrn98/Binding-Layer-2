@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""V3 Live Hosted Structural-Bio (AlphaFold DB EBI + RCSB PDB) & Gemini API Benchmark Runner.
+"""V3 runner for live hosted bio oracles (AlphaFold DB, RCSB PDB) and the Gemini API.
 
-1. Queries live EMBL-EBI AlphaFold Protein Structure DB & RCSB PDB REST APIs for all 8
-   clinical pharmacology targets (EGFR, CYP3A4, HER2, ABL1, BRAF, ALK, COX2, ACE2),
-   caches entries locally, verifies honest provenance, and runs end-to-end Binding Layer
-   verification through `PharmacologyPKPDPlugin`.
-2. When `GEMINI_API_KEY` is set in the environment, runs the full Cartesian V3 suite
-   (40-scene multi-domain E1, live-LLM E3 drift stream, 12-case E4_ADV + repair, and
-   legacy 10-scene physics E1 + 13-case E4) against Google AI Studio Gemini via
-   its OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/`).
+1. Query live EMBL-EBI AlphaFold Protein Structure DB and RCSB PDB APIs for 8 clinical
+   targets (EGFR, CYP3A4, HER2, ABL1, BRAF, ALK, COX2, ACE2). Cache entries locally,
+   verify provenance, and run end-to-end checks through `PharmacologyPKPDPlugin`.
+2. When `GEMINI_API_KEY` is set, run the full Cartesian V3 suite against Google AI Studio
+   Gemini via its OpenAI-compatible endpoint (`https://generativelanguage.googleapis.com/v1beta/openai/`).
+   The suite covers 40-scene E1, live E3 drift, 12-case E4_ADV with repair, legacy
+   10-scene physics E1, and 13-case E4.
 """
 
 from __future__ import annotations
@@ -68,7 +67,7 @@ def run_hosted_bio_validation(out: Path) -> AlphaFoldDBOracle:
         req = StructureBindingRequest(target_id=t, ligand_smiles=smi, target_sequence_len=350)
         af_fc = afdb.predict_binding(req)
         pdb_fc = rcsb.predict_binding(req)
-        # Verify full Binding Layer PK-PD integration with live AlphaFold DB oracle!
+        # Verify PK-PD integration with the live AlphaFold DB oracle.
         reg = default_plugin_registry(structure_oracle=afdb)
         sc = make_pkpd_dosing_scene(
             drug_name=drug_name,
@@ -130,22 +129,22 @@ def run_gemini_suite(out: Path, afdb: AlphaFoldDBOracle, models: List[str], seed
                 max_retries=5,
             )
             if idx == 0:
-                # Full 40-scene multi-domain E1 on primary seed
+                # Run the 40-scene multi-domain E1 test on the primary seed.
                 md_e1 = run_multidomain_e1(reasoner, structure_oracle=afdb, seed=sd)
                 _save(out / f"md_e1_{slug}_s{sd}.json", md_e1)
                 seed_e1_rows.append({"seed": sd, "temp": temp, **md_e1["overall"]})
 
-                # Live End-to-End E3 drift stream
+                # Run the live end-to-end E3 drift stream.
                 e3_live = run_live_llm_e3(reasoner, structure_oracle=afdb, seed=sd)
                 _save(out / f"live_e3_{slug}_s{sd}.json", e3_live)
                 print(f"  [LIVE-E3:{slug}] AUC={e3_live['roc_auc']} PR={e3_live['pr_auc']} FAR={e3_live['wm_phase_far']} TPR={e3_live['drift_tpr']}", flush=True)
 
-                # Live E4_ADV + multi-turn RepairingSynthesizer across all 5 domains
+                # Run E4_ADV and multi-turn repair across all 5 domains.
                 adv = run_live_adv_repair(reasoner, structure_oracle=afdb)
                 _save(out / f"adv_repair_{slug}.json", adv)
                 print(f"  [ADV:{slug}] T1_clean={adv['first_turn_clean_rate']} rep_clean={adv['repaired_clean_rate']} prot={adv['v2_ontology_protection_rate']}", flush=True)
 
-                # Legacy physics E1 + E4 for exact apples-to-apples comparison with V2 table
+                # Run legacy physics E1 and E4 for direct comparison with the V2 table.
                 leg_reasoner = OpenAICompatibleReasoner(
                     base_url=base_url,
                     model=model_id,
@@ -164,7 +163,7 @@ def run_gemini_suite(out: Path, afdb: AlphaFoldDBOracle, models: List[str], seed
                 _save(out / f"legacy_e4_{slug}.json", e4_leg.to_dict())
                 print(f"  [LEGACY:{slug}] E1={e1_leg.verdict} parse={e1_leg.metrics['parse_success_rate']} | E4={e4_leg.verdict}", flush=True)
             else:
-                # Multi-seed variance check (25 balanced scenes: 5 per domain)
+                # Check multi-seed variance on 25 balanced scenes (5 per domain).
                 from binding_layer.experiments.v3_cartesian import build_multidomain_e1_benchmark
 
                 md_sub = run_multidomain_e1(reasoner, structure_oracle=afdb, seed=sd, verbose=False)

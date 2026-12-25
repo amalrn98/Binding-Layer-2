@@ -1,4 +1,4 @@
-# Reproducible configuration for Experiments E1-E6 (Table 3 of The Binding Layer)
+# Reproducible configuration for Experiments E1 to E6 (Table 3 of The Binding Layer)
 
 seed: 2026
 
@@ -20,7 +20,7 @@ e2_two_speeds:
     - "emergency_evacuation_dispatch"
   candidates_per_task: 64
   fixed_compute_budgets: [8, 12, 16, 24, 32]
-  exact_cost_ratio: 10.0        # 1 exact run costs 10x a fast GNS core run
+  exact_cost_ratio: 10.0        # One exact run costs 10x a fast GNS core run
   seeds: [11, 22, 33, 44, 55]
 
 e3_drift_localization:

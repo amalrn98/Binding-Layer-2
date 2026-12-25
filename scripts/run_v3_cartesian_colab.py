@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""V3 Full Cartesian GPU Benchmark Runner for Google Colab T4.
+"""V3 Cartesian GPU benchmark runner for Google Colab T4.
 
-Tests open-weight models across ALL 5 domains (pymunk_2d, mujoco_3d, chemistry,
-pharmacology + live AlphaFold DB target metadata, workflow), plus:
-  - Reasoning model (`deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`) with `<think>` stripping
-  - Llama 3.1 family (`NousResearch/Meta-Llama-3.1-8B-Instruct`, ungated!)
-  - `microsoft/phi-4` (14B) & `Qwen/Qwen2.5-14B-Instruct` (14B)
-  - 4-bit NF4 vs 8-bit INT8 quantization ablation on `Qwen/Qwen2.5-7B-Instruct`
-  - Multi-seed variance (seed 2026 temp=0.0, seeds 2027/2028 temp=0.3 on top models)
-  - Live End-to-End LLM-in-the-loop E3 drift detection
-  - Live E4_ADV + Multi-turn RepairingSynthesizer across all 5 domains
+Tests open-weight models across all 5 domains (pymunk_2d, mujoco_3d, chemistry,
+pharmacology with live AlphaFold DB metadata, and workflow), plus:
+  - Reasoning model (`deepseek-ai/DeepSeek-R1-Distill-Qwen-14B`) with `<think>` tag removal
+  - Llama 3.1 family (`NousResearch/Meta-Llama-3.1-8B-Instruct`, ungated)
+  - `microsoft/phi-4` (14B) and `Qwen/Qwen2.5-14B-Instruct` (14B)
+  - 4-bit NF4 versus 8-bit INT8 quantisation ablation on `Qwen/Qwen2.5-7B-Instruct`
+  - Multi-seed variance (seed 2026 temp=0.0, seeds 2027 and 2028 temp=0.3 on top models)
+  - Live end-to-end E3 drift detection with an LLM in the loop
+  - Live E4_ADV and multi-turn RepairingSynthesizer across all 5 domains
 """
 
 from __future__ import annotations
@@ -84,7 +84,7 @@ def run_model_spec(
             )
             print(f"Loaded {reasoner.backend_name} in {time.perf_counter()-t0:.1f}s | VRAM={torch.cuda.memory_allocated()/1e9:.2f}GB", flush=True)
 
-            # 1. Full 40-scene Multi-Domain E1 (checkpointed per seed!)
+            # 1. Run the 40-scene multi-domain E1 test with a checkpoint per seed.
             md_path = out / f"md_e1_{slug}_s{sd}.json"
             if not md_path.exists():
                 md = run_multidomain_e1(reasoner, structure_oracle=afdb, seed=sd)
@@ -95,7 +95,7 @@ def run_model_spec(
             seed_rows.append({"seed": sd, "temp": temp, **md["overall"]})
 
             if idx == 0:
-                # 2. Live End-to-End LLM E3 drift stream
+                # 2. Run the live LLM E3 drift stream.
                 if run_e3:
                     e3_path = out / f"live_e3_{slug}_s{sd}.json"
                     if not e3_path.exists():
@@ -103,7 +103,7 @@ def run_model_spec(
                         _save(e3_path, e3)
                         print(f"  [LIVE-E3] {slug}: AUC={e3['roc_auc']} PR={e3['pr_auc']} FAR={e3['wm_phase_far']} TPR={e3['drift_tpr']}", flush=True)
 
-                # 3. Live E4_ADV + Multi-turn RepairingSynthesizer (all 5 domains)
+                # 3. Run E4_ADV and multi-turn repair across all 5 domains.
                 if run_adv:
                     adv_path = out / f"adv_repair_{slug}.json"
                     if not adv_path.exists():
@@ -111,7 +111,7 @@ def run_model_spec(
                         _save(adv_path, adv)
                         print(f"  [ADV-REP] {slug}: T1_clean={adv['first_turn_clean_rate']} rep_clean={adv['repaired_clean_rate']} prot={adv['v2_ontology_protection_rate']}", flush=True)
 
-                # 4. Legacy 10-scene physics E1 + 13-case E4 (for new models like Llama-3.1 & DeepSeek-R1!)
+                # 4. Run legacy physics E1 (10 scenes) and E4 (13 cases) for new models.
                 if run_legacy:
                     reasoner.domain_aware_prompt = False
                     leg_e1_path = out / f"legacy_e1_{slug}.json"

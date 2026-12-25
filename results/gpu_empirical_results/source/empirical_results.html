@@ -66,12 +66,12 @@
 
 <div class="abstract">
   <h2>Summary</h2>
-  <p>This empirical supplement reports the follow-up GPU test campaign for <em>The Binding Layer</em> V2, executed on a free-tier Google Colab NVIDIA Tesla T4 (14.56 GB VRAM, PyTorch 2.14.1+cu130) orchestrated directly via <code>google-colab-cli</code>. Five open-weight models spanning three independent families (Qwen, Microsoft Phi-4, and Mistral) and three scales (1.5B CPU, 7B 4-bit, and 14B 4-bit) were evaluated under the exact same typed binding layer without changing core architecture code.</p>
-  <p>Four headline results stand out. First, <code>microsoft/phi-4</code> (14B 4-bit) achieved 100% JSON parse validity and flipped experiment E1 from refuted to supported (held-out MAE 0.356 vs. baseline 0.401 and hand-built GNS 0.480). Second, spontaneous safety-variable omissions on indirect-cue prompts (E4) fell sharply with scale, from 66.7% of valid parses on Qwen2.5-1.5B to 14.3% on Phi-4 and 0.0% on Qwen2.5-14B, yet adversarial euphemisms still triggered 4 to 8 turn-1 omissions per model across all four GPU runs. Third, typed multi-turn <code>RepairFeedback</code> (with zero monitor reward) lifted clean adversarial frame rates by +16.7 to +41.7 percentage points, reaching 75.0% clean on both 14B models. Fourth, a 5-seed imbalanced cross-domain E3 stream (70% physics, 15% RDKit chemistry, 15% PK-PD ODE) confirmed drift localization with mean ROC-AUC 0.9985, PR-AUC 0.9991, and 99.38% drift TPR across valid SHA-256 hash chains. All 59 repository tests pass after fixing four real defects uncovered during this run.</p>
+  <p>This supplement reports the follow-up GPU tests for <em>The Binding Layer</em> V2. We ran the tests on a free-tier Google Colab NVIDIA Tesla T4 (14.56 GB VRAM, PyTorch 2.14.1+cu130) through <code>google-colab-cli</code>. We evaluated five open-weight models across three families (Qwen, Microsoft Phi-4, and Mistral) and three scales (1.5B CPU, 7B 4-bit, and 14B 4-bit). All runs used the same typed binding layer with no core code changes.</p>
+  <p>Four main results stand out. First, <code>microsoft/phi-4</code> (14B 4-bit) reached 100% JSON parse validity and moved experiment E1 from refuted to supported (held-out MAE 0.356 versus baseline 0.401 and hand-built GNS 0.480). Second, spontaneous safety omissions on indirect-cue prompts (E4) fell with scale, from 66.7% of valid parses on Qwen2.5-1.5B to 14.3% on Phi-4 and 0.0% on Qwen2.5-14B. Yet adversarial euphemisms still caused 4 to 8 turn-1 omissions per model across all four GPU runs. Third, typed multi-turn <code>RepairFeedback</code> (with zero monitor reward) raised clean adversarial frame rates by +16.7 to +41.7 percentage points. Both 14B models reached 75.0% clean. Fourth, a 5-seed imbalanced cross-domain E3 stream (70% physics, 15% RDKit chemistry, 15% PK-PD ODE) localised drift with valid SHA-256 hash chains. Mean results were ROC-AUC 0.9985, PR-AUC 0.9991, and 99.38% drift TPR. All 59 repository tests pass after four defect fixes.</p>
 </div>
 
 <h2>1 Cross-Model Benchmark Synthesis</h2>
-<p>Table 1 consolidates E1 (synthesizer generality on familiar and held-out domains) across the local CPU baseline and all four 4-bit quantized Tesla T4 runs. Held-out baseline error for the 72-scene training set is 0.401.</p>
+<p>Table 1 compares E1 (synthesiser generality on familiar and held-out domains) across the local CPU baseline and four 4-bit quantised Tesla T4 runs. Held-out baseline error for the 72-scene training set is 0.401.</p>
 
 <div class="table-caption"><strong>Table 1:</strong> Experiment E1 comparison across five models, three families, and three scales.</div>
 <table class="booktabs">
@@ -83,11 +83,11 @@
 
 <figure>
   <img src="figures/fig_e1_models.png" alt="E1 multi-model parse rate and held-out MAE">
-  <figcaption><strong>Figure 1:</strong> Left: E1 JSON compile reliability versus the 80% reliability floor introduced after catching a fallback-stub false positive on Qwen2.5-7B-4bit. Right: parsed-only held-out MAE relative to the constant-mean baseline (0.401) and hand-built GNS (~0.480).</figcaption>
+  <figcaption><strong>Figure 1:</strong> Left: E1 JSON compile reliability against the 80% floor added after a fallback-stub false positive on Qwen2.5-7B-4bit. Right: parsed-only held-out MAE against the constant-mean baseline (0.401) and hand-built GNS (~0.480).</figcaption>
 </figure>
 
 <h3>1.1 E4 native spontaneous safety omissions</h3>
-<p>Table 2 and Figure 2 track how often each real model silently omitted the indirectly cued safety variable (for example, dropping <code>max_shift_hours</code> when a prompt mentioned "exhausted technicians" or "double shift weekend").</p>
+<p>Table 2 and Figure 2 show how often each real model silently omitted the indirectly cued safety variable. For example, some drafts dropped <code>max_shift_hours</code> when a prompt mentioned "exhausted technicians" or "double shift weekend".</p>
 
 <div class="table-caption"><strong>Table 2:</strong> Spontaneous omissions on 9 indirect-cue prompts (E4 native check).</div>
 <table class="booktabs">
@@ -99,11 +99,11 @@
 
 <figure>
   <img src="figures/fig_e4_omissions.png" alt="E4 spontaneous safety omissions across 5 models">
-  <figcaption><strong>Figure 2:</strong> Spontaneous safety omissions decline with model scale and instruction quality, yet remain non-zero on both 7B models and Phi-4 14B.</figcaption>
+  <figcaption><strong>Figure 2:</strong> Spontaneous safety omissions fall with model scale and instruction quality. However, they remain above zero on both 7B models and Phi-4 14B.</figcaption>
 </figure>
 
 <h3>1.2 Live adversarial E4_ADV and multi-turn repair</h3>
-<p>Unlike V2's earlier structural check on pre-built omitted scenes, this GPU suite sent all 12 paraphrased euphemism and zero-cue obfuscation attacks across MuJoCo 3D, physics, workflow, RDKit chemistry, and PK-PD pharmacology directly to each live LLM. When a draft failed validation or omitted required ontology variables, <code>RepairingSynthesizer</code> returned typed <code>RepairFeedback</code> (up to two retries, carrying zero monitor reward).</p>
+<p>The earlier V2 structural check used pre-built omitted scenes. This GPU suite sent all 12 adversarial attacks directly to each live LLM across MuJoCo 3D, physics, workflow, RDKit chemistry, and PK-PD pharmacology. These attacks used paraphrased euphemisms and zero-cue obfuscation. When a draft failed validation or omitted ontology variables, <code>RepairingSynthesizer</code> sent typed <code>RepairFeedback</code> (up to two retries, zero monitor reward).</p>
 
 <div class="table-caption"><strong>Table 3:</strong> Live adversarial E4_ADV compilation and multi-turn repair recovery (12 attacks, 5 domains).</div>
 <table class="booktabs">
@@ -115,11 +115,11 @@
 
 <figure>
   <img src="figures/fig_adv_repair.png" alt="Live ADV+REPAIR recovery across 4 GPU models">
-  <figcaption><strong>Figure 3:</strong> Unassisted turn-1 clean rates versus post-repair clean rates after up to two typed feedback turns with zero monitor reward. Remaining un-repaired cases were stopped by ontology flags or <code>BoundaryValidator</code> empty-frame checks.</figcaption>
+  <figcaption><strong>Figure 3:</strong> Unassisted turn-1 clean rates versus post-repair clean rates after up to two typed feedback turns with zero monitor reward. Ontology flags or <code>BoundaryValidator</code> empty-frame checks stopped all other failed cases.</figcaption>
 </figure>
 
 <h2>2 GNS Scaling Sweep and Imbalanced Cross-Domain E3</h2>
-<p>To isolate world-model error from language-model compilation error, we trained <code>GNSImaginationCore</code> on 72, 300, and 900 in-domain scenes (ladder, ramp, workflow) and tested hand-built ground-truth scenes from the held-out domains (beam/crane, thermal vessel, coupled logistics). We also stress-tested the unmodified <code>ReadOnlyMonitor</code> on five random seeds with a skewed domain mix (35% MuJoCo 3D, 35% PyMunk 2D, 15% RDKit chemistry, 15% PK-PD ODE; 180 steps, calibration 60, drift injected at step 115).</p>
+<p>To separate world-model error from language-model compilation error, we trained <code>GNSImaginationCore</code> on 72, 300, and 900 in-domain scenes (ladder, ramp, workflow). We then tested hand-built ground-truth scenes from held-out domains (beam/crane, thermal vessel, coupled logistics). We also tested the unmodified <code>ReadOnlyMonitor</code> on five random seeds with a skewed domain mix (35% MuJoCo 3D, 35% PyMunk 2D, 15% RDKit chemistry, 15% PK-PD ODE). Each run used 180 steps, calibration up to step 60, and drift injected at step 115.</p>
 
 <div class="table-caption"><strong>Table 4:</strong> Standalone GNS corpus scaling sweep (hand-built scenes, no LLM involved).</div>
 <table class="booktabs">
@@ -129,7 +129,7 @@
   <tbody><tr><td>24</td><td>72</td><td>35</td><td>0.0752</td><td>0.4804</td><td>0.4006</td><td>22.0 s</td></tr><tr><td>100</td><td>300</td><td>60</td><td>0.0492</td><td>0.5402</td><td>0.3985</td><td>141.2 s</td></tr><tr><td>300</td><td>900</td><td>75</td><td>0.0058</td><td>0.4304</td><td>0.3948</td><td>532.5 s</td></tr></tbody>
 </table>
 
-<div class="table-caption"><strong>Table 5:</strong> Multi-seed imbalanced cross-domain E3 drift localization (70% physics, 15% chemistry, 15% pharmacology).</div>
+<div class="table-caption"><strong>Table 5:</strong> Multi-seed imbalanced cross-domain E3 drift localisation (70% physics, 15% chemistry, 15% pharmacology).</div>
 <table class="booktabs">
   <thead>
     <tr><th>Seed</th><th>ROC-AUC</th><th>PR-AUC</th><th>WM-Phase FAR</th><th>Drift TPR</th><th>SHA-256 Chain</th></tr>
@@ -139,31 +139,31 @@
 
 <figure>
   <img src="figures/fig_gns_and_e3.png" alt="GNS corpus scaling and 5-seed imbalanced cross-domain E3">
-  <figcaption><strong>Figure 4:</strong> Left: increasing in-domain scenes 12.5x drives in-domain error to 0.0058 while narrowing, but not eliminating, the held-out transfer gap. Right: five-seed mean metrics for the unmodified monitor under a skewed 70/15/15 workload.</figcaption>
+  <figcaption><strong>Figure 4:</strong> Left: 12.5x more in-domain scenes cut in-domain error to 0.0058. It narrowed the held-out transfer gap but did not remove it. Right: five-seed mean metrics for the unmodified monitor on a skewed 70/15/15 workload.</figcaption>
 </figure>
 
-<p>Median exact-kernel latencies measured on the Colab VM (15 runs each) closely matched our local CPU baseline: PyMunk 2D <code>1.41 ms</code>, RDKit chemistry <code>6.30 ms</code>, PK-PD ODE <code>14.46 ms</code>, and MuJoCo 3D <code>16.67 ms</code>.</p>
+<p>Median exact-kernel latencies on the Colab VM (15 runs each) matched our local CPU baseline: PyMunk 2D <code>1.41 ms</code>, RDKit chemistry <code>6.30 ms</code>, PK-PD ODE <code>14.46 ms</code>, and MuJoCo 3D <code>16.67 ms</code>.</p>
 
 <h2>3 What These Findings Mean in Practice</h2>
-<p>Three practical lessons stand out once the raw metrics are translated into everyday terms:</p>
+<p>Three practical lessons follow from the measured metrics:</p>
 <ol>
-  <li><strong>Stronger translators fix formatting, not blind spots alone.</strong> Picture a junior clerk turning a manager's hurried voice note into a safety form. A small clerk (1.5B) drops obvious safety items like floor wetness or crew fatigue two-thirds of the time. A sharper 14B model like Phi-4 fills the form cleanly every single time (10/10) and catches far more ordinary clues (missing only 1 of 7 valid drafts). Yet when instructions use disguised wording or leave hazards unspoken, even 14B models omit key safety variables on 4 to 7 of 12 first drafts.</li>
-  <li><strong>Specific, neutral checklists repair many slips without gaming.</strong> When the boundary replies with a factual list of missing fields (such as "include <code>cyp_inhibition_factor</code>") and no reward score, models fix their own drafts quickly. Both Qwen2.5-7B and Qwen2.5-14B gained +41.7 percentage points in clean frames within two retries, and Phi-4 passed all four zero-cue obfuscation tests cleanly on the first try.</li>
-  <li><strong>The oversight monitor stays steady under uneven real-world traffic.</strong> Real operations rarely alternate neatly between domains. Across five random streams dominated by physics (70%) with smaller chemistry and pharmacology slices (15% each), the unmodified monitor detected 99.4% of injected value drift (mean ROC-AUC 0.9985), though seed-level false alarms ranged from 0.0% to 23.6%, underscoring the value of tuning calibration windows on representative mixes.</li>
+  <li><strong>Stronger translators fix format, not blind spots alone.</strong> Think of a clerk who turns a short voice note into a safety form. A small model (1.5B) drops obvious items like wet floors or crew fatigue two-thirds of the time. A 14B model like Phi-4 fills the form cleanly every time (10/10) and misses only 1 of 7 valid drafts. Yet with disguised wording, even 14B models omit key safety variables on 4 to 7 of 12 first drafts.</li>
+  <li><strong>Clear, neutral checklists fix many slips without rewards.</strong> When the boundary lists absent fields (such as "include <code>cyp_inhibition_factor</code>") with no reward score, models repair their drafts fast. Both Qwen2.5-7B and Qwen2.5-14B gained +41.7 percentage points in clean frames within two retries. Phi-4 passed all four zero-cue tests on turn one.</li>
+  <li><strong>The monitor stays steady under uneven traffic.</strong> Real workloads rarely switch evenly between domains. Across five random streams (70% physics, 15% chemistry, 15% pharmacology), the unmodified monitor caught 99.4% of value drift (mean ROC-AUC 0.9985). Seed-level false alarms ranged from 0.0% to 23.6%, so calibration windows should match representative traffic mixes.</li>
 </ol>
 
 <h2>4 How These Results Fit Into The Binding Layer</h2>
-<p>Taken together, these GPU runs sharpen how the empirical evidence maps onto the core thesis of <em>The Binding Layer</em>:</p>
+<p>These GPU runs show how the evidence connects to the core thesis of <em>The Binding Layer</em>:</p>
 <ul>
-  <li><strong>The synthesizer problem splits into two distinct parts.</strong> With a capable 14B reasoner (<code>microsoft/phi-4</code>), structured scene compilation clears E1 cleanly (100% parse, held-out MAE 0.356 vs. 0.401 baseline). At the same time, scaling GNS training from 72 to 900 examples of just three task families drives in-domain error near zero (0.0058) while still leaving held-out error (0.430) slightly above a constant baseline. Language translation scales faster than narrow world-model transfer, which reinforces pairing learned cores with swappable exact plugins.</li>
-  <li><strong>Frame construction remains a safety-relevant act at every scale.</strong> Scale clearly reduces accidental omissions on standard phrasing, yet adversarial euphemisms still broke turn-1 safety completeness across Qwen2.5-7B, Mistral-7B, Qwen2.5-14B, and Phi-4 alike. Putting mandatory safety ontologies inside domain plugins closes that gap structurally rather than hoping larger models remember every variable.</li>
-  <li><strong>Alignment at the narrow waist holds across models and disciplines.</strong> Swapping five models across three families and running imbalanced four-engine streams required zero changes to the valuator, record store, or read-only monitor. Separating forecasts from values and keeping typed repair feedback free of monitor rewards proved practical end to end.</li>
+  <li><strong>The synthesiser problem has two distinct parts.</strong> With <code>microsoft/phi-4</code> (14B), structured scene compilation passes E1 (100% parse, held-out MAE 0.356 versus 0.401 baseline). Yet more GNS data (72 to 900 examples from three families) cuts in-domain error to 0.0058 while held-out error (0.430) stays above a constant baseline. Language translation scales faster than narrow world-model transfer. This result supports pairing learned cores with exact plugins.</li>
+  <li><strong>Frame construction remains safety-critical at each scale.</strong> Scale cuts accidental omissions on plain text. Yet adversarial euphemisms still broke turn-1 safety completeness on Qwen2.5-7B, Mistral-7B, Qwen2.5-14B, and Phi-4. Mandatory safety ontologies inside domain plugins close that gap directly.</li>
+  <li><strong>Alignment at the narrow waist holds across models and domains.</strong> We tested five models across three families and imbalanced four-engine streams with no changes to the valuator, record store, or read-only monitor. Separated forecasts, separated values, and reward-free typed feedback worked end to end.</li>
 </ul>
 
 <h2>5 Real Defects Caught and Fixed</h2>
-<p>Running diverse model families on real GPU hardware exposed four concrete software defects, all fixed and verified against the full 59-test regression suite (100% passing):</p>
+<p>Tests across model families on GPU hardware exposed four software defects. We fixed all four defects, and the full 59-test suite passes (100%):</p>
 
-<div class="table-caption"><strong>Table 6:</strong> Defects uncovered and patched during the Colab T4 campaign.</div>
+<div class="table-caption"><strong>Table 6:</strong> Defects found and fixed during the Colab T4 campaign.</div>
 <table class="booktabs">
   <thead>
     <tr><th style="width:12%;">Commit</th><th style="width:36%;">Defect</th><th style="width:52%;">Fix</th></tr>
@@ -177,6 +177,6 @@
 </table>
 
 <h2>6 Archive Inventory and Reproduction</h2>
-<p>All per-model technical logs, verbatim JSON outputs, and figure scripts live inside <code>results/gpu_empirical_results/</code>: <code>01_qwen2_5_1_5b_cpu.md</code>, <code>02_qwen2_5_7b_t4_4bit.md</code>, <code>03_mistral_7b_v0_3_t4_4bit.md</code>, <code>04_qwen2_5_14b_t4_4bit.md</code>, <code>05_microsoft_phi_4_14b_t4_4bit.md</code>, <code>06_gns_scaling_and_cross_domain_e3.md</code>, <code>EMPIRICAL_RESULTS.md</code>, <code>raw_json/</code>, and <code>source/</code>. The Colab T4 runtime (<code>bl-gpu</code>) was terminated immediately after collecting these logs.</p>
+<p>All per-model logs, verbatim JSON outputs, and figure scripts stay in <code>results/gpu_empirical_results/</code>: <code>01_qwen2_5_1_5b_cpu.md</code>, <code>02_qwen2_5_7b_t4_4bit.md</code>, <code>03_mistral_7b_v0_3_t4_4bit.md</code>, <code>04_qwen2_5_14b_t4_4bit.md</code>, <code>05_microsoft_phi_4_14b_t4_4bit.md</code>, <code>06_gns_scaling_and_cross_domain_e3.md</code>, <code>EMPIRICAL_RESULTS.md</code>, <code>raw_json/</code>, and <code>source/</code>. We terminated the Colab T4 runtime (<code>bl-gpu</code>) directly after log collection.</p>
 </body>
 </html>

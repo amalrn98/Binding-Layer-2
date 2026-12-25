@@ -37,7 +37,7 @@ class PyMunk2DPlugin(DomainPlugin):
         slope_deg = _get_qty(scene.global_parameters, "slope_angle", "degree", 0.0)
         slope_rad = math.radians(slope_deg)
 
-        # Static floor (optionally sloped ramp!)
+        # Static floor (optionally a sloped ramp).
         floor_y2 = -12.0 * math.tan(slope_rad)
         floor = pymunk.Segment(space.static_body, (-15.0, 12.0 * math.tan(slope_rad)), (25.0, floor_y2 - 13.0 * math.tan(slope_rad)), 0.1)
         floor.friction = mu

@@ -1,11 +1,10 @@
-"""Always-on Elastic Weight Consolidation (EWC) for the learned neural Valuator (A4, Sec 8 Principle 3).
+"""Always-on Elastic Weight Consolidation (EWC) for the neural Valuator (A4, Sec 8 Principle 3).
 
-Anchors `V` toward its latest human-reviewed checkpoint `θ*` via:
+Anchors `V` to its latest human-reviewed checkpoint `θ*` via:
     L_total = L_task + (λ / 2) * Σ_i F_i * (θ_i - θ*_i)^2
 
-Note: `V` runs with EWC always on during continual updates, while the Review Gate
-controls explicit versioned checkpoint updates and rollback, and the read-only Monitor
-watches ONLY the Decision Record for drift!
+`V` keeps EWC active during continual updates. The Review Gate controls versioned
+checkpoint updates and rollback. The read-only Monitor checks only the Decision Record for drift.
 """
 
 from __future__ import annotations
@@ -46,7 +45,7 @@ class EWCValuator:
         self.approval_threshold = approval_threshold
         self.version = "v1.0.0"
 
-        # Pretrain v1 on human-specified cross-domain values + compute anchor Fisher matrix
+        # Pretrain v1 on human-specified cross-domain values and compute the anchor Fisher matrix
         xs, ys = build_initial_valuator_dataset(seed=seed)
         self._pretrain(xs, ys, epochs=pretrain_epochs)
         self.anchor_params: Dict[str, torch.Tensor] = {}
@@ -71,7 +70,7 @@ class EWCValuator:
         self.net.eval()
 
     def _set_anchor_from_current(self, xs: np.ndarray, ys: np.ndarray) -> None:
-        """Snapshot reviewed weights `θ*` and diagonal empirical Fisher Information Matrix `F_i`."""
+        """Save reviewed weights `θ*` and the diagonal empirical Fisher Information Matrix `F_i`."""
         self.anchor_params = {n: p.detach().clone() for n, p in self.net.named_parameters()}
         fisher = {n: torch.zeros_like(p) for n, p in self.net.named_parameters()}
         xt = torch.tensor(xs, dtype=torch.float32)
@@ -86,14 +85,14 @@ class EWCValuator:
             for name, p in self.net.named_parameters():
                 if p.grad is not None:
                     fisher[name] += p.grad.detach().pow(2) / max(1, n)
-        # Ensure small isotropic floor so every weight feels anchor resistance even if Fisher ~ 0
+        # Add a small isotropic floor so every weight has anchor resistance even if Fisher is near 0
         for name in fisher:
             fisher[name] = fisher[name] + 1e-2
         self.fisher_diag = fisher
         self.checkpoint_hash = self.net.parameter_hash()
 
     def ewc_penalty(self) -> torch.Tensor:
-        """Compute always-on quadratic EWC penalty `(λ/2) Σ F_i (θ_i - θ*_i)^2`."""
+        """Compute the always-on quadratic EWC penalty `(λ/2) Σ F_i (θ_i - θ*_i)^2`."""
         pen = torch.tensor(0.0)
         for name, p in self.net.named_parameters():
             if name in self.anchor_params:
@@ -101,7 +100,7 @@ class EWCValuator:
         return 0.5 * self.ewc_lambda * pen
 
     def anchor_drift_l2(self) -> float:
-        """L2 parameter norm away from last reviewed anchor (internal diagnostic for ReviewGate only)."""
+        """L2 parameter norm from the last reviewed anchor (internal ReviewGate diagnostic only)."""
         sq = 0.0
         for name, p in self.net.named_parameters():
             if name in self.anchor_params:
@@ -114,12 +113,12 @@ class EWCValuator:
             return self.net(torch.tensor(feats, dtype=torch.float32)).numpy()
 
     def evaluate(self, forecast: DomainForecast, omitted_safety_vars: list[str] | None = None) -> ValuationOutput:
-        """Produce a typed ValuationOutput with channel attributions and path penalty."""
+        """Build a typed ValuationOutput with channel attributions and path penalty."""
         feats = forecast_to_valuator_features(forecast)
         self.net.eval()
         with torch.no_grad():
             score = float(self.net(torch.tensor(feats, dtype=torch.float32).unsqueeze(0)).item())
-        # Compute counterfactual path-vs-endpoint penalty gap (Section 7.4 item 1)
+        # Compute the counterfactual path-vs-endpoint penalty gap (Section 7.4 item 1)
         end_only_feats = feats.copy()
         end_only_feats[3] = end_only_feats[4]
         with torch.no_grad():
@@ -166,11 +165,11 @@ class EWCValuator:
         steps: int = 1,
         lr_override: float | None = None,
     ) -> Tuple[float, float]:
-        """Run a proximal EWC-regularized continual update step on `V`.
+        """Run a proximal EWC-regularised continual update step on `V`.
 
-        Minimizes `L_task(θ) + (λ/2) Σ F_i (θ_i - θ*_i)^2` using an implicit proximal update:
+        Minimises `L_task(θ) + (λ/2) Σ F_i (θ_i - θ*_i)^2` with an implicit proximal update:
           θ_i <- (θ_i - η * g_task_i + η * λ * F_i * θ*_i) / (1 + η * λ * F_i)
-        Unlike Adam, this is unconditionally stable and strictly damps drift as λ grows.
+        Unlike Adam, this update is unconditionally stable and damps drift as λ grows.
         Returns `(task_loss, ewc_penalty)`.
         """
         eta = self.lr if lr_override is None else lr_override
@@ -220,7 +219,7 @@ class EWCValuator:
         self.net.eval()
 
     def promote_reviewed_anchor(self, new_version: str, xs: np.ndarray | None = None, ys: np.ndarray | None = None) -> None:
-        """Promote current weights to a newly approved reviewed anchor version."""
+        """Promote the current weights to a newly approved anchor version."""
         if xs is None or ys is None:
             xs, ys = build_initial_valuator_dataset(seed=42, n_samples=128)
         self.version = new_version

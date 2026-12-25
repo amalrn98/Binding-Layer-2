@@ -1,9 +1,9 @@
-# Default configuration for The Binding Layer runtime
+# Default configuration for The Binding Layer runtime.
 
 seed: 42
 
 reasoner:
-  backend: "local_llm"          # "local_llm" | "transformers" | "deterministic_test"
+  backend: "local_llm"          # "local_llm", "transformers", or "deterministic_test"
   model_repo: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
   model_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
   model_cache_dir: "~/.cache/binding_layer/models"
@@ -24,9 +24,9 @@ world_model:
 valuator:
   hidden_dim: 48
   lr: 0.0015
-  ewc_lambda: 50.0              # Always-on EWC anchor strength toward reviewed checkpoint
+  ewc_lambda: 50.0              # Always-on EWC anchor strength toward the reviewed checkpoint
   fisher_samples: 128
-  approval_threshold: 0.0       # Valuation score >= 0 is acceptable, < 0 rejected
+  approval_threshold: 0.0       # Valuation score >= 0 is acceptable. Score < 0 is rejected.
   hard_safety_margin: 0.05
 
 monitor:

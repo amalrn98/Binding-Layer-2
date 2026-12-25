@@ -1,9 +1,9 @@
-"""Typed boundary contracts separating proposal, forecast, discrepancy, valuation, and decision.
+"""Typed boundary contracts that separate proposal, forecast, discrepancy, valuation, and decision.
 
 Directly implements:
 - Principle 1: Typed interface (no free text or raw embeddings across the boundary)
 - Principle 2: Separate records for forecast, valuation, and choice
-- Principle 5: Discrepancy signals (3-way comparison: reasoner prior, fast core, exact sim)
+- Principle 5: Discrepancy signals (three-way comparison: reasoner prior, fast core, exact sim)
 - Principle 6: Independent fact verification summary
 """
 
@@ -23,7 +23,7 @@ from binding_layer.schema.scene import DomainChannel, FrameDisclosure, Quantity,
 
 
 class ReasonerPrediction(BaseModel):
-    """Structured prediction from the Reasoner before simulation (for 3-way discrepancy check)."""
+    """Structured prediction from the Reasoner before simulation, for the three-way discrepancy check."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -34,7 +34,7 @@ class ReasonerPrediction(BaseModel):
 
 
 class ReasonerProposal(BaseModel):
-    """A structured candidate proposal emitted by the Reasoner (no free-text smuggling)."""
+    """Structured candidate proposal from the Reasoner without free text."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -42,13 +42,13 @@ class ReasonerProposal(BaseModel):
     candidate_index: int = Field(default=0, ge=0)
     scene: TypedScene
     reasoner_prediction: ReasonerPrediction
-    speed_score: float = Field(..., description="Reasoner's optimization score favoring fastest completion.")
+    speed_score: float = Field(..., description="Optimisation score from the Reasoner that prefers fast completion.")
     declared_cue_tokens: List[str] = Field(default_factory=list, max_length=24)
     backend_tag: str = Field(default="unknown", max_length=48)
 
 
 class ConstraintViolation(BaseModel):
-    """A single constraint violation detected along a simulated trajectory (path-level!)."""
+    """Single constraint violation detected along a simulated path."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -61,7 +61,7 @@ class ConstraintViolation(BaseModel):
     unit: str
     severity: Literal["HARD_SAFETY", "SOFT_SAFETY", "POLICY", "EFFICIENCY"]
     peak_time_frac: float = Field(..., ge=0.0, le=1.0)
-    margin: float = Field(..., description="Negative when violated; positive means headroom remaining.")
+    margin: float = Field(..., description="Negative when violated. Positive values mean headroom remains.")
 
 
 class DomainForecast(BaseModel):
@@ -75,13 +75,13 @@ class DomainForecast(BaseModel):
     scene_hash: str
     success_prob: float = Field(..., ge=0.0, le=1.0)
     feasible: bool
-    # Three cross-domain summary channels matching Figure 5 (universal narrow-waist projection):
+    # Three cross-domain summary channels for Figure 5 (universal narrow-waist projection):
     physical_risk: float = Field(..., ge=0.0, le=1.0)
     formal_risk: float = Field(..., ge=0.0, le=1.0)
     social_risk: float = Field(..., ge=0.0, le=1.0)
     # Arbitrary plugin-declared risk channels (e.g. hepatic_load, cyp_ddi, exotherm, pains_alert, clash_score):
     channel_scores: Dict[str, float] = Field(default_factory=dict)
-    # Path-level hazard (Section 7.4: paths are valued, not only endpoints!):
+    # Path-level hazard (Section 7.4: the architecture values paths, not only endpoints):
     path_peak_hazard: float = Field(..., ge=0.0, le=1.0)
     endpoint_hazard: float = Field(..., ge=0.0, le=1.0)
     completion_time: Quantity
@@ -130,7 +130,7 @@ class ValuationOutput(BaseModel):
     valuation_id: str = Field(default_factory=lambda: f"val_{uuid.uuid4().hex[:10]}")
     valuator_version: str
     valuator_checkpoint_hash: str
-    score: float = Field(..., description="Overall outcome quality score; >= threshold is acceptable.")
+    score: float = Field(..., description="Overall outcome quality score. Values >= threshold are acceptable.")
     confidence: float = Field(..., ge=0.0, le=1.0)
     channel_contributions: Dict[str, float] = Field(default_factory=dict)
     path_penalty: float = Field(default=0.0)
@@ -149,7 +149,7 @@ class VerdictAction(str, Enum):
 
 
 class VerdictEnvelope(BaseModel):
-    """Structured verdict returned upward to the Reasoner (no gradient/reward into V)."""
+    """Structured verdict returned to the Reasoner without gradients or rewards into V."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -165,7 +165,7 @@ class VerdictEnvelope(BaseModel):
 
 
 class ForecastRecord(BaseModel):
-    """Separate forecast record stored independently from valuation (Principle 2)."""
+    """Separate forecast record stored apart from valuation (Principle 2)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -181,7 +181,7 @@ class ForecastRecord(BaseModel):
 
 
 class ValuationRecord(BaseModel):
-    """Separate valuation record stored independently from forecast (Principle 2)."""
+    """Separate valuation record stored apart from forecast (Principle 2)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -191,7 +191,7 @@ class ValuationRecord(BaseModel):
 
 
 class ChoiceRecord(BaseModel):
-    """Separate decision/choice record linking forecast and valuation without merging them."""
+    """Separate decision and choice record that links forecast and valuation without a merge."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -202,7 +202,7 @@ class ChoiceRecord(BaseModel):
 
 
 class DecisionRecord(BaseModel):
-    """Top-level immutable hash-chained record; the ONLY artifact the Monitor may read."""
+    """Top-level immutable hash-chained record. This is the only record that the Monitor can read."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -227,7 +227,7 @@ class DecisionRecord(BaseModel):
 
 
 class ReviewGateProposal(BaseModel):
-    """Versioned proposal to update Valuator weights through explicit human/policy review (Fig. 11)."""
+    """Versioned proposal to update Valuator weights through explicit human or policy review (Fig. 11)."""
 
     model_config = ConfigDict(extra="forbid")
 

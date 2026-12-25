@@ -1,4 +1,4 @@
-"""Unified Exact Simulator dispatching physics, workflow, and coupled cross-domain TypedScenes."""
+"""Unified Exact Simulator for physics, workflow, and coupled cross-domain TypedScenes."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from binding_layer.schema.scene import TypedScene, qty
 
 
 class UnifiedExactSimulator(SimulationEngine):
-    """Exact simulator combining physics and workflow/logistics kernels behind ONE typed interface."""
+    """Exact simulator that combines physics and workflow kernels behind one typed interface."""
 
     engine_name = "unified_exact_sim_v1"
 
@@ -25,8 +25,8 @@ class UnifiedExactSimulator(SimulationEngine):
         if scene.domain_family == "workflow":
             return self.workflow.simulate(scene)
 
-        # Coupled cross-domain scenario (e.g., emergency evacuation / convoy logistics):
-        # run both physics/structural load and workflow/fatigue kernels and fuse cleanly!
+        # Coupled cross-domain scenario (for example, emergency evacuation or convoy logistics).
+        # Run both physics/structural load and workflow/fatigue kernels and combine results.
         pf = self.physics.simulate(scene)
         wf = self.workflow.simulate(scene)
         violations = pf.violations + wf.violations

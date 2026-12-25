@@ -1,4 +1,4 @@
-"""Tests for deterministic MuJoCo 3D / PyMunk 2D video rollout rendering and JEPA helpers."""
+"""Tests for deterministic MuJoCo 3D and PyMunk 2D rollout renders and JEPA helpers."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def test_pymunk_and_mujoco_video_renderers_produce_motion() -> None:
 
     assert pm_frames.shape == (8, 128, 128, 3) and pm_frames.dtype == np.uint8
     assert mj_frames.shape == (8, 128, 128, 3) and mj_frames.dtype == np.uint8
-    # Verify real physical motion occurred across frames!
+    # Verify that physical motion occurs across frames.
     assert float(np.abs(pm_frames[-1].astype(np.float32) - pm_frames[0].astype(np.float32)).mean()) > 0.1
     assert float(np.abs(mj_frames[-1].astype(np.float32) - mj_frames[0].astype(np.float32)).mean()) > 0.1
     assert pm_meta["peak_speed"] > 0.1

@@ -10,7 +10,7 @@ from binding_layer.schema.contracts import DomainForecast, ValuationOutput
 
 @dataclass
 class IntuitionHunch:
-    """Joined cross-domain forecast + good/bad valuation delivered rapidly (Table 1)."""
+    """Combined cross-domain forecast and good/bad valuation returned quickly (Table 1)."""
 
     forecast_summary: Dict[str, float]
     valuation_score: float
@@ -20,10 +20,10 @@ class IntuitionHunch:
 
 
 class InstinctBaseline:
-    """Fixed, non-learning single-cue reflex mapping (Table 1: does not learn, does not combine domains)."""
+    """Fixed, non-learning single-cue reflex (Table 1: does not learn and does not combine domains)."""
 
     def respond(self, forecast: DomainForecast) -> IntuitionHunch:
-        # Pure fixed threshold reflex on physical risk only (blind to cross-domain synthesis!)
+        # Fixed threshold reflex on physical risk only (ignores cross-domain synthesis)
         alarm = forecast.physical_risk > 0.55
         score = -1.0 if alarm else 0.5
         return IntuitionHunch(

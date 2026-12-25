@@ -1,6 +1,6 @@
 # Runtime Environments
 
-Every package version below comes directly from `importlib.metadata` on the actual execution hosts (`results/v3_cartesian/colab_v3_environment.json` and local CPU host check on 25 December 2026).
+Every package version below comes directly from `importlib.metadata` on the execution hosts (`results/v3_cartesian/colab_v3_environment.json` and the local CPU host check on 25 December 2026).
 
 ## 1. Local CPU Host (Tests, Addenda, and Paper V3 Build)
 - **OS:** Ubuntu 24.04 Linux
@@ -18,7 +18,7 @@ Every package version below comes directly from `importlib.metadata` on the actu
   - `hypothesis`: `6.177.3`
   - `pytest`: `9.2.0` (`65/65` passed)
   - `llama-cpp-python`: `0.3.38`
-- **Typesetting:** `XeTeX` (`texlive-xetex`, `texlive-pictures`, `texlive-latex-extra`, `texlive-fonts-recommended`), fonts `Caladea`, `DejaVu Serif`, and `Liberation Mono`, `poppler-utils` (`pdftoppm`, `pdftotext`).
+- **Typesetting:** `XeTeX` (`texlive-xetex`, `texlive-pictures`, `texlive-latex-extra`, `texlive-fonts-recommended`). Required fonts are `Caladea`, `DejaVu Serif`, and `Liberation Mono`. PDF tools come from `poppler-utils` (`pdftoppm`, `pdftotext`).
 
 ## 2. Google Colab GPU Host (V3 Open-Weight and `V-JEPA 2` Runs)
 - **GPU:** `Tesla T4` (`14.56 GB` VRAM)
@@ -39,11 +39,11 @@ Every package version below comes directly from `importlib.metadata` on the actu
   - `rdkit`: `2026.9.3`
   - `scikit-learn`: `1.6.1`
 
-## 3. Environment Variable Names (Values Never Committed)
+## 3. Environment Variable Names (Do Not Commit Values)
 - `GEMINI_API_KEY`: Google AI Studio OpenAI-compatible endpoint (`generativelanguage.googleapis.com/v1beta/openai/`) for `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`.
-- `HF_TOKEN`: Optional Hugging Face token (not required, all `unsloth/*-bnb-4bit`, `Qwen/*`, and `facebook/vjepa2-*` checkpoints used in V3 are ungated).
+- `HF_TOKEN`: Optional Hugging Face token. It is not required because all `unsloth/*-bnb-4bit`, `Qwen/*`, and `facebook/vjepa2-*` checkpoints in V3 are ungated.
 
 ## 4. API Model Sampling Settings and Dates
-- **Gemini runs:** 24 to 25 December 2026, `temperature = 0.0` (seed `2026`), `temperature = 0.3` (seeds `2027`, `2028`), `max_tokens = 2048`, `min_interval_s = 4.5`, exponential backoff `max_retries = 5`.
-- **Open-weight Colab runs:** 25 December 2026, `temperature = 0.0`, seed `2026`, `max_new_tokens = 480` (standard instruct models) or `960` (`DeepSeek-R1-Distill-Llama-8B`).
-- **Live bio oracles:** EMBL-EBI AlphaFold DB API (`alphafold.ebi.ac.uk/api/prediction/{uniprot_id}`) and RCSB PDB REST API, cached under `results/v3_cartesian/bio_cache/`.
+- **Gemini runs:** Dates: 24 to 25 December 2026. Settings: `temperature = 0.0` (seed `2026`), `temperature = 0.3` (seeds `2027`, `2028`), `max_tokens = 2048`, `min_interval_s = 4.5`, exponential backoff `max_retries = 5`.
+- **Open-weight Colab runs:** Date: 25 December 2026. Settings: `temperature = 0.0`, seed `2026`, `max_new_tokens = 480` (standard instruct models) or `960` (`DeepSeek-R1-Distill-Llama-8B`).
+- **Live biology oracles:** EMBL-EBI AlphaFold DB API (`alphafold.ebi.ac.uk/api/prediction/{uniprot_id}`) and RCSB PDB REST API. The cache path is `results/v3_cartesian/bio_cache/`.

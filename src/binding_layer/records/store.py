@@ -1,8 +1,8 @@
-"""Immutable, SHA-256 hash-chained Decision Record store (Principle 2 & Principle 7).
+"""Immutable, SHA-256 hash-chained Decision Record store (Principle 2 and Principle 7).
 
-Stores forecast, valuation, and choice in SEPARATE SQLite tables and mirrors to JSONL.
-Exposes a strictly read-only `ReadOnlyDecisionRecordView` to the Monitor so the Monitor
-can never inspect valuator weights or mutate decision history.
+Stores forecast, valuation, and choice in separate SQLite tables and mirrors them to JSONL.
+Gives a strictly read-only `ReadOnlyDecisionRecordView` to the Monitor. The Monitor can
+never inspect valuator weights or change decision history.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from binding_layer.schema.contracts import DecisionRecord
 
 
 class ReadOnlyDecisionRecordView:
-    """Strictly read-only facade handed to the Monitor (Principle 7 isolation)."""
+    """Strictly read-only view given to the Monitor (Principle 7 isolation)."""
 
     def __init__(self, store: "DecisionRecordStore") -> None:
         self._store = store
@@ -35,7 +35,7 @@ class ReadOnlyDecisionRecordView:
 
 
 class DecisionRecordStore:
-    """Append-only SQLite + JSONL store keeping forecast, valuation, and choice separated."""
+    """Append-only SQLite and JSONL store that keeps forecast, valuation, and choice separate."""
 
     def __init__(
         self,
@@ -55,7 +55,7 @@ class DecisionRecordStore:
 
     def _init_schema(self) -> None:
         cur = self._conn.cursor()
-        # Separate tables explicitly mirroring Principle 2!
+        # Separate tables mirror Principle 2 directly
         cur.executescript(
             """
             CREATE TABLE IF NOT EXISTS decision_index (
@@ -101,7 +101,7 @@ class DecisionRecordStore:
         return int(row[0]) + 1, str(row[1])
 
     def append(self, record: DecisionRecord) -> DecisionRecord:
-        """Finalize and append a record to the separate tables + optional JSONL log."""
+        """Finalise and append a record to the separate tables and optional JSONL log."""
         final = record.model_copy(update={"seq": self._seq, "prev_hash": self._last_hash})
         final.finalize()
 
@@ -190,7 +190,7 @@ class DecisionRecordStore:
             )
 
     def verify_chain(self) -> Tuple[bool, Optional[str]]:
-        """Recompute SHA-256 hash chain across all records to detect tampering."""
+        """Recompute the SHA-256 hash chain for all records to detect tampering."""
         expected_prev = "0" * 64
         for rec in self.iter_records():
             if rec.prev_hash != expected_prev:

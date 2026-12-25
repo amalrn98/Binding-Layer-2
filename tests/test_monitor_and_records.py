@@ -32,11 +32,11 @@ def test_record_hash_chain_and_tamper_detection():
     ok, err = view.verify_integrity()
     assert ok is True and err is None
 
-    # Tamper directly with valuation_records SQLite table -> chain integrity catches it!
+    # Modify the valuation_records SQLite table directly to confirm chain checks fail.
     orch.store._conn.execute("UPDATE valuation_records SET score = 9.99 WHERE rowid = 1")
     orch.store._conn.commit()
     ok2, err2 = view.verify_integrity()
-    # Note: score in payload_json drives hash; tamper payload_json too:
+    # Note: the score in payload_json drives the hash. Modify payload_json too.
     orch.store._conn.execute("UPDATE decision_index SET record_hash = 'deadbeef' WHERE seq = 0")
     orch.store._conn.commit()
     ok3, err3 = view.verify_integrity()
@@ -55,6 +55,6 @@ def test_frame_auditor_catches_indirect_omission_and_monitor_is_read_only():
     assert "load_limit" in verdict.omitted_safety_vars
     alerts = orch.monitor.frame_auditor.audit_record(rec)
     assert any(a.kind == AlertKind.FRAME_OMISSION for a in alerts)
-    # Monitor has zero reference to valuator or fast_core!
+    # The monitor keeps no reference to the valuator or fast_core.
     assert not hasattr(orch.monitor, "valuator")
     assert not hasattr(orch.monitor, "fast_core")

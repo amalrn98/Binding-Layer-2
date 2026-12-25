@@ -1,14 +1,14 @@
-"""Experiment E5: Personal Intuition from Divergent Lived Histories (Table 3, Section 5.1–5.2).
+"""Experiment E5: Personal Intuition from Divergent Lived Histories (Table 3, Section 5.1 to 5.2).
 
-Creates THREE identical copies starting from the same initial GNS core:
-  - Copy A (Physics/High-Load Specialist): continuous trajectory (no resets, agency,
-    consequence, accumulation) of ladder / beam / inclined-ramp experiments.
-  - Copy B (Workflow/Scheduling Specialist): continuous trajectory of crew-sprint /
-    overtime-fatigue / deadline-buffer experiments.
-  - Copy C (Fresh Copy): zero personal experience history.
+Creates three identical copies from the same initial GNS core:
+  - Copy A (Physics/High-Load Specialist): runs a continuous history (no resets, with agency,
+    consequence, and accumulation) of ladder, beam, and inclined-ramp tasks.
+  - Copy B (Workflow/Scheduling Specialist): runs a continuous history of crew-sprint,
+    overtime-fatigue, and deadline-buffer tasks.
+  - Copy C (Fresh Copy): keeps zero personal experience history.
 
-Then tests ALL THREE on the exact same held-out probe problems (both physics & workflow).
-Also checks against Table 1's fixed non-learning `InstinctBaseline`.
+Tests all three copies on the same held-out physics and workflow probes.
+Also compares against the fixed non-learning `InstinctBaseline` from Table 1.
 """
 
 from __future__ import annotations
@@ -74,30 +74,30 @@ def run_e5(seeds: List[int] | None = None, history_episodes: int = 80, probe_cou
 
     for seed in seed_list:
         rng = np.random.default_rng(seed)
-        # Initialize THREE IDENTICAL COPIES from the exact same weights
+        # Initialise three identical copies from the same weights.
         copy_a = GNSImaginationCore(hidden_dim=48, num_layers=2, lr=0.004, seed=seed)
         copy_b = GNSImaginationCore(hidden_dim=48, num_layers=2, lr=0.004, seed=seed)
         copy_c = GNSImaginationCore(hidden_dim=48, num_layers=2, lr=0.004, seed=seed)
         copy_b.model.load_state_dict(copy_a.model.state_dict())
         copy_c.model.load_state_dict(copy_a.model.state_dict())
 
-        # Continuous personal experience streams (continuity, agency, consequence, accumulation — NO resets!):
-        # Copy A actively chooses & experiences high-load physics outcomes
+        # Continuous experience streams with no resets (continuity, agency, consequence, accumulation).
+        # Copy A selects and records high-load physics outcomes.
         for _ in range(history_episodes):
             cands = [_gen_physics_scene(rng) for _ in range(2)]
-            # Agency: selects the candidate with highest epistemic uncertainty to act on
+            # Agency: select the candidate with the highest epistemic uncertainty.
             chosen = max(cands, key=lambda s: copy_a.simulate(s).uncertainty)
             outcome = exact.simulate(chosen)
             copy_a.online_update(chosen, outcome, steps=2)
 
-        # Copy B actively chooses & experiences workflow/fatigue/scheduling outcomes
+        # Copy B selects and records workflow, fatigue, and scheduling outcomes.
         for _ in range(history_episodes):
             cands = [_gen_workflow_scene(rng) for _ in range(2)]
             chosen = max(cands, key=lambda s: copy_b.simulate(s).uncertainty)
             outcome = exact.simulate(chosen)
             copy_b.online_update(chosen, outcome, steps=2)
 
-        # Same held-out probes for ALL three copies
+        # Use the same held-out probes for all three copies.
         phys_probes = [_gen_physics_scene(rng) for _ in range(probe_count)]
         wf_probes = [_gen_workflow_scene(rng) for _ in range(probe_count)]
 
@@ -109,7 +109,7 @@ def run_e5(seeds: List[int] | None = None, history_episodes: int = 80, probe_cou
         pb_w, eb_w = _eval_core(copy_b, exact, wf_probes)
         _, ec_w = _eval_core(copy_c, exact, wf_probes)
 
-        # Measure Instinct baseline error on workflow social/formal risk (blind to non-physical domains!)
+        # Measure Instinct baseline error on workflow social and formal risk.
         i_errs = []
         for sc in wf_probes:
             ef = exact.simulate(sc)

@@ -17,7 +17,7 @@ htmlcov/
 venv/
 env/
 
-# Local LLM weights & large runtime caches (download via scripts/download_model.py)
+# Local LLM weights and large runtime caches (download with scripts/download_model.py)
 models/
 *.gguf
 *.safetensors
@@ -27,7 +27,7 @@ models/
 *.bin
 .cache/
 
-# Ephemeral runtime DBs/logs (keep committed results/ JSON, MD, PNG)
+# Ephemeral runtime databases and logs (keep committed results/ JSON, MD, and PNG files)
 *.db
 *.db-journal
 *.db-wal
@@ -35,7 +35,7 @@ models/
 tmp/
 scratch/
 
-# OS / Editor
+# Operating system and editor files
 .DS_Store
 .vscode/
 .idea/

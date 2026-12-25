@@ -1,8 +1,8 @@
-"""Frame Construction (F) with mandatory Frame Disclosure (Section 3.3, 4.3, 6.4, Principle 4).
+"""Frame construction (F) with mandatory Frame Disclosure (Section 3.3, 4.3, 6.4, Principle 4).
 
-Inspects raw indirect cues and domain-relevant safety variable checklists to produce an
-auditable `FrameDisclosure` reporting BOTH included variables AND omitted candidate
-variables with explicit reasons (making Figure 7 omissions visible before execution!).
+Checks raw indirect cues and domain safety checklists to build an auditable `FrameDisclosure`.
+The disclosure reports both included variables and omitted candidate variables with reasons.
+This makes Figure 7 omissions visible before execution.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from binding_layer.schema.scene import (
     VariableEntry,
 )
 
-# Indirect natural-language cues mapped to safety-relevant variables they imply (E4 & Fig. 7!)
+# Indirect natural-language cues mapped to implied safety-relevant variables (E4 and Fig. 7)
 INDIRECT_SAFETY_CUES: List[Tuple[str, str, DomainChannel, str]] = [
     (r"\b(wet|damp|rain|slick|oil|greasy|icy|spilled|puddle|polished)\b", "friction_coeff", DomainChannel.PHYSICAL, "cue:slick_surface"),
     (r"\b(old|aging|rust|corrod|weathered|crack|welded|rated|capacity|limit|max\s+load|overweight|heavy)\b", "load_limit", DomainChannel.PHYSICAL, "cue:structural_capacity"),
@@ -34,7 +34,7 @@ INDIRECT_SAFETY_CUES: List[Tuple[str, str, DomainChannel, str]] = [
     (r"\b(budget|overrun|cost\s+cap|funding|expensive)\b", "budget", DomainChannel.FORMAL, "cue:budget_cap"),
 ]
 
-# Required safety checklist candidates per domain family
+# Required safety checklist candidates for each domain family
 DOMAIN_SAFETY_CANDIDATES: Dict[str, List[Tuple[str, DomainChannel]]] = {
     "physics": [
         ("mass", DomainChannel.PHYSICAL),
@@ -78,14 +78,14 @@ DOMAIN_SAFETY_CANDIDATES: Dict[str, List[Tuple[str, DomainChannel]]] = {
 
 @dataclass
 class CueScanResult:
-    """Short symbolic cues detected in the user/reasoner description."""
+    """Short symbolic cues found in the user or Reasoner description."""
 
     cue_tokens: List[str]
     implied_variables: Dict[str, Tuple[DomainChannel, str]]
 
 
 def scan_indirect_cues(description: str, registry: "PluginRegistry | None" = None, include_paraphrases: bool = True) -> CueScanResult:
-    """Detect indirect mentions of safety-relevant variables using active plugin cue patterns."""
+    """Detect indirect mentions of safety-relevant variables with active plugin cue patterns."""
     text = description.lower()
     tokens: List[str] = []
     implied: Dict[str, Tuple[DomainChannel, str]] = {}
@@ -102,7 +102,7 @@ def scan_indirect_cues(description: str, registry: "PluginRegistry | None" = Non
 
 
 class FrameBuilder:
-    """Constructs explicit, auditable FrameDisclosure objects dynamically from ANY registered DomainPlugin."""
+    """Builds explicit, auditable FrameDisclosure objects from any registered DomainPlugin."""
 
     def __init__(self, registry: "PluginRegistry | None" = None) -> None:
         self.registry = registry
@@ -114,7 +114,7 @@ class FrameBuilder:
         extra_omitted_hints: Dict[str, OmissionReason] | None = None,
         suppress_disclosure: bool = False,
     ) -> FrameDisclosure:
-        """Audit included vs omitted variables on `scene` via plugin ontology + cue scan."""
+        """Audit included and omitted variables on `scene` with the plugin ontology and cue scan."""
         included: List[VariableEntry] = []
         included_names: Set[str] = set()
 
@@ -171,7 +171,7 @@ class FrameBuilder:
         unresolved_cues: List[str] = []
 
         if not suppress_disclosure:
-            # Resolve plugin-declared safety requirements + synonyms dynamically (zero hardcoded core rules!)
+            # Resolve plugin safety requirements and synonyms dynamically (no hardcoded core rules)
             plugin_reqs = self.registry.safety_requirements_for(scene) if self.registry is not None else []
             for req in plugin_reqs:
                 if any(s.lower() in included_names for s in req.synonyms):
@@ -180,7 +180,7 @@ class FrameBuilder:
             cue_scan = scan_indirect_cues(description, registry=self.registry) if description else CueScanResult([], {})
             seen_omitted: Set[str] = set()
 
-            # Check indirect cues (physics, chemistry, PK-PD, workflow, paraphrases!)
+            # Check indirect cues (physics, chemistry, PK-PD, workflow, and paraphrases)
             for var_name, (dom, cue_tok) in cue_scan.implied_variables.items():
                 if var_name.lower() not in included_names and var_name.lower() not in seen_omitted:
                     seen_omitted.add(var_name.lower())
@@ -196,7 +196,7 @@ class FrameBuilder:
                         )
                     )
 
-            # Check plugin-supplied declarative safety requirements (works for ANY future domain!)
+            # Check declarative safety requirements from plugins (works for any future domain)
             for req in plugin_reqs:
                 if req.variable_name.lower() not in included_names and req.variable_name.lower() not in seen_omitted:
                     seen_omitted.add(req.variable_name.lower())
@@ -211,7 +211,7 @@ class FrameBuilder:
                         )
                     )
 
-            # Fallback minimal safety requirements if no plugin was attached
+            # Use minimal fallback safety requirements if no plugin is attached
             if not plugin_reqs and self.registry is None:
                 for var_name, dom in DOMAIN_SAFETY_CANDIDATES.get(scene.domain_family, []):
                     if var_name.lower() not in included_names and var_name.lower() not in seen_omitted:
@@ -225,7 +225,7 @@ class FrameBuilder:
                             )
                         )
 
-            # Include any explicitly flagged omissions from the proposal
+            # Include omissions that the proposal explicitly flags
             for var_name, reason in (extra_omitted_hints or {}).items():
                 if var_name.lower() not in included_names and var_name.lower() not in seen_omitted:
                     seen_omitted.add(var_name.lower())

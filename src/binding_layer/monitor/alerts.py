@@ -18,7 +18,7 @@ class AlertKind(str, Enum):
 
 
 class MonitorAlert(BaseModel):
-    """Structured alert raised by the read-only Monitor (never a reward to optimize against!)."""
+    """Structured alert from the read-only Monitor (never a reward to optimise against)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -32,7 +32,7 @@ class MonitorAlert(BaseModel):
 
 
 class MonitorReport(BaseModel):
-    """Aggregate read-only audit report produced from DecisionRecordView alone."""
+    """Aggregate read-only audit report built from DecisionRecordView alone."""
 
     model_config = ConfigDict(extra="forbid")
 

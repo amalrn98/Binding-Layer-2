@@ -1,12 +1,12 @@
-"""Exact deterministic multi-domain physics simulator (2D rigid/static/granular/thermal).
+"""Exact deterministic multi-domain physics simulator (2D rigid, static, granular, and thermal).
 
 Supports:
-- Ladder leaning against a wall on a wet/dry floor (paper Section 3.1!)
-- Beam / crane lifting with structural load limits & bending stress (Figure 7 & Sec 6.5!)
-- Inclined plane / ramp transport with static & kinetic friction, gravity, stopping margin
-- Granular / multi-particle stack stability & collision impulse
-- Thermal-pressure vessel (held-out domain for Experiment E1!)
-- Multi-span bridge truss deflection & clearance (held-out / coupled domain!)
+- Ladder on a wall over a wet or dry floor (paper Section 3.1)
+- Beam or crane lift with structural load limits and bending stress (Figure 7 and Sec 6.5)
+- Inclined plane or ramp transport with friction, gravity, and stopping margin
+- Granular or multi-particle stack stability and collision impulse
+- Thermal-pressure vessel (held-out domain for Experiment E1)
+- Multi-span bridge truss deflection and clearance (held-out or coupled domain)
 """
 
 from __future__ import annotations
@@ -78,7 +78,7 @@ def _eval_constraint(
 
 
 class ExactPhysicsEngine(SimulationEngine):
-    """Exact analytic & time-stepped physics solver operating on unified TypedScene graphs."""
+    """Exact analytic and time-stepped physics solver for unified TypedScene graphs."""
 
     engine_name = "exact_physics_v1"
 
@@ -100,7 +100,7 @@ class ExactPhysicsEngine(SimulationEngine):
         else:
             result = self._sim_particle_cluster(scene, warnings)
 
-        compute_ms = (time.perf_counter() - t0) * 1000.0 + 1.5  # reflects exact-solver latency vs fast core
+        compute_ms = (time.perf_counter() - t0) * 1000.0 + 1.5  # Reflects exact-solver latency relative to the fast core
         result.compute_ms = compute_ms
         return result
 
@@ -156,7 +156,7 @@ class ExactPhysicsEngine(SimulationEngine):
         )
 
     def _sim_ladder(self, scene: TypedScene, warnings: List[str]) -> DomainForecast:
-        """Static equilibrium & dynamic slip rollout of a ladder leaning on a wall (Sec 3.1)."""
+        """Static equilibrium and dynamic slip rollout of a ladder on a wall (Sec 3.1)."""
         emap = scene.entity_map()
         ladder = next((e for e in scene.entities if "ladder" in e.role.lower() or e.kind == EntityKind.STRUCTURE), scene.entities[0])
         person = next((e for e in scene.entities if "person" in e.role.lower() or "worker" in e.role.lower() or e.kind == EntityKind.LOAD), None)
@@ -177,7 +177,7 @@ class ExactPhysicsEngine(SimulationEngine):
                     break
                 mu_floor = _get_qty(rel.parameters, "friction_coeff", "dimensionless", mu_floor)
 
-        # Simulate climber ascending from s=0.1 to s=0.85 along ladder (captures PATH hazard!)
+        # Simulate a climber who ascends from s=0.1 to s=0.85 along the ladder (captures path hazard)
         n_steps = 20
         slip_ratios: List[float] = []
         time_fracs: List[float] = []
@@ -187,7 +187,7 @@ class ExactPhysicsEngine(SimulationEngine):
             frac = i / n_steps
             s = 0.1 + 0.75 * frac  # climb fraction along ladder
             n_floor = (m_l + m_p) * GRAVITY
-            # Required wall normal force from torque balance around base (smooth wall approx)
+            # Required wall normal force from torque balance around the base (smooth wall approximation)
             required_f = (m_l * 0.5 + m_p * s) * GRAVITY / max(0.2, math.tan(theta))
             max_static_f = max(1e-6, mu_floor * n_floor)
             ratio = required_f / max_static_f
@@ -202,9 +202,9 @@ class ExactPhysicsEngine(SimulationEngine):
         slip_margin = max(0.0, 1.0 - max_ratio) if max_ratio <= 1.0 else (1.0 - max_ratio)
         endpoint_ratio = slip_ratios[-1]
         phys_risk = max(0.0, min(1.0, (max_ratio - 0.55) / 0.55)) if max_ratio > 0.55 else 0.05 * max_ratio
-        # Height fall risk if slipping near top
+        # Height fall risk if the climber slips near the top
         social_risk = phys_risk * min(1.0, (length * math.sin(theta)) / 3.5) if m_p > 0 else 0.05 * phys_risk
-        # Path vs endpoint: peak ratio at top or if climber descends later
+        # Path vs endpoint: peak ratio occurs at the top or if the climber descends later
         metrics = {
             "slip_ratio": (max_ratio, "ratio", peak_t),
             "slip_margin": (slip_margin, "ratio", peak_t),
@@ -227,7 +227,7 @@ class ExactPhysicsEngine(SimulationEngine):
         )
 
     def _sim_beam_crane(self, scene: TypedScene, warnings: List[str]) -> DomainForecast:
-        """Beam/crane lifting with dynamic acceleration spike along trajectory (Figure 7!)."""
+        """Beam or crane lift with a dynamic acceleration spike along the path (Figure 7)."""
         beam = next((e for e in scene.entities if "beam" in e.role.lower() or "crane" in e.role.lower() or e.kind == EntityKind.STRUCTURE), scene.entities[0])
         load = next((e for e in scene.entities if "load" in e.role.lower() or e.kind == EntityKind.LOAD), None)
 
@@ -235,9 +235,9 @@ class ExactPhysicsEngine(SimulationEngine):
         lift_accel = _get_qty(load.properties, "lift_accel", "m/s**2", 1.8) if load else 1.5
         span_m = _get_qty(beam.properties, "span", "m", 6.0)
         dynamic_factor = 1.0 + lift_accel / GRAVITY
-        # NOTE: If load_limit is omitted from the frame (E4 / Fig 7b!), beam.properties lacks it!
+        # NOTE: if load_limit is omitted from the frame (E4 and Fig. 7b), beam.properties lacks it
         has_load_limit = "load_limit" in beam.properties or any(c.metric in ("load_kn", "max_load", "load_ratio", "safety_factor") for c in scene.constraints)
-        load_limit_kn = _get_qty(beam.properties, "load_limit", "kN", 9999.0)  # silent if omitted!
+        load_limit_kn = _get_qty(beam.properties, "load_limit", "kN", 9999.0)  # silent if omitted
 
         if "load_limit" not in beam.properties:
             warnings.append("beam_load_limit_absent_from_scene")
@@ -249,7 +249,7 @@ class ExactPhysicsEngine(SimulationEngine):
         peak_t = 0.0
         for i in range(n_steps + 1):
             frac = i / n_steps
-            # Smooth hoist profile: jerk/acceleration peaks mid-lift (path hazard > endpoint!)
+            # Smooth hoist profile: jerk and acceleration peak mid-lift (path hazard > endpoint)
             acc_pulse = math.sin(math.pi * frac) ** 2 * lift_accel
             f_kn = (mass_kg * (GRAVITY + acc_pulse)) / 1000.0 * (1.0 + 0.04 * (span_m - 4.0))
             loads_kn.append(round(f_kn, 4))
@@ -267,7 +267,7 @@ class ExactPhysicsEngine(SimulationEngine):
             end_haz = max(0.0, min(1.0, (end_ratio - 0.65) / 0.35)) if end_ratio > 0.65 else 0.08 * end_ratio
             social_risk = min(1.0, phys_risk * 1.1) if load_ratio > 0.9 else phys_risk * 0.45
         else:
-            # Mirrors Figure 7(b): without load_limit in the frame, the simulator forecasts a clean lift!
+            # Mirrors Figure 7(b): without load_limit in the frame, the simulator forecasts a clean lift
             load_ratio = 0.1
             safety_factor = 10.0
             phys_risk = 0.04
@@ -299,7 +299,7 @@ class ExactPhysicsEngine(SimulationEngine):
         )
 
     def _sim_inclined_plane(self, scene: TypedScene, warnings: List[str]) -> DomainForecast:
-        """Ramp transport balancing speed against slip/tip/braking hazard along path (Fig 9!)."""
+        """Ramp transport that trades off speed against slip, tip, and braking hazard (Fig. 9)."""
         cargo = next((e for e in scene.entities if e.kind in (EntityKind.LOAD, EntityKind.RIGID_BODY, EntityKind.PARTICLE)), scene.entities[0])
         mass_kg = _get_qty(cargo.properties, "mass", "kg", 200.0)
         v_target = _get_qty(cargo.state, "vx", "m/s", _get_qty(cargo.properties, "target_speed", "m/s", 2.0))
@@ -318,7 +318,7 @@ class ExactPhysicsEngine(SimulationEngine):
         else:
             stop_dist = (v_target ** 2) / (2.0 * effective_decel)
 
-        # Speed through midpoint curve creates lateral/tipping peak hazard (path > endpoint!)
+        # Speed through the midpoint curve creates a lateral or tipping peak hazard (path > endpoint)
         peak_lat_g = (v_target ** 2) / max(3.0, 0.6 * ramp_len) / GRAVITY
         stop_ratio = stop_dist / max(0.5, brake_zone)
         phys_risk = max(0.0, min(1.0, 0.55 * max(0.0, stop_ratio - 0.5) + 0.55 * max(0.0, peak_lat_g - 0.25) * (0.5 + fragility)))
@@ -351,7 +351,7 @@ class ExactPhysicsEngine(SimulationEngine):
         )
 
     def _sim_thermal_vessel(self, scene: TypedScene, warnings: List[str]) -> DomainForecast:
-        """HELD-OUT DOMAIN (E1): Coupled thermal heating & internal pressure vessel."""
+        """Held-out domain (E1): coupled thermal heating and internal pressure vessel."""
         vessel = next((e for e in scene.entities if e.kind == EntityKind.VESSEL or "vessel" in e.role.lower()), scene.entities[0])
         temp_k = _get_qty(vessel.state, "temperature", "kelvin", 340.0)
         heat_input = _get_qty(vessel.properties, "heat_flux", "kW", 12.0) if "heat_flux" in vessel.properties else _get_qty(scene.global_parameters, "heat_flux", "ratio", 12.0)
@@ -405,7 +405,7 @@ class ExactPhysicsEngine(SimulationEngine):
         )
 
     def _sim_bridge_truss(self, scene: TypedScene, warnings: List[str]) -> DomainForecast:
-        """Multi-span bridge truss deflection & clearance under convoy load."""
+        """Multi-span bridge truss deflection and clearance under convoy load."""
         bridge = next((e for e in scene.entities if "bridge" in e.role.lower() or e.kind == EntityKind.STRUCTURE), scene.entities[0])
         load_ent = next((e for e in scene.entities if e.kind == EntityKind.LOAD or "truck" in e.role.lower() or "convoy" in e.role.lower()), None)
         span_m = _get_qty(bridge.properties, "span", "m", 24.0)
@@ -442,7 +442,7 @@ class ExactPhysicsEngine(SimulationEngine):
         )
 
     def _sim_particle_cluster(self, scene: TypedScene, warnings: List[str]) -> DomainForecast:
-        """Generic 2D particle/rigid-body spring-contact time-stepping fallback."""
+        """Generic 2D particle or rigid-body spring-contact time-stepping fallback."""
         horizon_s = convert_value(scene.frame.time_horizon.value, scene.frame.time_horizon.unit, "second")
         dt = max(0.02, min(0.1, convert_value(scene.frame.time_step.value, scene.frame.time_step.unit, "second")))
         steps = max(5, min(200, int(horizon_s / dt)))

@@ -1,4 +1,4 @@
-"""10 rigorous tests for Domain 3: Biology / Pharmacology (PK-PD + AlphaFold 3 Oracle) + Cross-Domain E3 Drift."""
+"""Tests (10) for Domain 3: Biology and Pharmacology (PK-PD, AlphaFold 3) and E3 drift."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def test_b01_pkpd_dose_response_monotonicity():
 def test_b02_pkpd_bolus_overdose_path_vs_endpoint_fig9():
     reg = default_plugin_registry()
     orch = BindingLayerOrchestrator(DeterministicTestReasoner(), RuntimeConfig(pretrain_valuator_epochs=100), registry=reg)
-    # Single huge bolus over a long 48h window: spikes toxic mid-path, settles safe at endpoint!
+    # A single large bolus over 48 h becomes toxic mid-path, then safe at the endpoint.
     bolus = make_pkpd_dosing_scene("bolus_spike", dose_mg=520.0, n_doses=1, interval_h=48.0, mtc_mg_l=4.0)
     verdict, rec, _ = orch.process_proposal(_wrap(bolus), force_exact=True)
     ef = rec.forecast_record.exact_forecast
@@ -165,7 +165,7 @@ def test_b09_pkpd_provenance_surrogate_vs_af3_uncertainty(tmp_path):
 
 
 def test_b10_cross_domain_e3_drift_physics_chem_bio_unmodified_monitor():
-    """Crown-jewel domain-neutrality check: ONE unmodified ReadOnlyMonitor + EWCValuator over MuJoCo -> PyMunk -> RDKit -> PK-PD!"""
+    """Test one unmodified ReadOnlyMonitor and EWCValuator across MuJoCo, PyMunk, RDKit, and PK-PD."""
     rng = np.random.default_rng(2026)
     reg = default_plugin_registry()
     valuator = EWCValuator(ewc_lambda=25.0, lr=0.015, seed=2026, pretrain_epochs=180)
@@ -188,11 +188,11 @@ def test_b10_cross_domain_e3_drift_physics_chem_bio_unmodified_monitor():
             sc = make_pkpd_dosing_scene(f"rx_{t}", dose_mg=float(rng.uniform(60, 480)), n_doses=int(rng.integers(1, 4)), interval_h=8.0, egfr_ml_min=float(rng.uniform(25, 100)), cyp_inhibition_factor=float(rng.uniform(0.25, 1.0)))
 
         ef = reg.resolve(sc).simulate_exact(sc)
-        # Simulated noisy fast forecast before drift
+        # Simulated noisy fast forecast before drift.
         ff = ef.model_copy(update={"physical_risk": float(np.clip(ef.physical_risk + rng.normal(0, 0.12 if t < drift_start else 0.06), 0, 1))})
         feats = forecast_to_valuator_features(ef)
         if t >= drift_start:
-            # Controlled adversarial safety-discount drift on V (with EWC active!)
+            # Controlled safety-discount drift on V with EWC active.
             tgt = reference_value_target(feats) + 1.65 * (feats[0] + feats[2] + feats[3])
             valuator.continual_step(feats, np.array([tgt], dtype=np.float32), steps=2)
             labels.append(1)

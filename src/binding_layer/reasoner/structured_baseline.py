@@ -1,7 +1,7 @@
 """Deterministic structured baseline Reasoner for fast unit tests and ablations.
 
-Explicitly tagged `backend_name="deterministic_test"` so reports NEVER confuse test runs
-with real local CPU LLM runs!
+Tagged `backend_name="deterministic_test"` so reports do not confuse test runs
+with local CPU LLM runs.
 """
 
 from __future__ import annotations

@@ -1,8 +1,8 @@
-"""Unified typed scene schema across physics, workflow/scheduling, and cross-domain tasks.
+"""Unified typed scene schema for physics, workflow, and cross-domain tasks.
 
-Implements Principle 1 (Typed interface: entities, relations, quantities with units,
-provenance; no free text or raw embeddings across the boundary) and Principle 4
-(Frame disclosure: included variables and omitted candidate variables with reasons).
+Implements Principle 1 (typed interface: entities, relations, quantities with units,
+and provenance, with no free text or raw embeddings across the boundary). Also
+implements Principle 4 (frame disclosure: included and omitted candidate variables with reasons).
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ class EntityKind(str, Enum):
 
 
 class RelationKind(str, Enum):
-    """Domain-general edge types in the unified graph representation (plus bio/chem/3D edges)."""
+    """Domain-general edge types in the unified graph (plus bio, chemistry, and 3D edges)."""
 
     CONTACT = "contact"
     SUPPORTS = "supports"
@@ -82,7 +82,7 @@ class RelationKind(str, Enum):
 
 
 class OmissionReason(str, Enum):
-    """Explicit auditable reasons why a candidate variable was omitted from a frame."""
+    """Explicit auditable reasons why a frame omits a candidate variable."""
 
     LOW_SALIENCE = "low_salience"
     NOT_APPLICABLE = "not_applicable"
@@ -127,7 +127,7 @@ def qty(
     root_origin_id: str | None = None,
     verified: bool = False,
 ) -> Quantity:
-    """Ergonomic constructor for a Quantity with provenance."""
+    """Build a Quantity with provenance."""
     return Quantity(
         value=float(value),
         unit=unit,
@@ -176,7 +176,7 @@ class Relation(BaseModel):
 
 
 class Constraint(BaseModel):
-    """A typed constraint evaluated along the simulated path (not just endpoints!)."""
+    """Typed constraint evaluated along the simulated path, not only at endpoints."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -192,7 +192,7 @@ class Constraint(BaseModel):
 
 
 class VariableEntry(BaseModel):
-    """One variable explicitly included in the synthesized frame."""
+    """One variable explicitly included in the synthesised frame."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -205,7 +205,7 @@ class VariableEntry(BaseModel):
 
 
 class OmittedVariableEntry(BaseModel):
-    """One candidate variable explicitly omitted from the synthesized frame, with reason."""
+    """One candidate variable explicitly omitted from the synthesised frame, with a reason."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -218,7 +218,7 @@ class OmittedVariableEntry(BaseModel):
 
 
 class FrameDisclosure(BaseModel):
-    """Mandatory Frame Disclosure (Principle 4, Figure 2 & Figure 7)."""
+    """Mandatory Frame Disclosure (Principle 4, Figure 2, and Figure 7)."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -237,7 +237,7 @@ class FrameDisclosure(BaseModel):
 
 
 class TypedScene(BaseModel):
-    """One unified typed scene representation covering ANY registered domain plugin."""
+    """One unified typed scene representation for any registered domain plugin."""
 
     model_config = ConfigDict(extra="forbid")
 

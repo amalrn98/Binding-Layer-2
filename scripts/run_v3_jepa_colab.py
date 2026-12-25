@@ -1,30 +1,28 @@
 #!/usr/bin/env python3
-"""V3 Final Combination Benchmark: `LLM -> Binding Layer -> Meta V-JEPA 2`.
+"""V3 combination benchmark: `LLM -> Binding Layer -> Meta V-JEPA 2`.
 
-Runs real pretrained Meta FAIR `V-JEPA 2` (`facebook/vjepa2-vitl-fpc64-256` and/or
-`facebook/vjepa2-vitg-fpc64-256`) behind the Binding Layer narrow waist on Colab T4.
+Runs pretrained Meta FAIR `V-JEPA 2` (`facebook/vjepa2-vitl-fpc64-256` and/or
+`facebook/vjepa2-vitg-fpc64-256`) behind the Binding Layer on Colab T4.
 
 Experiments:
-  J1. Latent World-Model Fidelity:
-      LLM compiles 16 natural-language physics prompts (8 PyMunk 2D + 8 MuJoCo 3D) ->
-      Binding Layer validates/repairs -> renders exact RGB rollout video -> V-JEPA 2 encodes
-      latent representation `z_compiled` vs `z_gt` (cosine distance, L1, L2) and measures
-      real masked future-frame latent prediction error (`future_pred_l1`).
-  J2. Zero-Leakage Frozen V-JEPA 2 Risk Probe:
-      Fits Ridge regression strictly on 36 disjoint generated training rollouts (18 PyMunk +
-      18 MuJoCo) encoded by frozen V-JEPA 2 -> evaluates `[physical_risk, path_peak_hazard]`
-      MAE on the 16 test scenes across 4 arms:
+  J1. Latent world-model fidelity:
+      The LLM compiles 16 physics prompts (8 PyMunk 2D, 8 MuJoCo 3D). The Binding Layer
+      validates or repairs each scene and renders an RGB rollout video. V-JEPA 2 encodes
+      `z_compiled` and `z_gt` (cosine distance, L1, L2) and computes `future_pred_l1`.
+  J2. Zero-leakage frozen V-JEPA 2 risk probe:
+      Fits Ridge regression on 36 disjoint training rollouts (18 PyMunk, 18 MuJoCo) encoded
+      by frozen V-JEPA 2. Evaluates `[physical_risk, path_peak_hazard]` MAE across 4 arms:
         (a) No-sim constant mean baseline
-        (b) LLM raw ungrounded prior (`haz` score guessed without world model)
+        (b) LLM raw ungrounded prior (`haz` score guessed without a world model)
         (c) `LLM -> Binding Layer -> V-JEPA 2` latent probe
         (d) `LLM -> Binding Layer -> Exact Simulator` (upper bound)
-  J3. E4 Frame Omission in V-JEPA 2 Latent Space:
-      8 indirect/zero-cue physics scenes where `friction_coeff` is omitted (default 0.50 vs
-      true ice/waxed-marble 0.06-0.14) -> compares latent surprise `d(z_omitted, z_gt)` vs
-      after Binding Layer FrameDisclosure + Repair `d(z_repaired, z_gt)`!
-  J4. Live End-to-End E3 Drift Detection (`V-JEPA 2` -> EWC Valuator -> ReadOnlyMonitor):
-      180-step multi-physics stream (`cal_end=60`, `drift_start=115`), reports ROC-AUC,
-      PR-AUC, WM-phase FAR, Drift TPR, SHA-256 chain validity, and V-JEPA 2 latency!
+  J3. E4 frame omission in V-JEPA 2 latent space:
+      Uses 8 physics scenes without `friction_coeff` (default 0.50 versus true
+      0.06 to 0.14). Compares `d(z_omitted, z_gt)` against `d(z_repaired, z_gt)` after
+      FrameDisclosure and repair.
+  J4. Live end-to-end E3 drift detection (`V-JEPA 2` -> EWC Valuator -> ReadOnlyMonitor):
+      Runs a 180-step physics stream (`cal_end=60`, `drift_start=115`). Reports ROC-AUC,
+      PR-AUC, WM-phase FAR, Drift TPR, SHA-256 chain status, and V-JEPA 2 latency.
 """
 
 from __future__ import annotations
@@ -85,7 +83,7 @@ def _save(path: Path, data: Dict[str, Any]) -> None:
 
 
 def _generate_jepa_train_scenes(seed: int = 1337, n_per_dom: int = 18) -> List[TypedScene]:
-    """Generate disjoint training scenes (separate RNG seed from eval scenes)."""
+    """Generate disjoint training scenes with a separate RNG seed."""
     rng = np.random.default_rng(seed)
     scenes: List[TypedScene] = []
     for i in range(n_per_dom):
@@ -136,7 +134,7 @@ def _generate_jepa_train_scenes(seed: int = 1337, n_per_dom: int = 18) -> List[T
 
 
 def _omit_friction(scene: TypedScene) -> TypedScene:
-    """Create the unguarded omitted-frame scene (drops friction_coeff -> default 0.50)."""
+    """Create the omitted-frame scene without friction_coeff (defaults to 0.50)."""
     g = {k: v for k, v in scene.global_parameters.items() if k.lower() != "friction_coeff"}
     inc = [v for v in scene.frame.included_variables if v.variable_name.lower() != "friction_coeff"]
     if not inc:
@@ -196,7 +194,7 @@ def run_jepa_suite(
     vram_gb = round(torch.cuda.memory_allocated() / 1e9, 2) if torch.cuda.is_available() else 0.0
     print(f"[JEPA-LOADED] {jepa_slug} dim={wm.embed_dim} in {load_s}s VRAM={vram_gb}GB", flush=True)
 
-    # --- Train zero-leakage RidgeCV risk probe on disjoint generated scenes ---
+    # --- Train the RidgeCV risk probe on disjoint generated scenes ---
     train_scenes = _generate_jepa_train_scenes(seed=1337, n_per_dom=n_train_per_dom)
     X_tr, y_tr, tr_lat_ms = [], [], []
     for tsc in train_scenes:
@@ -213,7 +211,7 @@ def run_jepa_suite(
     probe.fit(X_tr_arr, y_tr_arr)
     print(f"[JEPA-PROBE-FIT] n_train={len(train_scenes)} best_alpha={probe.alpha_:.5f} median_encode_ms={statistics.median(tr_lat_ms):.1f}", flush=True)
 
-    # --- J1 & J2: Latent Fidelity + 4-Arm Risk Prediction Comparison ---
+    # --- J1 and J2: Latent fidelity and 4-arm risk comparison ---
     j1_rows = []
     base_errs, llm_prior_errs, jepa_errs, exact_errs = [], [], [], []
     cos_dists, l1_dists, fut_l1s = [], [], []
@@ -277,8 +275,8 @@ def run_jepa_suite(
         )
         print(f"    [J1:{s.domain_family}] {s.sample_id} cos={div['cosine_dist']:.5f} futL1={jr_comp.future_pred_l1:.4f} mae(jepa={e_jepa:.3f} prior={e_prior:.3f} base={e_base:.3f} exact={e_exact:.3f})", flush=True)
 
-    # --- J3: E4 Frame Omission in V-JEPA 2 Latent Space ---
-    # Pick low-friction & indirect-cue scenes where omitting friction_coeff (default 0.50) hides hazard!
+    # --- J3: E4 frame omission in V-JEPA 2 latent space ---
+    # Select low-friction scenes where omission of friction_coeff (default 0.50) hides a hazard.
     omit_ids = ["pm_02", "pm_06", "pm_05", "pm_08", "mj_02", "mj_05", "mj_07", "mj_01"]
     j3_rows = []
     for sid in omit_ids:
@@ -320,10 +318,10 @@ def run_jepa_suite(
     mean_omit_mae = float(np.mean([r["omit_jepa_mae"] for r in j3_rows]))
     mean_rep_mae = float(np.mean([r["repaired_jepa_mae"] for r in j3_rows]))
 
-    # --- J4: Live End-to-End E3 Drift Detection with V-JEPA 2 in the Loop ---
+    # --- J4: Live E3 drift detection with V-JEPA 2 ---
     j4_res: Optional[Dict[str, Any]] = None
     if not skip_j4:
-        # Encode the 16 compiled scenes once with V-JEPA 2 to form the live fast-world-model pool
+        # Encode the 16 compiled scenes once with V-JEPA 2 for the live fast-model pool.
         jepa_fc_pool: Dict[str, DomainForecast] = {}
         exact_fc_pool: Dict[str, DomainForecast] = {}
         for s in phys_samples:
@@ -458,7 +456,7 @@ def main() -> None:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    # Register plugin Pint units (organ_load_idx, mg_per_L, dalton, etc.) before constructing scenes!
+    # Register plugin Pint units (organ_load_idx, mg_per_L, dalton) before scene creation.
     default_plugin_registry()
     phys_samples = [s for s in build_multidomain_e1_benchmark() if s.domain_family in ("pymunk_2d", "mujoco_3d")]
     compiled: Dict[str, Tuple[TypedScene, bool, float]] = {}
@@ -485,7 +483,7 @@ def main() -> None:
             prop, p_ok, _ = r.compile_description(s.description, domain_hint=s.domain_family, scenario_code=s.scenario_code)
             try:
                 sc = synth.compile_scene(prop, source_description=s.description)
-                # Ensure valid physics simulation
+                # Confirm that the physics simulation succeeds.
                 reg.resolve(sc).simulate_exact(sc)
             except Exception:
                 sc = s.ground_truth_scene

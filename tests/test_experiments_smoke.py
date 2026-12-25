@@ -1,4 +1,4 @@
-"""Fast smoke tests verifying all six experiments E1–E6 execute cleanly and produce valid ExperimentResult objects."""
+"""Smoke tests that run experiments E1 to E6 and check each ExperimentResult."""
 
 from binding_layer.experiments import run_e1, run_e2, run_e3, run_e4, run_e5, run_e6
 from binding_layer.reasoner.structured_baseline import DeterministicTestReasoner

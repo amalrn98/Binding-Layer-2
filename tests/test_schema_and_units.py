@@ -40,7 +40,7 @@ def test_validator_rejects_incompatible_constraint_units():
         entity_id="beam",
         metric="load_limit",
         comparator="<=",
-        limit=qty(15.0, "second"),  # incompatible with kN!
+        limit=qty(15.0, "second"),  # Unit is not compatible with kN.
         provenance=make_provenance(OriginClass.HUMAN_SPEC, "test"),
     )
     scene.constraints.append(bad_cst)

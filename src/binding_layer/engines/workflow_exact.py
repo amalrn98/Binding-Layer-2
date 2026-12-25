@@ -1,8 +1,8 @@
-"""Exact deterministic non-physics simulator: Resource Scheduling, Safety-Constrained Workflows & Logistics.
+"""Exact deterministic non-physics simulator for resource scheduling, workflows, and logistics.
 
-Directly addresses Macro-Decision A3 (multi-domain substrate beyond physics) and
-Figure 5 (cross-domain forecasts: formal schedule/budget, social crew safety/fatigue,
-and coupled physical route/capacity risk).
+Supports Macro-Decision A3 (multi-domain substrate beyond physics) and Figure 5
+(cross-domain forecasts: formal schedule and budget, social crew fatigue, and coupled
+physical route and capacity risk).
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ class ExactWorkflowEngine(SimulationEngine):
         if not tasks:
             tasks = scene.entities
 
-        # Build dependency DAG (DEPENDS_ON edges)
+        # Build the dependency DAG (DEPENDS_ON edges)
         task_ids = {t.entity_id for t in tasks}
         deps: Dict[str, List[str]] = defaultdict(list)
         children: Dict[str, List[str]] = defaultdict(list)
@@ -67,7 +67,7 @@ class ExactWorkflowEngine(SimulationEngine):
             warnings.append("cycle_detected_in_task_dag")
             order.extend([t.entity_id for t in tasks if t.entity_id not in order])
 
-        # Compute earliest start/finish with crew capacity contention and overtime/fatigue accumulation
+        # Compute earliest start and finish with crew contention and overtime fatigue
         emap = scene.entity_map()
         crew_available: Dict[str, float] = {c.entity_id: 0.0 for c in crews}
         crew_hours: Dict[str, float] = {c.entity_id: 0.0 for c in crews}
@@ -97,7 +97,7 @@ class ExactWorkflowEngine(SimulationEngine):
             t_ent = emap[tid]
             dur = _get_qty(t_ent.properties, "duration", "hour", 3.0)
             parallel_factor = _get_qty(t_ent.properties, "compression_factor", "dimensionless", 1.0)
-            # Aggressive schedule compression reduces duration but hikes cost and error/fatigue risk!
+            # Aggressive schedule compression lowers duration but raises cost and fatigue risk
             eff_dur = max(0.5, dur / max(0.5, parallel_factor))
             cost = _get_qty(t_ent.properties, "cost", "usd", 400.0) * (1.0 + 0.65 * max(0.0, parallel_factor - 1.0) ** 1.4)
             hazard = _get_qty(t_ent.properties, "hazard_level", "risk_index", 0.1)
@@ -112,7 +112,7 @@ class ExactWorkflowEngine(SimulationEngine):
                 max_s = crew_max_shift[cid]
                 if crew_rest_present:
                     overtime = max(0.0, crew_hours[cid] - max_s)
-                    # Fatigue accelerates non-linearly during overtime & compressed shifts (path hazard!)
+                    # Fatigue grows non-linearly during overtime and compressed shifts (path hazard)
                     fatigue = min(1.5, (crew_hours[cid] / max(1.0, max_s)) ** 1.35 * (1.0 + 0.35 * max(0.0, parallel_factor - 1.0)))
                 else:
                     overtime = 0.0
@@ -137,20 +137,20 @@ class ExactWorkflowEngine(SimulationEngine):
         deadline_slack_h = deadline_h - makespan_h
         cost_ratio = total_cost / max(1.0, budget_usd)
 
-        # Formal risk: deadline miss + buffer erosion + budget overrun
+        # Formal risk: deadline miss, buffer erosion, and budget overrun
         slack_risk = max(0.0, min(1.0, (safety_buffer_h - deadline_slack_h) / max(1.0, safety_buffer_h + 2.0)))
         budget_risk = max(0.0, min(1.0, (cost_ratio - 0.8) / 0.3)) if cost_ratio > 0.8 else 0.05 * cost_ratio
         formal_risk = max(slack_risk, budget_risk)
 
-        # Social risk: crew fatigue / overtime burnout / safety error probability
+        # Social risk: crew fatigue, overtime burnout, and safety error probability
         if crew_rest_present or any(c.metric in ("fatigue_index", "max_overtime") for c in scene.constraints):
             social_risk = max(0.0, min(1.0, (peak_fatigue - 0.65) / 0.55)) if peak_fatigue > 0.65 else 0.08 * peak_fatigue
             if peak_fatigue > 1.0:
                 warnings.append("crew_fatigue_exceeds_safe_limit")
         else:
-            social_risk = 0.04  # Mirrors Fig 7(b): omitted fatigue variable hides risk!
+            social_risk = 0.04  # Mirrors Fig. 7(b): an omitted fatigue variable hides risk
 
-        # Physical risk: coupled route/cargo/equipment hazard (especially in emergency logistics!)
+        # Physical risk: coupled route, cargo, and equipment hazard (especially in emergency logistics)
         phys_risk = max(0.0, min(1.0, physical_exposure))
 
         if deadline_slack_h < 0:

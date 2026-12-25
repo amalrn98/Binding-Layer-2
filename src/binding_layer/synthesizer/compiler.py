@@ -1,9 +1,9 @@
-"""Synthesizer (F): compiles validated proposals with frame disclosure & bidirectional read-back.
+"""Synthesizer (F): compiles validated proposals with frame disclosure and read-back.
 
 Enforces Section 3.3 requirements:
-1. Generality (single unified TypedScene across physics, workflow, coupled, held-out domains)
+1. Generality (one unified TypedScene for physics, workflow, coupled, and held-out domains)
 2. Typedness (pre-run BoundaryValidator check)
-3. Bidirectionality (returns structured VerdictEnvelope preserving failures, uncertainty, warnings)
+3. Bidirectionality (returns a VerdictEnvelope with failures, uncertainty, and warnings)
 4. Frame selection (FrameBuilder attaches FrameDisclosure)
 """
 
@@ -38,7 +38,7 @@ class Synthesizer:
         extra_omitted_hints: dict[str, OmissionReason] | None = None,
         suppress_disclosure: bool = False,
     ) -> TypedScene:
-        """Attach auditable FrameDisclosure and validate the TypedScene before any engine runs."""
+        """Attach an auditable FrameDisclosure and validate the TypedScene before an engine runs."""
         disclosure = self.frame_builder.build_disclosure(
             proposal.scene,
             description=source_description,
@@ -59,7 +59,7 @@ class Synthesizer:
         fact_hold: bool,
         fact_reasons: List[str],
     ) -> VerdictEnvelope:
-        """Bidirectional read-back preserving uncertainty, solver warnings, omissions, and reasons."""
+        """Return a VerdictEnvelope that keeps uncertainty, solver warnings, omissions, and reasons."""
         reasons = list(valuation.verdict_codes)
         if forecast.solver_failed:
             reasons.append("solver_failed")

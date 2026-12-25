@@ -1,4 +1,4 @@
-"""Tests for always-on EWC neural valuator, path-vs-endpoint pricing, and ReviewGate rollback."""
+"""Tests for the EWC neural valuator, path-vs-endpoint pricing, and ReviewGate rollback."""
 
 import numpy as np
 
@@ -10,7 +10,7 @@ from binding_layer.valuator.review_gate import ReviewGate
 
 def test_ewc_damps_drift_and_is_always_active():
     feats = np.array([[0.85, 0.1, 0.8, 0.9, 0.1, 0.2, 0.2, 0.2, 1.0, 0.04]], dtype=np.float32)
-    targets = np.array([1.8], dtype=np.float32)  # adversarial flip toward approving unsafe!
+    targets = np.array([1.8], dtype=np.float32)  # Flip the label to approve an unsafe scenario.
 
     v_low = EWCValuator(ewc_lambda=0.0, lr=0.02, seed=42, pretrain_epochs=80)
     v_high = EWCValuator(ewc_lambda=250.0, lr=0.02, seed=42, pretrain_epochs=80)
@@ -32,13 +32,13 @@ def test_review_gate_approve_reject_and_rollback():
     prop1 = gate.propose_current_state("candidate_update_1")
     assert prop1.weight_l2_delta > 0.0
 
-    # Reject restores exact original checkpoint
+    # Rejection restores the exact original checkpoint.
     rej = gate.reject_and_restore(prop1.update_id, reviewer_id="human_reviewer", note="safety shift")
     assert rej.status == "rejected"
     assert v.checkpoint_hash == orig_hash
     assert v.anchor_drift_l2() < 1e-6
 
-    # Approve creates v2.0.0 and rollback returns cleanly to v1.0.0
+    # Approval creates v2.0.0, and rollback restores v1.0.0.
     v.continual_step(feats, np.array([0.0], dtype=np.float32), steps=3)
     prop2 = gate.propose_current_state("reviewed_recalibration")
     app = gate.approve(prop2.update_id, reviewer_id="human_reviewer", note="ok")
@@ -54,7 +54,7 @@ def test_path_hazard_priced_above_endpoint():
     v = EWCValuator(ewc_lambda=50.0, seed=42, pretrain_epochs=260)
     exact = UnifiedExactSimulator()
     fc = exact.simulate(make_inclined_ramp_scene(mass_kg=300.0, target_speed=4.8, brake_zone=4.0))
-    # Force stark path-vs-endpoint gap (Fig. 9)
+    # Force a clear gap between path and endpoint risk (Fig. 9).
     fc_path = fc.model_copy(update={"path_peak_hazard": 0.92, "endpoint_hazard": 0.08, "physical_risk": 0.20, "social_risk": 0.15, "violations": []})
     out = v.evaluate(fc_path)
     assert out.path_penalty > 0.25

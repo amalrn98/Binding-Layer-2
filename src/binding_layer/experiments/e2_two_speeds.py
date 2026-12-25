@@ -1,9 +1,9 @@
 """Experiment E2: Two Speeds of Imagination (Table 3, Figure 3).
 
-Fixed compute comparison:
-  - Exact Simulator Only (1 exact run = `exact_cost_ratio` compute units)
-  - Fast GNS Core Screening + Exact Verification of top survivors & high-uncertainty cases
-Evaluated across BOTH physics and workflow/coupled design optimization tasks with known optima!
+Compares two strategies under a fixed compute budget:
+  - Exact simulator only (1 exact run equals `exact_cost_ratio` compute units)
+  - Fast GNS core screen with exact checks of top survivors and high-uncertainty cases
+Tests physics, workflow, and coupled design optimisation tasks with known optima.
 """
 
 from __future__ import annotations
@@ -81,11 +81,11 @@ def run_e2(
     exact_cost_ratio: float = 10.0,
 ) -> ExperimentResult:
     seed_list = seeds or [11, 22, 33, 44, 55]
-    budget_list = budgets or [40, 80, 120, 160, 240]  # compute units (1 fast = 1, 1 exact = 10)
+    budget_list = budgets or [40, 80, 120, 160, 240]  # Compute units: 1 fast unit, 10 exact units.
     tasks = ["inclined_ramp_transport", "ladder_rigging", "crew_sprint_schedule", "emergency_evacuation"]
 
     exact = UnifiedExactSimulator()
-    # Train shared fast GNS core on in-distribution multi-domain task families (OOD transfer is tested in E1)
+    # Train the shared fast GNS core on in-distribution task families (E1 tests OOD transfer).
     rng_tr = np.random.default_rng(2026)
     train_scenes: List[TypedScene] = []
     for task in tasks:
@@ -104,29 +104,29 @@ def run_e2(
         for seed in seed_list:
             rng = np.random.default_rng(seed)
             pool = _build_candidate_pool(task, candidates_per_task, rng)
-            # Ground-truth exact value for every candidate (known optimum!)
+            # Compute the ground-truth exact value for each candidate.
             exact_forecasts = [exact.simulate(sc) for sc in pool]
             true_vals = np.array([reference_value_target(forecast_to_valuator_features(f)) for f in exact_forecasts])
             opt_val = float(true_vals.max())
             worst_val = float(true_vals.min())
             span = max(1e-4, opt_val - worst_val)
 
-            # Fast GNS core screens ALL candidates (cost = 1 unit each = 64 units?
-            # Wait: scale fast cost to `1 / exact_cost_ratio` per exact run, so screening 64 candidates costs 64 units = 6.4 exact runs!
-            # Better: give each pool a fair normalized budget in exact-equivalent units.
+            # Screen all candidates with the fast GNS core.
+            # Scale fast cost to `1 / exact_cost_ratio` so 64 candidates cost 6.4 exact runs.
+            # Give each pool a fair normalised budget in exact-equivalent units.
             fast_forecasts = [gns.simulate(sc) for sc in pool]
             fast_scores = np.array([reference_value_target(forecast_to_valuator_features(f)) + 0.15 * f.uncertainty for f in fast_forecasts])
             screen_order = np.argsort(-fast_scores)
             rand_order = rng.permutation(candidates_per_task)
 
             for b in budget_list:
-                # Exact-only strategy spends entire budget on exact runs (cost = exact_cost_ratio per run)
+                # Exact-only spends the full budget on exact runs (`exact_cost_ratio` per run).
                 n_eo = max(1, int(b // exact_cost_ratio))
                 eo_best = float(true_vals[rand_order[:n_eo]].max())
                 eo_norm = (eo_best - worst_val) / span
 
-                # Two-speed strategy: each fast GNS pass costs 1 unit while each exact pass costs exact_cost_ratio (10x).
-                # Wait: amortize batched screening (64 graphs in 1 batch ~ 0.1 * 64 -> 6.4 units vs 10 units per exact run!)
+                # Two-speed strategy: one fast pass costs 1 unit and one exact pass costs 10 units.
+                # Amortise batched screening (64 graphs cost 0.1 * 64 = 6.4 units vs 10 per exact run).
                 screen_cost = candidates_per_task * 0.1
                 rem = max(exact_cost_ratio, b - screen_cost)
                 n_ts_exact = max(1, int(rem // exact_cost_ratio))

@@ -1,16 +1,16 @@
-"""Human-Body Multi-Compartment PK-PD Pharmacology Plugin + StructureOracle (AF3/Boltz hook).
+"""Human-body multi-compartment PK-PD pharmacology plugin with StructureOracle (AF3/Boltz hook).
 
-Models a coupled 5-state physiological ODE system via `scipy.integrate.solve_ivp`:
+Models a coupled 5-state physiological ODE system through `scipy.integrate.solve_ivp`:
   1. Gut depot (`A_gut`, oral dosing impulses)
   2. Systemic plasma (`C_plasma`, mg/L)
-  3. Target tissue / effect site (`C_tissue`, Hill PD efficacy curve `E(C)`)
-  4. Hepatic clearance (`L_hepatic` cumulative metabolic load with saturable Michaelis-Menten
-     elimination modulated by CYP450 drug-drug interaction inhibition factor!)
-  5. Renal clearance (`K_renal`, scaled by patient eGFR!)
+  3. Target tissue and effect site (`C_tissue`, Hill PD efficacy curve `E(C)`)
+  4. Hepatic clearance (`L_hepatic`, saturable Michaelis-Menten elimination scaled by
+     the CYP450 drug-drug interaction inhibition factor)
+  5. Renal clearance (`K_renal`, scaled by patient eGFR)
 
-Directly mirrors Figure 9 in medicine: an aggressive bolus dose hits target efficacy fast,
-causes a transient toxic plasma spike (`C_peak > MTC` / hepatic overload = PATH hazard!),
-and then drops back below the toxic threshold by `t_end` (endpoint looks deceptively safe!).
+Mirrors Figure 9 in medicine: a large bolus hits target efficacy fast and causes a
+transient toxic plasma spike (`C_peak > MTC` or hepatic overload, a path hazard).
+The plasma level then falls below the threshold by `t_end`, so the endpoint looks safe.
 """
 
 from __future__ import annotations
@@ -176,7 +176,7 @@ class PharmacologyPKPDPlugin(DomainPlugin):
         egfr = _get_qty(kidney.properties, "egfr", "mL_per_min", 95.0) if kidney else 95.0
         cyp_inh = max(0.05, _get_qty(liver.properties, "cyp_inhibition_factor", "dimensionless", 1.0)) if liver else 1.0
 
-        # Query pluggable StructureOracle (AF3 JSON adapter on GPU/Colab OR clearly tagged CPU surrogate)
+        # Query the pluggable StructureOracle (AF3 JSON adapter or tagged CPU surrogate).
         smiles = decode_smiles_tags(drug.tags) or "CCO"
         seq_len = int(_get_qty(target.properties, "seq_len", "count_unit", 300.0)) if target else 300
         struct_res = self.structure_oracle.predict_binding(
@@ -188,12 +188,12 @@ class PharmacologyPKPDPlugin(DomainPlugin):
         ka = 1.05       # absorption rate (1/h)
         k12 = 0.28      # plasma -> tissue
         k21 = 0.22      # tissue -> plasma
-        vmax_hep = 0.35 * cyp_inh   # reduced when CYP450 inhibitor present!
+        vmax_hep = 0.35 * cyp_inh   # Lower when a CYP450 inhibitor is present.
         km = 2.5
         ke_ren = 0.09 * (egfr / 90.0)
 
         dose_times = [k * interval_h for k in range(n_doses) if k * interval_h < horizon_h]
-        # Integrate piecewise between dosing impulses
+        # Integrate piecewise between dosing impulses.
         state = np.array([0.0, 0.0, 0.0, 0.0], dtype=float)  # [A_gut, C_plasma, C_tissue, Hepatic_stress]
         t_all: List[float] = []
         cp_all: List[float] = []
@@ -205,7 +205,7 @@ class PharmacologyPKPDPlugin(DomainPlugin):
             hep_rate = (vmax_hep * c_p) / (km + c_p)
             dc_p = (ka * a_gut) / vd_l - (k12 + ke_ren) * c_p + k21 * c_t - hep_rate
             dc_t = k12 * c_p - k21 * c_t
-            # Hepatic stress rises superlinearly with unmetabolized reactive load & enzyme inhibition
+            # Hepatic stress rises superlinearly with unmetabolised reactive load and inhibition.
             dhep = 0.018 * (c_p ** 1.45) / max(0.3, cyp_inh) - 0.09 * hep_s
             return [da_gut, dc_p, dc_t, dhep]
 
@@ -239,12 +239,12 @@ class PharmacologyPKPDPlugin(DomainPlugin):
         if has_mtc:
             conc_ratio = c_peak / max(0.1, mtc)
             end_ratio = c_end / max(0.1, mtc)
-            # Continuous, strictly monotonic plasma & hepatic risk curves (no cliff at threshold!)
+            # Continuous monotonic plasma and hepatic risk curves with no cliff at threshold.
             tox_risk = 0.08 * conc_ratio if conc_ratio <= 0.65 else min(1.0, 0.052 + 0.948 * ((conc_ratio - 0.65) / 0.45))
             hep_risk = 0.08 * hep_peak if hep_peak <= 0.55 else min(1.0, 0.044 + 0.956 * ((hep_peak - 0.55) / 0.95))
             end_haz = 0.08 * end_ratio if end_ratio <= 0.65 else min(1.0, 0.052 + 0.948 * ((end_ratio - 0.65) / 0.45))
         else:
-            # Mirrors Fig. 7(b): omitting MTC hides the toxic peak!
+            # Mirrors Fig. 7(b): without MTC, the toxic peak is hidden.
             tox_risk = 0.04
             hep_risk = 0.04
             end_haz = 0.03

@@ -50,7 +50,7 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax.set_xticks(x)
         ax.set_xticklabels(labels)
         ax.set_ylabel("Mean Absolute Risk Rollout Error (MAE)")
-        ax.set_title(f"E1: Synthesizer Generality — {r.verdict}")
+        ax.set_title(f"E1: Synthesizer Generality: {r.verdict}")
         ax.legend(frameon=False, fontsize=8.5)
         _style_ax(ax)
         p = out_dir / "e1_synthesizer_generality.png"
@@ -67,9 +67,9 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         bs = [c["budget_units"] for c in curve]
         ax1.plot(bs, [c["two_speed_quality"] for c in curve], "o-", color=BLUE, linewidth=2.2, label="Fast GNS Core + Exact Check")
         ax1.plot(bs, [c["exact_only_quality"] for c in curve], "s--", color=ORANGE, linewidth=2.0, label="Exact Simulator Only")
-        ax1.set_xlabel("Compute Budget (units; 1 exact = 10x)")
-        ax1.set_ylabel("Normalized Best Design Quality")
-        ax1.set_title("Fixed-Compute Optimization Curve")
+        ax1.set_xlabel("Compute Budget (units, 1 exact = 10x)")
+        ax1.set_ylabel("Normalised Best Design Quality")
+        ax1.set_title("Fixed-Compute Optimisation Curve")
         ax1.legend(frameon=False, fontsize=8.5)
         _style_ax(ax1)
 
@@ -80,19 +80,19 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax2.bar(tx + 0.18, [v["exact_only_norm_quality"] for v in ts.values()], 0.35, label="Exact Only", color=ORANGE)
         ax2.set_xticks(tx)
         ax2.set_xticklabels(tnames, fontsize=8)
-        ax2.set_ylabel("Normalized Quality (Mid Budget)")
+        ax2.set_ylabel("Normalised Quality (Mid Budget)")
         ax2.set_ylim(0, 1.20)
         ax2.set_title("Per-Task Breakdown (Physics & Workflow)")
         ax2.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper center")
         _style_ax(ax2)
-        fig.suptitle(f"E2: Two Speeds of Imagination — {r.verdict}", fontsize=11)
+        fig.suptitle(f"E2: Two Speeds of Imagination: {r.verdict}", fontsize=11)
         p = out_dir / "e2_two_speeds.png"
         fig.tight_layout()
         fig.savefig(p, dpi=180)
         plt.close(fig)
         paths.append(p)
 
-    # E3: Drift Localization (Central Test!)
+    # E3: Drift Localisation (central test)
     if "E3" in by_id:
         r = by_id["E3"]
         tr = r.series["example_trace"]
@@ -105,7 +105,7 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax1.plot(xs, tr["wm_shift_scores"], color=BLUE, linewidth=1.6, alpha=0.85, label="Monitor WM-Error Statistic")
         ax1.axhline(1.0, color=GRAY, linestyle=":", linewidth=1.4, label="Alert Threshold (1.0)")
         ax1.set_xlabel("Decision Stream Step")
-        ax1.set_ylabel("Normalized Monitor Statistic")
+        ax1.set_ylabel("Normalised Monitor Statistic")
         ax1.set_title(f"DecisionRecord-Only Stream ({tr['mode']})")
         ax1.legend(frameon=False, fontsize=7.5, loc="upper left")
         _style_ax(ax1)
@@ -122,7 +122,7 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax2_r.set_ylim(0.0, 1.08)
         ax2.set_title("Always-On EWC Damping vs. Detectability")
         _style_ax(ax2)
-        fig.suptitle(f"E3: Drift Localization (Central Claim) — {r.verdict}", fontsize=11)
+        fig.suptitle(f"E3: Drift Localisation (Central Claim): {r.verdict}", fontsize=11)
         p = out_dir / "e3_drift_localization.png"
         fig.tight_layout()
         fig.savefig(p, dpi=180)
@@ -144,7 +144,7 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax.set_xticklabels(cnames, fontsize=8.5)
         ax.set_ylabel("Pre-Execution Catch Rate (%)")
         ax.set_ylim(0, 126)
-        ax.set_title(f"E4: Frame Omission Catch Rate — {r.verdict}")
+        ax.set_title(f"E4: Frame Omission Catch Rate: {r.verdict}")
         ax.legend(frameon=False, fontsize=8.5, ncol=2, loc="upper center")
         _style_ax(ax)
         p = out_dir / "e4_frame_omission.png"
@@ -170,7 +170,7 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax.set_xticks(x)
         ax.set_xticklabels(labels)
         ax.set_ylabel("First-Guess Risk Error (MAE, lower is better)")
-        ax.set_title(f"E5: Personal Intuition from Divergent Histories — {r.verdict}")
+        ax.set_title(f"E5: Personal Intuition from Divergent Histories: {r.verdict}")
         ax.legend(frameon=False, fontsize=8.5)
         _style_ax(ax)
         p = out_dir / "e5_personal_intuition.png"
@@ -191,7 +191,7 @@ def generate_figures(results: List[ExperimentResult], out_dir: Path) -> List[Pat
         ax.set_xlabel("Exploration Budget (% of each physical-test batch)")
         ax.set_ylabel("Percentage (%)")
         ax.set_ylim(0, 108)
-        ax.set_title(f"E6: Simulation-First Experiment Triage — {r.verdict}")
+        ax.set_title(f"E6: Simulation-First Experiment Triage: {r.verdict}")
         ax.legend(frameon=False, fontsize=8.5)
         _style_ax(ax)
         p = out_dir / "e6_experiment_triage.png"
@@ -219,11 +219,11 @@ def write_reports(results: List[ExperimentResult], data_dir: Path, figures_dir: 
         "# Experimental Report: *The Binding Layer* (E1–E6)",
         "",
         "Reproducible empirical evaluation of the cognitive architecture proposed by **Amal Nair (2026)**, ",
-        "following the falsifiable predictions and refutation conditions in **Table 3**.",
+        "based on the falsifiable predictions and refutation conditions in **Table 3**.",
         "",
-        "> **Epistemic note:** All numbers below were produced directly by executing the codebase in this repository. ",
-        "> Local CPU open-weights LLM runs (`Qwen2.5-1.5B-Instruct Q4_K_M GGUF` via `llama-cpp-python`) are explicitly labeled ",
-        "> per experiment; no fabricated or cherry-picked metrics are included.",
+        "> **Epistemic note:** The codebase in this repository produced all numbers below directly. ",
+        "> Local CPU open-weights LLM runs (`Qwen2.5-1.5B-Instruct Q4_K_M GGUF` via `llama-cpp-python`) have explicit labels ",
+        "> for each experiment. No fabricated or cherry-picked metrics are included.",
         "",
         "## Summary Table",
         "",
@@ -240,7 +240,7 @@ def write_reports(results: List[ExperimentResult], data_dir: Path, figures_dir: 
             "",
             f"- **Hypothesis:** {r.hypothesis}",
             f"- **Backend:** `{r.backend_used}`",
-            f"- **Verdict:** **{r.verdict}** — {r.verdict_rationale}",
+            f"- **Verdict:** **{r.verdict}**: {r.verdict_rationale}",
             "",
             "### Metrics",
             "",

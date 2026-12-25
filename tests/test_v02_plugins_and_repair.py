@@ -1,4 +1,4 @@
-"""Integration tests for real v0.2 scientific plugins (MuJoCo 3D, PyMunk 2D, RDKit Chemistry, PK-PD + AF3 Oracle), RepairingSynthesizer, and Adversarial E4."""
+"""Integration tests for v0.2 plugins (MuJoCo, PyMunk, RDKit, PK-PD, AF3), RepairingSynthesizer, and adversarial E4."""
 
 import json
 import numpy as np
@@ -89,7 +89,7 @@ def test_rdkit_chemistry_aspirin_vs_nitroglycerin():
 
 
 def test_pkpd_pharmacology_and_external_af3_oracle(tmp_path):
-    # Create mock AlphaFold 3 summary_confidences.json output artifact
+    # Create a mock AlphaFold 3 summary_confidences.json output artefact.
     af3_file = tmp_path / "summary_confidences.json"
     af3_file.write_text(json.dumps({"ptm": 0.91, "iptm": 0.84, "has_clash": 0.0, "plddt_mean": 88.5}), encoding="utf-8")
     oracle = ExternalAF3JSONOracle(af3_file, estimated_kd_uM=0.12)

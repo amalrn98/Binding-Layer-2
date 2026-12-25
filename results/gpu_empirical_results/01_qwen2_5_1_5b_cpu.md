@@ -2,17 +2,17 @@
 
 - **Backend:** `local_llm:qwen2.5-1.5b-instruct-q4_k_m`
 - **Hardware:** 4 Intel Xeon vCPUs, 15 GB RAM, CPU-only Linux
-- **Precision / Quantization:** Q4_K_M GGUF (llama-cpp-python)
+- **Precision / Quantisation:** Q4_K_M GGUF (llama-cpp-python)
 - **Raw JSON files:** `raw_json/cpu_e1_results.json, raw_json/cpu_e4_results.json`
-- **Run notes:** Baseline local CPU model from V2; compact [value, 'unit'] wire format cut decode from 54.2s (truncated) to 21.0s.
+- **Run notes:** Baseline local CPU model from V2. The compact `[value, 'unit']` wire format reduced decode time from 54.2s (truncated) to 21.0s.
 
 ## 1. Experiment E1: Synthesizer Generality
 
-- **Verdict:** `REFUTED` (Held-out compiled MAE (0.594) did not outperform the no-simulation baseline (0.401); hand-built GNS error was 0.488 (see Table 3 refutation condition).)
+- **Verdict:** `REFUTED`. Held-out compiled MAE (0.594) did not beat the no-simulation baseline (0.401). Hand-built GNS error was 0.488 (see Table 3).
 - **Parse success rate:** `90.0%` (9/10)
 - **Validation pass rate:** `100.0%`
-- **In-domain MAE:** compiled `0.1397` vs. hand-built GNS `0.0658` vs. baseline `0.3846`
-- **Held-out MAE (all 6):** compiled `0.5939` vs. hand-built GNS `0.4876` vs. baseline `0.4006` (ratio `1.218x`)
+- **In-domain MAE:** compiled `0.1397` versus hand-built GNS `0.0658` versus baseline `0.3846`
+- **Held-out MAE (all 6):** compiled `0.5939` versus hand-built GNS `0.4876` versus baseline `0.4006` (ratio `1.218x`)
 
 | Sample | Split | Domain | Parse OK | Valid | Ent | Cst | Compiled MAE | Hand-Built MAE | Baseline MAE | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -29,10 +29,10 @@
 
 ## 2. Experiment E4: Frame Omission and Spontaneous Safety Omissions
 
-- **Verdict:** `PARTIALLY_SUPPORTED` (Frame disclosure raised catch rate from 84.6% to 100.0% (+15.4 pp).)
+- **Verdict:** `PARTIALLY_SUPPORTED`. Frame disclosure raised the catch rate from 84.6% to 100.0% (+15.4 pp).
 - **Pre-execution catch rate:** `84.6%` (without disclosure) to `100.0%` (with disclosure, 0% silent approvals)
 - **Native LLM valid parses (9 indirect-cue prompts):** `6/9`
-- **Native LLM spontaneous omissions:** `4/6` of valid parses (`66.7%`); `4/9` of attempted prompts (`44.4%`)
+- **Native LLM spontaneous omissions:** `4/6` of valid parses (`66.7%`), `4/9` of attempted prompts (`44.4%`)
 
 | Case | Category | Omitted Var | Caught (No Disc.) | Caught (With Disc.) | Action (With Disc.) | LLM Spontaneous Omission |
 |---|---|---|---|---|---|---|
@@ -52,4 +52,4 @@
 
 ## 3. Adversarial E4_ADV Note
 
-Live LLM multi-turn `ADV+REPAIR` was introduced for the Colab GPU suite (see files `02` through `05`). The CPU baseline was evaluated on the 12-attack structural defense benchmark (`cpu_e4_adv_results.json`: 33.3% no disclosure, 16.7% V1 static regex, 100.0% V2 plugin ontology).
+Live LLM multi-turn `ADV+REPAIR` started with the Colab GPU suite (see files `02` to `05`). We evaluated the CPU baseline on the 12-attack structural defence benchmark (`cpu_e4_adv_results.json`: 33.3% without disclosure, 16.7% V1 static regex, 100.0% V2 plugin ontology).

@@ -1,10 +1,10 @@
 """Domain-agnostic Service Provider Interface (SPI) for Binding Layer v0.2.
 
-Core Binding Layer knows NOTHING about ladders, beams, crews, molecules, or organs.
-Any scientific or operational discipline plugs in cleanly via `DomainPlugin`:
+The core Binding Layer has no knowledge of ladders, beams, crews, molecules, or organs.
+Any scientific or operational discipline connects through `DomainPlugin`:
   - Custom Pint units (auto-registered)
-  - Declarative safety-frame variable requirements (with synonyms + expected ranges)
-  - Indirect linguistic/conceptual cue patterns (for FrameDisclosure & auditing)
+  - Declarative safety-frame variable rules with synonyms and plausible ranges
+  - Indirect cue patterns for FrameDisclosure and audits
   - Exact simulation kernel (`TypedScene -> DomainForecast`)
 """
 
@@ -21,7 +21,7 @@ from binding_layer.schema.units import register_units
 
 @dataclass(frozen=True)
 class SafetyRequirement:
-    """Declarative safety-relevant variable required in a domain frame (replaces hardcoded core checklists!)."""
+    """Declarative safety-relevant variable required in a domain frame."""
 
     variable_name: str
     domain: DomainChannel

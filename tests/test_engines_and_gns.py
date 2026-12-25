@@ -25,7 +25,7 @@ def test_beam_omission_hides_risk_fig7():
     with_lim = exact.simulate(make_beam_crane_scene(1550.0, 2.8, 7.0, load_limit_kn=12.0, omit_load_limit=False))
     no_lim = exact.simulate(make_beam_crane_scene(1550.0, 2.8, 7.0, load_limit_kn=12.0, omit_load_limit=True))
     assert not with_lim.feasible
-    assert no_lim.feasible  # Mirrors Fig. 7(b): omitted variable hides unsafe lift!
+    assert no_lim.feasible  # Match Fig. 7(b): an omitted variable hides an unsafe lift.
     assert "beam_load_limit_absent_from_scene" in no_lim.solver_warnings
 
 

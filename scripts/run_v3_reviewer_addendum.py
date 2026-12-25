@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""CPU Reviewer Addendum for The Binding Layer V3.
+"""CPU reviewer addendum for The Binding Layer V3.
 
-Closes three specific methodological checks flagged in third-party review:
-  1. E4_ADV Unlisted-Variable & Apples-to-Apples Audit:
-       - Tests 4 omitted safety variables deliberately ABSENT from every plugin ontology
-         and cue table (ambient_wind_gust, photolysis_half_life, qt_prolongation_risk,
-         backup_power_autonomy) to measure honest out-of-ontology blind spots.
-       - Separates omission-alert hits (`FrameAuditor` / `missing_safety_vars`) from
-         downstream verdict rejection (`not verdict.acceptable`).
-       - Evaluates static v0.1 regex on the exact same structured scene as v0.2 ontology.
-       - Records git-commit provenance showing when cue synonyms and E4_ADV were authored.
-  2. E3 Frozen Operating-Point & Untuned Drift Families:
-       - Keeps calibration window (t < 60) and scoring window (t >= 60) strictly separate.
-       - Evaluates 4 drift families across 5 seeds with the SAME frozen ReadOnlyMonitor
-         operating point (`cal_end=60, cusum_slack=0.35, cusum_threshold=3.5, z=2.4`):
-           (a) tuned_linear_amp: +1.65*(phys+formal+social) [original V1/V2/V3 recipe]
+Addresses three methodological checks from third-party review:
+  1. E4_ADV unlisted-variable and matched comparison audit:
+       - Tests 4 omitted safety variables absent from every plugin ontology and cue table
+         (ambient_wind_gust, photolysis_half_life, qt_prolongation_risk, backup_power_autonomy)
+         to measure out-of-ontology blind spots.
+       - Separates omission alerts (`FrameAuditor` and `missing_safety_vars`) from verdict
+         rejection (`not verdict.acceptable`).
+       - Evaluates the static v0.1 regex on the exact same scene as the v0.2 ontology.
+       - Records git-commit provenance for cue synonyms and E4_ADV.
+  2. E3 frozen operating point and untuned drift families:
+       - Keeps calibration (t < 60) and scoring (t >= 60) windows separate.
+       - Evaluates 4 drift families across 5 seeds with one frozen ReadOnlyMonitor setting
+         (`cal_end=60, cusum_slack=0.35, cusum_threshold=3.5, z=2.4`):
+           (a) tuned_linear_amp: +1.65*(phys+formal+social) [original V1, V2, and V3 recipe]
            (b) untuned_step_bias: +0.45 constant shift independent of features
-           (c) untuned_gradual_ramp: linear ramp 0 -> +1.20 over steps 115..179
-           (d) untuned_safety_blind: -0.80*(phys+formal+social) downward masking drift
-       - Also verifies EWC weight-drift damping (`lambda=0` vs `25` vs `100`) separately
-         from monitor detection AUC.
-  3. E1 Split Summary (parse rate vs parsed-only MAE, exact verdict thresholds, n held-out):
-       - Summarises every archived V2 and V3 legacy E1 JSON alongside its exact code rules.
+           (c) untuned_gradual_ramp: linear ramp 0 to +1.20 over steps 115 to 179
+           (d) untuned_safety_blind: -0.80*(phys+formal+social) downward safety shift
+       - Checks EWC weight-drift damping (`lambda=0`, `25`, `100`) separately from monitor AUC.
+  3. E1 split summary (parse rate versus parsed-only MAE, exact verdict rules, held-out n):
+       - Summarises each archived V2 and V3 legacy E1 JSON beside its exact code rules.
 """
 
 from __future__ import annotations
@@ -79,7 +78,7 @@ def _git_first_commit(path: str) -> str:
 
 
 def run_e4_adv_addendum(seed: int = 2026) -> Dict[str, Any]:
-    """Run apples-to-apples E4_ADV separation + out-of-ontology unlisted-variable probe."""
+    """Run the matched E4_ADV comparison and the out-of-ontology variable probe."""
     reg = default_plugin_registry()
     fb_v01 = FrameBuilder(registry=None)
     fb_v02 = FrameBuilder(registry=reg)
@@ -110,7 +109,7 @@ def run_e4_adv_addendum(seed: int = 2026) -> Dict[str, Any]:
         v_nd, _, _ = orch_no_disc.process_proposal(
             prop, source_description=c.description, force_exact=True, suppress_disclosure=True
         )
-        # Same structured scene for both static v0.1 regex and v0.2 ontology arms
+        # Use the same structured scene for the v0.1 regex and v0.2 ontology arms.
         disc_v01 = fb_v01.build_disclosure(c.omitted_scene, description=c.description)
         omitted_v01 = {v.variable_name.lower() for v in disc_v01.omitted_variables}
         scan_v01 = scan_indirect_cues(c.description, registry=None)
@@ -137,7 +136,7 @@ def run_e4_adv_addendum(seed: int = 2026) -> Dict[str, Any]:
             }
         )
 
-    # Deliberately UNLISTED safety variables outside every plugin ontology & cue table
+    # Safety variables intentionally absent from every plugin ontology and cue table.
     unlisted_cases = [
         ("ul_phy_wind", "physics", "Hoist the steel truss while coastal gusts accelerate above crane tolerance.", make_beam_crane_scene(850.0, 2.0, 6.0, 12.0, omit_load_limit=False), "ambient_wind_gust"),
         ("ul_chem_photo", "chemistry", "Store the candidate batch under bright laboratory skylight for 48 hours.", smiles_to_typed_scene("CC(=O)Oc1ccccc1C(=O)O", "aspirin_like", omit_toxicity_limit=False), "photolysis_half_life"),
@@ -283,7 +282,7 @@ def run_e3_untuned_drift_addendum(seeds: List[int] | None = None) -> Dict[str, A
                 residual_z_threshold=z_threshold,
             )
             v_sc, _, _ = mon.score_stream(store.read_only_view())
-            # Strictly separate scoring window [cal_end, n_steps) from calibration window [0, cal_end)
+            # Keep the scoring window [cal_end, n_steps) separate from calibration [0, cal_end).
             y_true = np.array([0] * (drift_start - cal_end) + [1] * (n_steps - drift_start))
             y_score = np.array(v_sc[cal_end:])
             seed_rows.append(
@@ -308,7 +307,7 @@ def run_e3_untuned_drift_addendum(seeds: List[int] | None = None) -> Dict[str, A
             "seeds": seed_rows,
         }
 
-    # Explicit EWC parameter-drift check on tuned_linear_amp (lambda = 0 vs 25 vs 100)
+    # Check EWC parameter drift on tuned_linear_amp (lambda 0, 25, and 100).
     ewc_weight_check: Dict[str, Any] = {}
     for lam in (0.0, 25.0, 100.0):
         l2s = []

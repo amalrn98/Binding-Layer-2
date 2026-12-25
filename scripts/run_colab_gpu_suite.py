@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Colab Free-Tier T4 GPU Experiment Suite for The Binding Layer (v0.2).
+"""Colab free-tier T4 GPU suite for The Binding Layer (v0.2).
 
-Runs 4-bit quantized Qwen2.5-7B-Instruct on a single 15 GB T4 GPU to cleanly test:
-  1. E1 (7B LLM + baseline 24/family GNS): isolates LLM compiler scaling vs V1 1.5B.
-  2. E1 (7B LLM + scaled 150/family, 60-epoch GNS): tests combined LLM + GNS scaling.
-  3. E4 (real 7B LLM native spontaneous-omission rate on indirect cues).
-  4. Multi-scientific plugin latency on the Colab runtime (MuJoCo 3D, PyMunk, RDKit, PK-PD).
+Runs 4-bit quantised Qwen2.5-7B-Instruct on one 15 GB T4 GPU to test:
+  1. E1 (7B LLM plus 24/family GNS): measures compiler scaling versus V1 1.5B.
+  2. E1 (7B LLM plus 150/family, 60-epoch GNS): tests combined LLM and GNS scaling.
+  3. E4 (real 7B LLM spontaneous omission rate on indirect cues).
+  4. Exact plugin latency on the Colab VM (MuJoCo 3D, PyMunk, RDKit, PK-PD).
 
-Checkpoints every result immediately to results/colab_gpu/*.json so nothing is lost.
+Saves each result to results/colab_gpu/*.json immediately to prevent data loss.
 """
 
 from __future__ import annotations
@@ -45,28 +45,28 @@ def main() -> None:
     reasoner = TransformersReasoner(model_id=model_id, max_new_tokens=420, load_in_4bit=torch.cuda.is_available())
     print(f"Loaded {reasoner.backend_name} in {time.perf_counter() - t_load:.1f}s", flush=True)
 
-    # 1. E1 matched GNS (isolates 1.5B -> 7B LLM compiler gain)
+    # 1. E1 with matched GNS (measures the gain from 1.5B to 7B LLM).
     print("=== [1/4] E1 (7B LLM, matched 24/family, 35 epochs GNS) ===", flush=True)
     t0 = time.perf_counter()
     e1_match = run_e1(reasoner=reasoner, seed=2026, n_train_per_family=24, gns_epochs=35)
     print(f"E1-matched ({time.perf_counter() - t0:.1f}s): {e1_match.verdict} {e1_match.metrics}", flush=True)
     (out / "e1_7b_matched_gns.json").write_text(json.dumps(e1_match.to_dict(), indent=2))
 
-    # 2. E1 scaled GNS (tests larger multi-domain GNS corpus + 7B LLM)
+    # 2. E1 with scaled GNS (tests a larger corpus with the 7B LLM).
     print("=== [2/4] E1 (7B LLM, scaled 150/family, 60 epochs GNS) ===", flush=True)
     t0 = time.perf_counter()
     e1_scaled = run_e1(reasoner=reasoner, seed=2026, n_train_per_family=150, gns_epochs=60)
     print(f"E1-scaled ({time.perf_counter() - t0:.1f}s): {e1_scaled.verdict} {e1_scaled.metrics}", flush=True)
     (out / "e1_7b_scaled_gns.json").write_text(json.dumps(e1_scaled.to_dict(), indent=2))
 
-    # 3. E4 native spontaneous-omission test on real 7B LLM
+    # 3. E4 spontaneous omission test on the 7B LLM.
     print("=== [3/4] E4 (real 7B LLM spontaneous omissions) ===", flush=True)
     t0 = time.perf_counter()
     e4 = run_e4(reasoner=reasoner, seed=2026)
     print(f"E4 ({time.perf_counter() - t0:.1f}s): {e4.verdict} {e4.metrics}", flush=True)
     (out / "e4_7b_gpu.json").write_text(json.dumps(e4.to_dict(), indent=2))
 
-    # 4. Plugin exact-kernel latency on Colab VM
+    # 4. Exact-kernel latency for each plugin on the Colab VM.
     print("=== [4/4] Multi-domain plugin latency ===", flush=True)
     reg = default_plugin_registry()
     mj = TypedScene(domain_family="mujoco_3d", scenario_code="mj_lat", entities=[Entity(entity_id="c", kind=EntityKind.RIGID_BODY, role="crate", properties={"mass": qty(120.0, "kg"), "radius": qty(0.3, "m")}, state={"z": qty(1.5, "m"), "vx": qty(2.0, "m/s")})], global_parameters={"friction_coeff": qty(0.4, "coeff")}, frame=FrameDisclosure(included_variables=[VariableEntry(variable_name="mass", entity_id="c", domain=DomainChannel.PHYSICAL, unit="kg", provenance_source_id="s")], time_horizon=qty(1.5, "second"), time_step=qty(0.1, "second")))

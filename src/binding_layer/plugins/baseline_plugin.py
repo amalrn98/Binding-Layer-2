@@ -1,4 +1,4 @@
-"""Baseline analytic physics & workflow engines wrapped as DomainPlugins (zero core coupling!)."""
+"""Baseline analytic physics and workflow engines as DomainPlugins with zero core coupling."""
 
 from __future__ import annotations
 

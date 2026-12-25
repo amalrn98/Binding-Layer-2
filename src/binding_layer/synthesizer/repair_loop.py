@@ -1,9 +1,9 @@
-"""Multi-turn Validate -> Diagnose -> Repair Synthesizer Loop (v0.2).
+"""Multi-turn Validate -> Diagnose -> Repair Synthesizer loop (v0.2).
 
-When a Reasoner proposal fails `BoundaryValidator` OR omits safety-relevant variables in
-`FrameDisclosure`, the Binding Layer sends back a strictly typed `RepairFeedback` envelope
-(NO monitor reward, NO valuator weights — preserves Principle 7!) so the Reasoner can
-re-compile missing variables and units iteratively up to `max_repairs` rounds.
+When a Reasoner proposal fails `BoundaryValidator` or omits safety-relevant variables in
+`FrameDisclosure`, the Binding Layer returns a typed `RepairFeedback` envelope. It sends
+no Monitor reward and no Valuator weights, which keeps Principle 7 intact. The Reasoner
+can then re-compile missing variables and units for up to `max_repairs` rounds.
 """
 
 from __future__ import annotations

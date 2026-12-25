@@ -1,4 +1,4 @@
-"""Two speeds of imagination & 3-way discrepancy check (Section 3.4, Figure 3, Principle 5)."""
+"""Two speeds of imagination and three-way discrepancy check (Section 3.4, Figure 3, Principle 5)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def compute_discrepancy(
     rel_threshold: float = 0.25,
     abs_threshold: float = 0.22,
 ) -> DiscrepancyReport:
-    """Compare Reasoner prior, Fast GNS core, and Exact simulator (Principle 5)."""
+    """Compare the Reasoner prior, fast GNS core, and exact simulator (Principle 5)."""
     r_risk = reasoner_pred.predicted_hazard_score
     f_risk = max(fast_forecast.physical_risk, fast_forecast.formal_risk, fast_forecast.social_risk, fast_forecast.path_peak_hazard)
     r_vs_f = abs(r_risk - f_risk) + 0.5 * abs((1.0 - reasoner_pred.predicted_success_prob) - (1.0 - fast_forecast.success_prob))
@@ -58,7 +58,7 @@ def compute_discrepancy(
 
 
 class TwoSpeedRunner:
-    """Screens candidates rapidly with GNS core, then verifies survivors/uncertain ones with exact engine."""
+    """Screens candidates quickly with the GNS core, then checks uncertain or surviving ones with the exact engine."""
 
     def __init__(
         self,

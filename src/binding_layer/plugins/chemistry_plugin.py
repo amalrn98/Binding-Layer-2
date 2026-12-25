@@ -1,8 +1,8 @@
-"""Real Chemistry & Molecular Safety DomainPlugin backed by RDKit.
+"""Chemistry and molecular-safety DomainPlugin backed by RDKit.
 
-Demonstrates Amal's core substrate-swap insight: remove physics, drop in `RDKitChemistryPlugin`,
-and the EXACT same Binding Layer (Synthesizer, Typed Boundary, Provenance, EWC Valuator,
-ReadOnlyMonitor, ReviewGate) becomes a chemistry & molecular-safety cognitive architecture!
+Demonstrates substrate swap: replace physics with `RDKitChemistryPlugin`.
+The same Binding Layer (Synthesizer, Typed Boundary, Provenance, EWC Valuator,
+ReadOnlyMonitor, and ReviewGate) handles chemistry and molecular safety.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from binding_layer.schema.scene import (
     qty,
 )
 
-# High-energy / reactive / toxic functional group SMARTS alerts
+# High-energy, reactive, and toxic functional group SMARTS alerts.
 _ENERGETIC_SMARTS: List[Tuple[str, str, float]] = [
     ("nitro_group", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]", 0.35),
     ("azide", "[$([N]=[N+]=[N-]),$([N-]=[N+]=[N-]),$([N][N+]#N)]", 0.55),
@@ -55,7 +55,7 @@ _FILTER_CATALOG = _build_pains_brenk_catalog()
 
 
 def encode_smiles_tags(smiles: str, chunk: int = 32) -> List[str]:
-    """Losslessly pack arbitrary-length SMILES into short symbolic Entity tags (no truncation!)."""
+    """Pack a SMILES string of any length into short Entity tags without truncation."""
     s = smiles.replace(" ", "")
     return [f"smi{i}:{s[pos : pos + chunk]}" for i, pos in enumerate(range(0, len(s), chunk))]
 

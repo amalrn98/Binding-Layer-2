@@ -1,10 +1,10 @@
-"""Typed StructureOracle contract for AlphaFold 3 / Boltz-1 / DiffDock GPU backends.
+"""Typed StructureOracle contract for AlphaFold 3, Boltz-1, and DiffDock GPU backends.
 
-Does NOT pretend to run AlphaFold 3 on CPU! Instead defines the exact typed boundary
-contract (Section 8 Principle 1 & 6) so that:
-  - GPU/Colab runners (AlphaFold 3, Boltz-1, DiffDock, RoseTTAFold) drop in seamlessly
-  - `ExternalJSONStructureOracle` ingests real AF3 `summary_confidences.json` outputs
-  - `HeuristicBindingSurrogate` provides a clearly tagged CPU test fallback (`origin=FAST_CORE`)
+This module does not run AlphaFold 3 on CPU. It defines the typed boundary contract
+(Section 8, Principles 1 and 6):
+  - GPU and Colab runners (AlphaFold 3, Boltz-1, DiffDock, RoseTTAFold) plug in directly
+  - `ExternalJSONStructureOracle` reads AlphaFold 3 `summary_confidences.json` outputs
+  - `HeuristicBindingSurrogate` supplies a tagged CPU test fallback (`origin=FAST_CORE`)
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ from binding_layer.schema.provenance import OriginClass, ProvenanceRef, make_pro
 
 
 class StructureBindingRequest(BaseModel):
-    """Typed protein-ligand / complex folding query crossing the Binding Layer."""
+    """Typed protein-ligand or complex folding query crossing the Binding Layer."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -53,11 +53,11 @@ class StructureOracle(ABC):
 
     @abstractmethod
     def predict_binding(self, req: StructureBindingRequest) -> StructureBindingForecast:
-        """Return typed binding & structural confidence metrics with provenance."""
+        """Return typed binding and structural confidence metrics with provenance."""
 
 
 class ExternalAF3JSONOracle(StructureOracle):
-    """Reads real AlphaFold 3 / Boltz-1 `summary_confidences.json` artifacts produced on GPU/Colab."""
+    """Reads AlphaFold 3 and Boltz-1 `summary_confidences.json` files produced on GPU or Colab."""
 
     oracle_name = "alphafold3_json_adapter"
 
@@ -88,16 +88,16 @@ class ExternalAF3JSONOracle(StructureOracle):
 
 
 class HeuristicBindingSurrogate(StructureOracle):
-    """Lightweight CPU-only RDKit/descriptor heuristic surrogate (NOT AlphaFold 3!).
+    """Lightweight CPU-only RDKit/descriptor heuristic surrogate (not AlphaFold 3).
 
-    Explicitly tagged `OriginClass.FAST_CORE` so the IndependentFactVerifier and Monitor
-    never confuse it with a GPU-folded AlphaFold 3 structure or wet-lab assay!
+    Tagged `OriginClass.FAST_CORE` so the IndependentFactVerifier and Monitor do not
+    confuse it with a GPU-folded AlphaFold 3 structure or a wet-lab assay.
     """
 
     oracle_name = "heuristic_binding_surrogate_cpu"
 
     def predict_binding(self, req: StructureBindingRequest) -> StructureBindingForecast:
-        # Simple deterministic proxy from ligand size/polarity (for offline pipeline wiring tests)
+        # Simple deterministic proxy from ligand size and polarity for offline pipeline tests.
         n_chars = len(req.ligand_smiles)
         n_het = sum(1 for c in req.ligand_smiles if c in "NOSPFClBr")
         size_penalty = abs(n_chars - 24) / 40.0
@@ -124,18 +124,18 @@ class HeuristicBindingSurrogate(StructureOracle):
 
 
 class AlphaFoldDBOracle(StructureOracle):
-    """Live hosted structural-biology oracle backed by EMBL-EBI AlphaFold Protein Structure DB.
+    """Live structural-biology oracle backed by EMBL-EBI AlphaFold Protein Structure DB.
 
-    Fetches real Google DeepMind AlphaFold predictions (global pLDDT, model entity ID,
-    fraction of low/very-low confidence residues) from `https://alphafold.ebi.ac.uk/api/prediction/{uniprot_id}`
-    with optional local JSON caching.
+    Fetches Google DeepMind AlphaFold metrics (global pLDDT, model entity ID, and
+    low-confidence residue fraction) from `https://alphafold.ebi.ac.uk/api/prediction/{uniprot_id}`
+    with optional local JSON cache support.
 
-    HONESTY CONTRACT: AlphaFold DB stores precomputed monomer structures (NOT AlphaFold 3
-    protein-ligand co-folding!). Therefore:
-      - `plddt_mean` and `provenance` come directly from the real AlphaFold DB prediction
+    Honesty contract: AlphaFold DB stores monomer structures, not AlphaFold 3
+    protein-ligand co-folds. Therefore:
+      - `plddt_mean` and `provenance` come from the AlphaFold DB prediction
         (`OriginClass.MEASURED_DATA`, source `alphafold_db:<modelEntityId>`).
-      - `iptm` and `estimated_kd_uM` remain clearly bounded proxy estimates modulated by
-        the target's real ordered-region fraction and ligand properties (never claimed as AF3 docking!).
+      - `iptm` and `estimated_kd_uM` remain bounded proxy estimates from ordered-region
+        fraction and ligand properties. They are not AlphaFold 3 docking scores.
     """
 
     oracle_name = "alphafold_db_ebi_live"
@@ -205,7 +205,7 @@ class AlphaFoldDBOracle(StructureOracle):
             frac_high = float(entry.get("fractionPlddtHigh", 0.5)) + float(entry.get("fractionPlddtConfident", 0.2))
             model_id = str(entry.get("modelEntityId", f"AF-{uid}-F1"))
             ordered_frac = max(0.25, min(1.0, 1.0 - frac_very_low))
-            # Monomer structural confidence -> honest ptm proxy; ligand binding remains proxy estimate
+            # Use monomer confidence as the ptm proxy. Ligand binding stays a proxy estimate.
             ptm = max(0.35, min(0.97, plddt / 100.0))
             n_het = sum(1 for c in req.ligand_smiles if c in "NOSPFClBr")
             size_pen = abs(len(req.ligand_smiles) - 24) / 45.0

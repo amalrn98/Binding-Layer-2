@@ -30,7 +30,7 @@ def main() -> None:
     p_demo.add_argument("--backend", choices=["local_llm", "deterministic_test"], default="deterministic_test")
     p_demo.add_argument("--model-path", default=str(DEFAULT_MODEL_PATH))
 
-    p_exp = sub.add_parser("run-experiments", help="Run E1–E6 and emit JSON metrics, Markdown report, and plots.")
+    p_exp = sub.add_parser("run-experiments", help="Run E1–E6 and write JSON metrics, a Markdown report, and plots.")
     p_exp.add_argument("--backend", choices=["local_llm", "deterministic_test"], default="local_llm")
     p_exp.add_argument("--model-path", default=str(DEFAULT_MODEL_PATH))
     p_exp.add_argument("--out-dir", default="results")

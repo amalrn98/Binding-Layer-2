@@ -1,4 +1,4 @@
-"""End-to-end narrow-waist runtime tests verifying Reasoner isolation & 3-way discrepancy."""
+"""End-to-end runtime tests for reasoner isolation and 3-way discrepancy."""
 
 from binding_layer.domains.scenarios import make_emergency_logistics_scene, make_ladder_scene
 from binding_layer.reasoner.structured_baseline import DeterministicTestReasoner
@@ -21,7 +21,7 @@ def test_end_to_end_coupled_and_discrepancy():
     prop = ReasonerProposal(
         scene=sc_bad,
         reasoner_prediction=ReasonerPrediction(
-            predicted_success_prob=0.98,  # Overconfident optimistic prior -> triggers 3-way discrepancy!
+            predicted_success_prob=0.98,  # An optimistic prior causes a 3-way discrepancy.
             predicted_primary_metric=qty(0.02, "risk_index", OriginClass.REASONER_PRIOR, "test"),
             predicted_hazard_score=0.02,
             predicted_time_cost=8.0,
@@ -36,7 +36,7 @@ def test_end_to_end_coupled_and_discrepancy():
     assert hunch.good_outcome is False
     assert orch.fast_core.online_updates == 1
 
-    # Clean safe scenario approves
+    # A valid safe scenario gets approval.
     sc_ok = make_ladder_scene(65.0, 14.0, 3.2, 73.0, friction_coeff=0.72)
     prop_ok = ReasonerProposal(
         scene=sc_ok,

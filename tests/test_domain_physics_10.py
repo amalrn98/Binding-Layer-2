@@ -1,4 +1,4 @@
-"""10 rigorous tests for Domain 1: Physics (MuJoCo 3D + PyMunk 2D) through the domain-neutral Binding Layer v0.2."""
+"""Tests (10) for Domain 1: Physics (MuJoCo 3D and PyMunk 2D) on the Binding Layer v0.2."""
 
 from __future__ import annotations
 

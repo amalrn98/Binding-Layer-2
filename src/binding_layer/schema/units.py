@@ -1,8 +1,8 @@
 """Pint-backed physical and operational unit registry for Principle 1 (Typed Interface).
 
-Unifies SI physics units (N, kN, kg, m, s, deg, Pa, K, J) with formal/resource/social
-domain units (hour, person_hour, usd, task_unit, dimensionless indices) so that every
-quantity crossing the Binding Layer is dimensionally validated before simulation runs.
+Unifies SI physics units (N, kN, kg, m, s, deg, Pa, K, J) with formal, resource, and
+social units (hour, person_hour, usd, task_unit, dimensionless indices). This checks
+the dimensions of every quantity before simulation runs.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ _REGISTERED_PLUGIN_UNITS: set[str] = set()
 
 
 def register_units(definitions: tuple[str, ...] | list[str]) -> None:
-    """Idempotently register domain-plugin unit definitions into the shared Pint registry."""
+    """Register domain-plugin unit definitions in the shared Pint registry idempotently."""
     ureg = get_unit_registry()
     for line in definitions:
         defn = line.strip()
@@ -54,7 +54,7 @@ def register_units(definitions: tuple[str, ...] | list[str]) -> None:
 
 
 def normalize_unit_name(unit: str) -> str:
-    """Normalize common aliases into canonical Pint unit names."""
+    """Normalise common aliases into canonical Pint unit names."""
     aliases = {
         "": "dimensionless",
         "1": "dimensionless",
@@ -96,7 +96,7 @@ def normalize_unit_name(unit: str) -> str:
 
 
 def validate_unit(unit: str) -> str:
-    """Validate that a unit string parses cleanly in the shared registry."""
+    """Check that a unit string parses cleanly in the shared registry."""
     ureg = get_unit_registry()
     canon = normalize_unit_name(unit)
     try:
@@ -107,7 +107,7 @@ def validate_unit(unit: str) -> str:
 
 
 def convert_value(value: float, from_unit: str, to_unit: str) -> float:
-    """Convert a scalar value between compatible units; raise ValueError on mismatch."""
+    """Convert a scalar value between compatible units. Raises ValueError on mismatch."""
     ureg = get_unit_registry()
     u_from = normalize_unit_name(from_unit)
     u_to = normalize_unit_name(to_unit)
@@ -121,7 +121,7 @@ def convert_value(value: float, from_unit: str, to_unit: str) -> float:
 
 
 def are_compatible(unit_a: str, unit_b: str) -> bool:
-    """Return True if two unit strings share compatible dimensionality."""
+    """Return True if two unit strings have compatible dimensions."""
     ureg = get_unit_registry()
     try:
         qa = ureg.Quantity(1.0, normalize_unit_name(unit_a))
@@ -132,7 +132,7 @@ def are_compatible(unit_a: str, unit_b: str) -> bool:
 
 
 def to_si_base(value: float, unit: str) -> Tuple[float, str]:
-    """Convert a quantity to its canonical base-unit representation."""
+    """Convert a quantity to its canonical base-unit form."""
     ureg = get_unit_registry()
     u = normalize_unit_name(unit)
     q = ureg.Quantity(float(value), u).to_base_units()

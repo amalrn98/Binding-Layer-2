@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run any subset (or all) of Binding Layer experiments E1–E6 with immediate per-experiment JSON checkpointing."""
+"""Run all or selected Binding Layer experiments (E1 to E6). Write a JSON checkpoint after each experiment."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def main() -> None:
             (data_dir / f"{eid.lower()}_results.json").write_text(
                 json.dumps(res.to_dict(), indent=2), encoding="utf-8"
             )
-            print(f"  [{res.experiment_id}] {res.verdict} — {res.verdict_rationale}", flush=True)
+            print(f"  [{res.experiment_id}] {res.verdict}: {res.verdict_rationale}", flush=True)
 
     all_results = _load_saved_results(data_dir)
     if all_results:

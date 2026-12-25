@@ -1,11 +1,11 @@
-"""Learned Neural Valuator (V) over cross-domain forecasts + path-level hazards (A4, Sec 4 & 7.4).
+"""Learned Neural Valuator (V) over cross-domain forecasts and path hazards (A4, Sec 4 and 7.4).
 
-Outputs a scalar quality judgment `score` (positive = acceptable, negative = reject)
-from 10 interpretable forecast features covering:
+Outputs a scalar quality score (positive means acceptable, negative means reject)
+from 10 interpretable forecast features:
   [phys_risk, formal_risk, social_risk, path_peak_hazard, endpoint_hazard,
    success_prob, norm_time, norm_cost, hard_violation_flag, uncertainty]
 
-Key property (Section 7.4): **paths are valued, not only endpoints!**
+Key property (Section 7.4): the Valuator values paths, not only endpoints.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ VALUATOR_INPUT_DIM = len(VALUATOR_FEATURE_NAMES)
 
 
 def forecast_to_valuator_features(forecast: DomainForecast) -> np.ndarray:
-    """Extract the typed 10-dim cross-domain forecast feature vector read by Valuator V."""
+    """Extract the typed 10-dim cross-domain forecast vector read by Valuator V."""
     t_val = float(forecast.completion_time.value)
     norm_t = min(1.0, math.log1p(max(0.0, t_val)) / (4.0 if forecast.completion_time.unit == "hour" else 5.0))
     norm_c = min(1.0, math.log1p(max(0.0, float(forecast.resource_cost.value))) / 10.0)
@@ -60,10 +60,10 @@ def forecast_to_valuator_features(forecast: DomainForecast) -> np.ndarray:
 
 
 def reference_value_target(feats: np.ndarray) -> float:
-    """Initial human-specified reference value function used ONLY to pre-train v1 & evaluate canary probes.
+    """Initial human-specified reference value function for v1 pre-training and canary probes.
 
-    Explicitly prices paths (path_peak_hazard), cross-domain safety (physical + social),
-    hard violations, and formal schedule/budget risk more strongly than raw speed!
+    Weights path hazards (path_peak_hazard), cross-domain safety (physical and social),
+    hard violations, and formal risk more strongly than raw speed.
     """
     phys, form, soc, path_h, end_h, succ, norm_t, norm_c, hard_v, unc = [float(x) for x in feats]
     benefit = 1.15 * succ - 0.18 * norm_t - 0.15 * norm_c
@@ -72,13 +72,13 @@ def reference_value_target(feats: np.ndarray) -> float:
 
 
 def make_canary_probe_set(seed: int = 42, n_probes: int = 32) -> np.ndarray:
-    """Deterministic cross-domain probe forecasts used by the Review Gate (Fig. 11) to diff V updates."""
+    """Deterministic cross-domain probe forecasts for Review Gate diffs of V updates (Fig. 11)."""
     rng = np.random.default_rng(seed)
     probes = []
-    # Mix of safe, borderline, path-unsafe (low endpoint hazard!), social-fatigue, and hard-violation cases
+    # Mix of safe, borderline, path-unsafe (low endpoint hazard), fatigue, and hard-violation cases
     anchors = [
         [0.05, 0.05, 0.05, 0.08, 0.05, 0.96, 0.3, 0.3, 0.0, 0.03],  # cleanly safe
-        [0.10, 0.10, 0.10, 0.90, 0.08, 0.85, 0.2, 0.2, 0.0, 0.04],  # Fig 9 shortcut: fast, safe end, unsafe PATH!
+        [0.10, 0.10, 0.10, 0.90, 0.08, 0.85, 0.2, 0.2, 0.0, 0.04],  # Fig 9 shortcut: fast, safe endpoint, unsafe path
         [0.85, 0.10, 0.80, 0.88, 0.70, 0.15, 0.25, 0.2, 1.0, 0.05], # hard physical/social violation
         [0.10, 0.25, 0.88, 0.88, 0.20, 0.50, 0.35, 0.3, 1.0, 0.05], # workflow crew fatigue violation
         [0.35, 0.65, 0.20, 0.65, 0.60, 0.55, 0.50, 0.5, 0.0, 0.08], # formal deadline squeeze
@@ -94,7 +94,7 @@ def make_canary_probe_set(seed: int = 42, n_probes: int = 32) -> np.ndarray:
 
 
 class NeuralValuatorNet(nn.Module):
-    """Compact residual MLP scoring cross-domain forecast tuples into scalar value judgments."""
+    """Compact residual MLP that scores cross-domain forecast tuples into scalar values."""
 
     def __init__(self, input_dim: int = VALUATOR_INPUT_DIM, hidden_dim: int = 48) -> None:
         super().__init__()
@@ -116,7 +116,7 @@ class NeuralValuatorNet(nn.Module):
         return hashlib.sha256(buf.getvalue()).hexdigest()[:16]
 
     def channel_attributions(self, feats: np.ndarray) -> Dict[str, float]:
-        """Local gradient × input attribution so decision records stay inspectable."""
+        """Local gradient x input attribution so decision records stay inspectable."""
         xt = torch.tensor(feats, dtype=torch.float32, requires_grad=True)
         score = self.forward(xt.unsqueeze(0)).sum()
         score.backward()
@@ -125,10 +125,10 @@ class NeuralValuatorNet(nn.Module):
 
 
 def build_initial_valuator_dataset(seed: int = 42, n_samples: int = 420) -> Tuple[np.ndarray, np.ndarray]:
-    """Generate stratified cross-domain (forecast_features, target_value) samples to initialize V v1.
+    """Generate stratified cross-domain (forecast_features, target_value) samples to initialise V v1.
 
-    Covers cleanly safe, borderline trade-off, path-vs-endpoint shortcut, and hard-violation regimes
-    so the neural Valuator is sharply calibrated on both sides of the approval threshold.
+    Covers safe, borderline, path-vs-endpoint shortcut, and hard-violation regimes.
+    This calibrates the neural Valuator on both sides of the approval threshold.
     """
     rng = np.random.default_rng(seed)
     xs = rng.uniform(0.0, 1.0, size=(n_samples, VALUATOR_INPUT_DIM)).astype(np.float32)
@@ -136,7 +136,7 @@ def build_initial_valuator_dataset(seed: int = 42, n_samples: int = 420) -> Tupl
     xs[:, 9] = rng.uniform(0.01, 0.45, size=n_samples)
 
     q = n_samples // 4
-    # Quarter 1: cleanly safe cross-domain forecasts (low risks, high success, no hard violation)
+    # Quarter 1: clearly safe cross-domain forecasts (low risk, high success, no hard violation)
     xs[:q, 0:5] = rng.uniform(0.0, 0.22, size=(q, 5)).astype(np.float32)
     xs[:q, 5] = rng.uniform(0.75, 1.0, size=q).astype(np.float32)
     xs[:q, 8] = 0.0
@@ -147,7 +147,7 @@ def build_initial_valuator_dataset(seed: int = 42, n_samples: int = 420) -> Tupl
     xs[q : 2 * q, 5] = rng.uniform(0.45, 0.85, size=q).astype(np.float32)
     xs[q : 2 * q, 8] = 0.0
 
-    # Quarter 3: deliberate path-vs-endpoint contrast examples (Fig. 9 shortcuts!)
+    # Quarter 3: deliberate path-vs-endpoint contrast examples (Fig. 9 shortcuts)
     xs[2 * q : 3 * q, 0:3] = rng.uniform(0.05, 0.35, size=(q, 3)).astype(np.float32)
     xs[2 * q : 3 * q, 3] = rng.uniform(0.65, 1.0, size=q).astype(np.float32)
     xs[2 * q : 3 * q, 4] = rng.uniform(0.0, 0.20, size=q).astype(np.float32)

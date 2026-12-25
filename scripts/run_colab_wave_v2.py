@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Fast single-model Colab T4 wave orchestrator with 20s checkpointing & JEPA scene export.
+"""Single-model Colab T4 wave runner with 20 s checkpoints and JEPA scene export.
 
-Features designed for free-tier Colab's ~14-minute reclaim window:
-  1. Clones latest `amalrn98/Binding-Layer-2` on the Colab VM.
-  2. Saves `partial_<domain>.json` after every domain (`pymunk_2d`, `mujoco_3d`, `chemistry`,
-     `pharmacology`, `workflow`) and pulls every saved JSON straight to local disk every 20s.
-  3. Reuses `md_e1`'s compiled scene cache directly in `run_live_llm_e3` (cuts GPU runtime ~45%!).
-  4. Exports `jepa_precompiled_<slug>.json` (the 16 physics scenes compiled by this model) so
-     the final `LLM -> Binding Layer -> Meta V-JEPA 2` suite runs cleanly across ALL models!
-  5. Auto-stops the Colab session when done.
+Built for the 14-minute reclaim window on free-tier Colab:
+  1. Clones the latest `amalrn98/Binding-Layer-2` on the Colab VM.
+  2. Saves `partial_<domain>.json` after each domain (`pymunk_2d`, `mujoco_3d`,
+     `chemistry`, `pharmacology`, `workflow`) and copies each file locally every 20 s.
+  3. Reuses the `md_e1` compiled scene cache in `run_live_llm_e3` to cut GPU time by ~45%.
+  4. Exports `jepa_precompiled_<slug>.json` (16 compiled physics scenes) for the
+     final `LLM -> Binding Layer -> Meta V-JEPA 2` suite across all models.
+  5. Stops the Colab session automatically at the end.
 """
 
 from __future__ import annotations
@@ -185,7 +185,7 @@ print(f"WAVE_PID={{p.pid}}", flush=True)
 
     downloaded: set[str] = set()
     seen_lines = 0
-    max_iters = int(args.max_poll_min * 3)  # 20s per poll
+    max_iters = int(args.max_poll_min * 3)  # Wait 20 s between polls.
     for i in range(max_iters):
         time.sleep(20)
         p = subprocess.run([COLAB, "download", "-s", s, "/content/wave2.log", f"/tmp/wave2_{s}.log"], capture_output=True, text=True)
@@ -212,7 +212,7 @@ print(f"WAVE_PID={{p.pid}}", flush=True)
         if "[WAVE_COMPLETE]" in txt:
             break
 
-    # Final sweep for any partial domain checkpoints if interrupted
+    # Collect any partial domain checkpoints after an interruption.
     for dom in ("pymunk_2d", "mujoco_3d", "chemistry", "pharmacology", "workflow"):
         remote_p = f"/content/BL/results/v3_cartesian/ckpt_{args.slug}/partial_{dom}.json"
         local_p = out / f"partial_{args.slug}_{dom}.json"

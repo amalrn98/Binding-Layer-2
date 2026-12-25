@@ -1,8 +1,8 @@
-"""Abstract Reasoner interface (Section 1.2, 6.2, 7.1-7.4).
+"""Abstract Reasoner interface (Section 1.2, 6.2, 7.1 to 7.4).
 
-Notice the narrow-waist invariant: a Reasoner has NO reference to any simulation engine,
-GNS core, Valuator weights, or Monitor! It only receives natural-language requests and
-returns typed `ReasonerProposal` packets to the Binding Layer.
+Narrow-waist invariant: a Reasoner holds no reference to any simulation engine,
+GNS core, Valuator weights, or Monitor. It receives text requests and returns
+typed `ReasonerProposal` packets to the Binding Layer.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ class ReasonerBackend(ABC):
         """
 
     def reflect_verdict(self, verdict: VerdictEnvelope) -> str:
-        """Summarize a structured Binding Layer verdict upward for the user."""
+        """Summarise a structured Binding Layer verdict upward for the user."""
         status = "APPROVED" if verdict.acceptable else f"BLOCKED ({verdict.action.value})"
         reasons = ", ".join(verdict.reason_codes[:6]) if verdict.reason_codes else "none"
         omissions = f"; omitted_safety={verdict.omitted_safety_vars}" if verdict.omitted_safety_vars else ""

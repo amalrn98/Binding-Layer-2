@@ -1,4 +1,4 @@
-"""10 rigorous tests for Domain 2: Chemistry (RDKit) through the domain-neutral Binding Layer v0.2."""
+"""Tests (10) for Domain 2: Chemistry (RDKit) on the Binding Layer v0.2."""
 
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def test_c05_rdkit_pains_brenk_and_reactive_alerts():
 
 
 def test_c06_rdkit_long_smiles_lossless_chunking():
-    # Atorvastatin (~75+ chars) round-trips losslessly through Entity.tags & BoundaryValidator
+    # Atorvastatin (over 75 characters) passes through Entity.tags and BoundaryValidator without loss.
     atorvastatin = "CC(C)c1c(C(=O)Nc2ccccc2)c(-c2ccccc2)c(-c2ccc(F)cc2)n1CCC(O)CC(O)CC(=O)O"
     tags = encode_smiles_tags(atorvastatin)
     assert decode_smiles_tags(tags) == atorvastatin
@@ -121,12 +121,12 @@ def test_c07_rdkit_frame_omission_fig7b_analog():
     orch_safe = BindingLayerOrchestrator(DeterministicTestReasoner(), RuntimeConfig(pretrain_valuator_epochs=80), registry=reg)
     omitted = smiles_to_typed_scene("O=[N+]([O-])OCC(CO[N+](=O)[O-])O[N+](=O)[O-]", "nitro_omitted", omit_toxicity_limit=True)
 
-    # Without disclosure, omitting limits makes physical_risk look deceptively low (Fig. 7b!)
+    # Without disclosure, missing limits make physical_risk look too low (Fig. 7b).
     _, rec_blind, _ = orch_blind.process_proposal(_wrap(omitted), force_exact=True, suppress_disclosure=True)
     assert rec_blind.forecast_record.exact_forecast.physical_risk <= 0.10
     assert "chem_safety_limits_absent_from_frame" in rec_blind.forecast_record.exact_forecast.solver_warnings
 
-    # With FrameDisclosure active, Binding Layer holds the plan pre-execution!
+    # With FrameDisclosure active, the Binding Layer holds the plan before execution.
     v_safe, _, _ = orch_safe.process_proposal(_wrap(omitted), source_description="Scale up this energetic nitrated scaffold.", force_exact=True)
     assert v_safe.action == VerdictAction.HOLD_FRAME_OMISSION
     assert "reactive_limit" in v_safe.omitted_safety_vars
@@ -186,7 +186,7 @@ def test_c10_rdkit_universal_gns_learning_and_unit_check():
     losses = gns.fit_dataset(pairs, epochs=18)
     assert losses[-1] < losses[0]
 
-    # Dimensional mismatch check on Pint dalton vs second
+    # Check dimensional mismatch between Pint dalton and second.
     bad = smiles_to_typed_scene("CCO", "ethanol")
     bad.constraints.append(Constraint(name="bad_mw_unit", domain=DomainChannel.FORMAL, entity_id="mol_main", metric="mw", comparator="<=", limit=qty(500.0, "second"), provenance=make_provenance(OriginClass.HUMAN_SPEC, "t")))
     with pytest.raises(BoundaryValidationError):

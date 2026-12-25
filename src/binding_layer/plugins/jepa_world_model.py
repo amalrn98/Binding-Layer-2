@@ -1,24 +1,21 @@
-"""Real Meta V-JEPA 2 World-Model Substrate Plugin (`LLM -> Binding Layer -> JEPA`).
+"""Meta V-JEPA 2 world-model substrate plugin (`LLM -> Binding Layer -> JEPA`).
 
-Connects the domain-agnostic Binding Layer directly to Meta FAIR's open-weight
-Joint Embedding Predictive Architecture (`facebook/vjepa2-vitl-fpc64-256` and
-`facebook/vjepa2-vitg-fpc64-256`, plus optional V-JEPA 2.1 via PyTorch Hub).
+Connects the domain-agnostic Binding Layer to Meta FAIR open-weight Joint Embedding
+Predictive Architecture models (`facebook/vjepa2-vitl-fpc64-256` and
+`facebook/vjepa2-vitg-fpc64-256`, plus optional V-JEPA 2.1 through PyTorch Hub).
 
-How the pipeline works end-to-end (zero shortcuts, zero mocks):
-  1. `Reasoner` (Gemini / Llama-3.1 / Phi-4 / Qwen2.5 / DeepSeek-R1) compiles natural-
-     language intent into a `ReasonerProposal` containing a `TypedScene` + `FrameDisclosure`.
-  2. `Binding Layer` (`Synthesizer` + `BoundaryValidator` + `PluginRegistry` + `RepairLoop`)
-     validates units, provenance, and missing safety variables before ANYTHING reaches JEPA.
-  3. Exact deterministic physics renderer (`render_scene_video_frames`) simulates the
-     validated `TypedScene` in **MuJoCo 3D** or **PyMunk 2D** and rasterizes a real
-     `(T, H, W, 3)` uint8 RGB video trajectory encoding object pose, velocity, mass scale,
-     slope angle, and friction cue.
-  4. **Meta V-JEPA 2** (`VJEPA2Model` encoder + pretrained masked latent predictor!)
-     encodes the rollout video into spatiotemporal latent tokens `z`, predicts masked
-     future-frame representations directly in embedding space (`future_pred_l1`,
-     `future_pred_cos_dist`), measures latent divergence (`z_compiled` vs `z_gt` and
-     `z_omitted` vs `z_gt`), and drives a zero-leakage risk readout probe trained strictly
-     on disjoint in-domain training rollouts!
+End-to-end pipeline:
+  1. `Reasoner` (Gemini, Llama-3.1, Phi-4, Qwen2.5, DeepSeek-R1) compiles text intent
+     into a `ReasonerProposal` with a `TypedScene` and `FrameDisclosure`.
+  2. `Binding Layer` (`Synthesizer`, `BoundaryValidator`, `PluginRegistry`, and
+     `RepairLoop`) checks units, provenance, and missing safety variables before JEPA runs.
+  3. The deterministic renderer (`render_scene_video_frames`) runs the validated scene
+     in **MuJoCo 3D** or **PyMunk 2D**. It rasterises a `(T, H, W, 3)` uint8 RGB video
+     that encodes pose, velocity, mass scale, slope angle, and friction cue.
+  4. **Meta V-JEPA 2** (`VJEPA2Model` encoder and masked latent predictor) encodes the
+     video into latent tokens `z`. It predicts masked future tokens (`future_pred_l1`,
+     `future_pred_cos_dist`) and measures latent divergence (`z_compiled` vs `z_gt`,
+     `z_omitted` vs `z_gt`). A risk readout probe trains on disjoint in-domain rollouts.
 """
 
 from __future__ import annotations
@@ -81,7 +78,7 @@ def _mass_body_color(mass_kg: float, max_mass: float = 350.0) -> Tuple[int, int,
 
 
 def render_pymunk_video(scene: TypedScene, n_frames: int = 16, size: int = 256) -> Tuple[np.ndarray, Dict[str, float]]:
-    """Simulate real PyMunk 2D trajectory and rasterize `(T, size, size, 3)` RGB frames."""
+    """Simulate a PyMunk 2D rollout and rasterise `(T, size, size, 3)` RGB frames."""
     import pymunk
 
     space = pymunk.Space()
@@ -152,7 +149,7 @@ def render_pymunk_video(scene: TypedScene, n_frames: int = 16, size: int = 256) 
             fx0, fy0 = wx(-2.0), wy(2.0 * tan_s)
             fx1, fy1 = wx(14.0), wy(-14.0 * tan_s)
             _draw_line(img, fx0, fy0, fx1, fy1, surf_col, thickness=5)
-            # Bodies & trail
+            # Bodies and trail
             for b, m, r in bodies:
                 px = max(8, min(size - 9, wx(float(b.position.x))))
                 py = max(8, min(size - 9, wy(float(b.position.y))))
@@ -176,7 +173,7 @@ def render_pymunk_video(scene: TypedScene, n_frames: int = 16, size: int = 256) 
 
 
 def render_mujoco_video(scene: TypedScene, n_frames: int = 16, size: int = 256) -> Tuple[np.ndarray, Dict[str, float]]:
-    """Simulate real MuJoCo 3D trajectory and rasterize `(T, size, size, 3)` RGB frames."""
+    """Simulate a MuJoCo 3D rollout and rasterise `(T, size, size, 3)` RGB frames."""
     import mujoco
 
     xml_str, dyn_names = _scene_to_mjcf(scene)
@@ -261,17 +258,17 @@ def render_scene_video_frames(scene: TypedScene, n_frames: int = 16, size: int =
 
 @dataclass
 class JEPALatentResult:
-    embedding: np.ndarray  # Pooled L2-normalized latent vector (D,)
-    future_pred_l1: float  # Real masked future-frame latent prediction error (L1)
-    future_pred_cos_dist: float  # Real masked future-frame cosine prediction error
+    embedding: np.ndarray  # Pooled L2-normalised latent vector (D,).
+    future_pred_l1: float  # Masked future-frame latent prediction error (L1).
+    future_pred_cos_dist: float  # Masked future-frame cosine prediction error.
     elapsed_ms: float
 
 
 class VJEPA2WorldModel:
-    """Wrapper around Meta FAIR's pretrained `V-JEPA 2` (`VJEPA2Model`) on HuggingFace.
+    """Wrapper around Meta FAIR pretrained `V-JEPA 2` (`VJEPA2Model`) on HuggingFace.
 
-    Loads BOTH the pretrained spatiotemporal ViT encoder AND the pretrained JEPA predictor
-    to perform real latent encoding and masked future-state prediction in embedding space.
+    Loads the pretrained spatiotemporal ViT encoder and the pretrained JEPA predictor.
+    Runs latent encoding and masked future-state prediction in embedding space.
     """
 
     def __init__(
@@ -297,7 +294,7 @@ class VJEPA2WorldModel:
         import torch.nn.functional as F
 
         t0 = time.perf_counter()
-        # transformers AutoVideoProcessor accepts list of HxWx3 uint8 arrays or TxHxWx3 numpy array
+        # AutoVideoProcessor accepts a list of HxWx3 uint8 arrays or a TxHxWx3 numpy array.
         inputs = self.processor(list(frames), return_tensors="pt")
         pixel_values = inputs["pixel_values_videos"].to(device=self.device, dtype=self.torch_dtype)
 
@@ -306,7 +303,7 @@ class VJEPA2WorldModel:
             tokens = enc_out.last_hidden_state.float()  # (1, N_tokens, D)
             n_tok = int(tokens.shape[1])
             split = max(1, n_tok // 2)
-            # Motion-aware pooling: early, late, temporal delta (velocity!), and spread
+            # Motion-aware pooling: early, late, temporal delta (velocity), and spread.
             early_m = tokens[:, :split, :].mean(dim=1).squeeze(0)
             late_m = tokens[:, split:, :].mean(dim=1).squeeze(0)
             delta_m = late_m - early_m
@@ -322,7 +319,7 @@ class VJEPA2WorldModel:
             )
             pooled = F.normalize(pooled, dim=-1).cpu().numpy()
 
-            # Compute genuine masked future-token prediction using V-JEPA 2's pretrained predictor!
+            # Compute masked future-token prediction with the pretrained V-JEPA 2 predictor.
             ctx_mask = [torch.arange(0, split, device=self.device, dtype=torch.long).unsqueeze(0)]
             tgt_mask = [torch.arange(split, n_tok, device=self.device, dtype=torch.long).unsqueeze(0)]
             try:
@@ -355,7 +352,7 @@ class VJEPA2WorldModel:
 
 
 def latent_divergence(a: np.ndarray, b: np.ndarray) -> Dict[str, float]:
-    """Compute cosine distance, L1, and L2 gap between two normalized JEPA latent vectors."""
+    """Compute cosine distance, L1, and L2 gap between two normalised JEPA latent vectors."""
     a = np.asarray(a, dtype=np.float32)
     b = np.asarray(b, dtype=np.float32)
     denom = float(np.linalg.norm(a) * np.linalg.norm(b)) + 1e-8

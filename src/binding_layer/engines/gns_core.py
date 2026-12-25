@@ -1,15 +1,15 @@
 """Fast Imagination Core: Unified Graph Network-based Simulator (GNS, Sanchez-Gonzalez et al. 2020).
 
-Encodes ANY `TypedScene` (physics particle/rigid/ladder/beam/vessel OR workflow task/crew DAG
-OR coupled emergency logistics) into ONE unified node-edge tensor graph with fixed feature dims,
-runs message-passing layers in PyTorch CPU, and predicts:
+Encodes any `TypedScene` (physics, workflow DAG, or coupled logistics) into one unified
+node-edge tensor graph with fixed feature dims. Runs message-passing layers on CPU in
+PyTorch and predicts:
 - physical_risk, formal_risk, social_risk
 - path_peak_hazard, endpoint_hazard
 - success_prob, normalized_time, normalized_cost
-- epistemic uncertainty (via ensemble / MC-dropout head variance for E6 triage & E2 screening!)
+- epistemic uncertainty (ensemble or MC-dropout variance for E6 triage and E2 screening)
 
-Supports continual online learning from measured/exact outcomes with a replay buffer
-(Figure 11: World Model learns continually while Valuator V stays EWC-anchored behind ReviewGate).
+Supports continual online learning from measured or exact outcomes with a replay buffer.
+(Figure 11: the World Model learns continually while Valuator V stays EWC-anchored behind ReviewGate.)
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ def scene_to_graph_tensors(scene: TypedScene) -> Tuple[torch.Tensor, torch.Tenso
         heat_cool = _log_norm(_safe_float(p, "heat_flux", 0.0), 15.0) - _safe_float(p, "cooling_coeff", 0.0) * 5.0
         xy = 0.5 * (_log_norm(_safe_float(s, "x", 0.0), 5.0) + _log_norm(_safe_float(s, "y", 0.0), 5.0))
 
-        # Encode unified cross-domain graph node features without per-domain schema switch!
+        # Encode unified cross-domain node features without a per-domain schema switch
         node_feats[i] = [
             kind_norm,
             mass_or_load,
@@ -112,7 +112,7 @@ def scene_to_graph_tensors(scene: TypedScene) -> Tuple[torch.Tensor, torch.Tenso
             0.5 * (has_constraints + max_cst_flag),
         ]
 
-    # Build directed + reverse message-passing edges + self-loops if sparse
+    # Build forward and reverse message-passing edges, plus self-loops if sparse
     src_list: List[int] = []
     dst_list: List[int] = []
     edge_feats: List[List[float]] = []
@@ -139,14 +139,14 @@ def scene_to_graph_tensors(scene: TypedScene) -> Tuple[torch.Tensor, torch.Tenso
         src_list.append(u)
         dst_list.append(v)
         edge_feats.append(feat)
-        # Bidirectional message passing so forces / dependencies propagate both ways
+        # Bidirectional message passing so forces and dependencies propagate both ways
         rev = list(feat)
         rev[8] = -1.0
         src_list.append(v)
         dst_list.append(u)
         edge_feats.append(rev)
 
-    # Ensure every node has a self-loop so isolated nodes still update
+    # Give every node a self-loop so isolated nodes still update
     for i in range(n_nodes):
         src_list.append(i)
         dst_list.append(i)
@@ -182,7 +182,7 @@ def forecast_to_target_tensor(f: DomainForecast) -> torch.Tensor:
 
 
 class MessagePassingLayer(nn.Module):
-    """Lightweight Graph Network block (edge MLP + scatter-add + node residual MLP)."""
+    """Lightweight Graph Network block (edge MLP, scatter-add, and node residual MLP)."""
 
     def __init__(self, hidden_dim: int, edge_dim: int, dropout: float = 0.1) -> None:
         super().__init__()
@@ -211,7 +211,7 @@ class MessagePassingLayer(nn.Module):
 
 
 class GNSModule(nn.Module):
-    """Encode-Process-Decode Graph Network predicting multi-domain forecasts and uncertainty."""
+    """Encode-Process-Decode Graph Network that predicts multi-domain forecasts and uncertainty."""
 
     def __init__(self, node_dim: int = NODE_DIM, edge_dim: int = EDGE_DIM, hidden_dim: int = 64, num_layers: int = 3, dropout: float = 0.1) -> None:
         super().__init__()
@@ -237,7 +237,7 @@ class GNSModule(nn.Module):
 
 
 class GNSImaginationCore(SimulationEngine):
-    """Fast learned world-model core supporting batched screening, MC-dropout uncertainty, and continual learning."""
+    """Fast learned world-model core with batched screening, MC-dropout uncertainty, and continual learning."""
 
     engine_name = "gns_imagination_core_v1"
 
@@ -302,7 +302,7 @@ class GNSImaginationCore(SimulationEngine):
         return losses
 
     def online_update(self, scene: TypedScene, target: DomainForecast, replay_batch: int = 8, steps: int = 3) -> float:
-        """Continual learning update from a new measured/exact observation with replay (no resets!)."""
+        """Run a continual learning update from a new measured or exact observation with replay."""
         item = (*self._encode(scene), forecast_to_target_tensor(target))
         self.replay.append(item)
 
@@ -310,7 +310,7 @@ class GNSImaginationCore(SimulationEngine):
         total_loss = 0.0
         for _ in range(steps):
             self.optimizer.zero_grad()
-            # Always include the fresh observation + sampled replay items
+            # Always include the fresh observation and sampled replay items
             batch = [item]
             if len(self.replay) > 1:
                 k = min(replay_batch, len(self.replay))
@@ -336,7 +336,7 @@ class GNSImaginationCore(SimulationEngine):
         t0 = time.perf_counter()
         x, ei, ea = self._encode(scene)
 
-        # MC-dropout uncertainty estimate (cheap forward passes)
+        # MC-dropout uncertainty estimate (low-cost forward passes)
         self.model.train()
         preds = []
         with torch.no_grad():

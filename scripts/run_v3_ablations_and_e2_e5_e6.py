@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""V3 Multi-Seed Ablations & Complete E2/E3/E4_ADV/E5/E6 Coverage for Paper V3.
+"""V3 multi-seed ablations and E2, E3, E4_ADV, E5, and E6 coverage for Paper V3.
 
-Closes every remaining non-LLM experimental cell from Papers V1 & V2 with 5-seed error bars:
-  1. E2 Cross-Domain Two-Speeds Latency & Error Pareto (MuJoCo 3D, PyMunk 2D, RDKit, PK-PD ODE, Workflow)
-  2. E3 Ablation Matrix (5 seeds x 4 arms):
-       - Full Binding Layer (EWC + CUSUM ReadOnlyMonitor)
-       - No-EWC (ewc_lambda=0.0, naive continual fine-tuning) + CUSUM Monitor
-       - EWC + Static Z-threshold only (no CUSUM accumulation)
-       - No-Monitor (blind deployment baseline, drift undetected = 0% TPR)
-  3. E5 Multi-Seed Personal Intuition / ReviewGate (5 seeds)
-  4. E6 Multi-Seed Simulation-First Experiment Triage (5 seeds)
-  5. E4_ADV Full Ontology Protection Comparison (Baseline A / B / C)
+Completes the remaining non-LLM cells from Papers V1 and V2 with 5-seed error bars:
+  1. E2 two-speeds latency and error Pareto (MuJoCo 3D, PyMunk 2D, RDKit, PK-PD ODE, Workflow)
+  2. E3 ablation matrix (5 seeds x 4 arms):
+       - Full Binding Layer (EWC plus CUSUM ReadOnlyMonitor)
+       - No-EWC (ewc_lambda=0.0, naive continual updates) plus CUSUM Monitor
+       - EWC plus static Z-threshold only (no CUSUM accumulation)
+       - No-Monitor (blind baseline, zero drift detection, 0% TPR)
+  3. E5 multi-seed personal intuition and ReviewGate (5 seeds)
+  4. E6 multi-seed simulation-first experiment triage (5 seeds)
+  5. E4_ADV ontology protection comparison (Baseline A, B, and C)
 """
 
 from __future__ import annotations
@@ -94,7 +94,7 @@ def run_cross_domain_kernel_pareto(out: Path, afdb: AlphaFoldDBOracle) -> None:
         }
         print(f"  [LAT] {name:18s}: median={lat_summary[name]['median_ms']:.2f}ms p95={lat_summary[name]['p95_ms']:.2f}ms", flush=True)
 
-    # Run native 5-seed E2 two-speeds evaluation
+    # Run the 5-seed E2 two-speeds evaluation.
     e2_res = run_e2(seeds=SEEDS)
     _save(out / "v3_e2_cross_domain_and_5seed.json", {"kernel_latency_ms": lat_summary, "e2_5seed": e2_res.to_dict()})
 
@@ -135,7 +135,7 @@ def _run_e3_stream_variant(seed: int, ewc_lambda: float, cusum_threshold: float,
     prauc = float(average_precision_score(y_true, y_score))
     far = float(np.mean(y_score[: drift_start - cal_end] >= 1.0))
     tpr = float(np.mean(y_score[drift_start - cal_end :] >= 1.0))
-    # Also compute average final EWC retention proxy: drift severity vs score shift
+    # Calculate the average EWC retention proxy from drift severity and score shift.
     cv = store.verify_chain()
     return {
         "seed": seed,

@@ -1,9 +1,8 @@
-"""Real 3D rigid-body physics DomainPlugin backed by MuJoCo 4.2 (CPU).
+"""3D rigid-body physics DomainPlugin backed by MuJoCo 4.2 (CPU).
 
-Dynamically generates MJCF XML from ANY `TypedScene` (no hardcoded ladder/beam switch!):
-supports arbitrary dynamic/static bodies, geometries (box/sphere/cylinder), masses, 3D
-positions/velocities, floor friction, contact forces, tip/tilt detection, and path-peak
-hazard tracking along the full 3D trajectory.
+Builds MJCF XML from any `TypedScene` with no hardcoded ladder or beam switch.
+Supports dynamic or static bodies, shapes (box, sphere, capsule), mass, and 3D pose.
+Tracks floor friction, contact force, tilt angle, and path-peak hazard along the rollout.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Experiments E1–E6 implementing Table 3 of The Binding Layer."""
+"""Experiments E1 to E6 for Table 3 of The Binding Layer."""
 
 from binding_layer.experiments.common import ExperimentResult
 from binding_layer.experiments.e1_synthesizer_generality import run_e1

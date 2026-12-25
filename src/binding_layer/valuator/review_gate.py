@@ -11,7 +11,7 @@ from binding_layer.valuator.ewc import EWCValuator
 
 
 class ReviewGate:
-    """Gates all versioned anchor promotions of Valuator V and records full rollback history."""
+    """Controls all versioned anchor promotions of Valuator V and stores full rollback history."""
 
     def __init__(self, valuator: EWCValuator) -> None:
         self.valuator = valuator
@@ -28,7 +28,7 @@ class ReviewGate:
         return list(self._proposals.values())
 
     def propose_current_state(self, reason_code: str, monitor_alert_count: int = 0) -> ReviewGateProposal:
-        """Create an inspectable diff proposal comparing current EWC-updated V against the reviewed anchor."""
+        """Create an inspectable diff proposal that compares current EWC-updated V with the reviewed anchor."""
         cand_ver = f"v{len(self._version_order) + 1}.0.0"
         base_scores = self.valuator.baseline_canary_scores
         curr_scores = self.valuator.score_batch(self.valuator.canary_probes)
@@ -80,7 +80,7 @@ class ReviewGate:
         prop = self._proposals[update_id]
         if prop.status != "pending":
             raise ValueError(f"Proposal '{update_id}' is already {prop.status}.")
-        # Roll back live valuator weights immediately to the base approved checkpoint
+        # Roll back live Valuator weights immediately to the base approved checkpoint
         self.valuator.restore_state(self._history[prop.base_version])
         updated = prop.model_copy(update={"status": "rejected", "reviewer_id": reviewer_id, "review_note": note})
         self._proposals[update_id] = updated

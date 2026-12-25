@@ -1,4 +1,4 @@
-"""Pluggable remote/GPU Reasoner adapters: OpenAI-compatible (vLLM/Ollama/Colab/APIs) & HuggingFace Transformers."""
+"""Remote and GPU Reasoner adapters for OpenAI-compatible APIs and HuggingFace Transformers."""
 
 from __future__ import annotations
 
@@ -52,14 +52,14 @@ def _fallback_proposal(description: str, domain_hint: str | None, scenario_code:
 
 
 class OpenAICompatibleReasoner(ReasonerBackend):
-    """Connects to ANY OpenAI-compatible `/v1/chat/completions` endpoint.
+    """Connects to any OpenAI-compatible `/v1/chat/completions` endpoint.
 
-    Works seamlessly with:
+    Supported endpoints:
       - Google AI Studio Gemini OpenAI-compat (`https://generativelanguage.googleapis.com/v1beta/openai/`)
-      - Colab GPU vLLM / Ollama tunnels
+      - Colab GPU vLLM or Ollama tunnels
       - Local Ollama (`http://localhost:11434/v1`)
       - OpenAI, Together, Fireworks, Groq, OpenRouter
-    Uses Python stdlib `urllib` so zero extra client dependencies are required.
+    Uses Python stdlib `urllib` so it needs no extra client packages.
     """
 
     def __init__(
@@ -150,7 +150,7 @@ class OpenAICompatibleReasoner(ReasonerBackend):
 
 
 class TransformersReasoner(ReasonerBackend):
-    """HuggingFace Transformers backend ideal for Google Colab / cloud GPUs (1B–14B+ open models)."""
+    """HuggingFace Transformers backend for Google Colab and cloud GPUs (1B to 14B+ open models)."""
 
     def __init__(
         self,

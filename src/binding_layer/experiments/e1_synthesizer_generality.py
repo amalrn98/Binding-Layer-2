@@ -1,12 +1,12 @@
 """Experiment E1: Synthesizer Generality (Table 3).
 
-Tests whether ONE Reasoner + ONE unified TypedScene representation + ONE GNS core
-(trained ONLY on in-domain scenes: ladder, ramp, workflow) generalizes to HELD-OUT domains
-(beam/crane, thermal-pressure vessel, coupled emergency logistics).
+Tests if one Reasoner, one unified TypedScene format, and one GNS core generalise
+from in-domain scenes (ladder, ramp, workflow) to held-out domains (beam/crane,
+thermal-pressure vessel, and coupled emergency logistics).
 Compares:
-  - LLM-compiled scenes -> unified GNS core rollout error vs exact ground truth
-  - Hand-built scenes -> unified GNS core rollout error vs exact ground truth
-  - No-simulation baseline (constant mean risk predictor)
+  - LLM-compiled scenes: unified GNS core rollout error against exact ground truth
+  - Hand-built scenes: unified GNS core rollout error against exact ground truth
+  - No-simulation baseline: constant mean risk predictor
 """
 
 from __future__ import annotations
@@ -39,13 +39,13 @@ def run_e1(
     validator = BoundaryValidator()
     synth = Synthesizer(validator=validator)
 
-    # Train ONE GNS core strictly on in-domain scenes (excludes beam, vessel, coupled logistics!)
+    # Train one GNS core on in-domain scenes only (exclude beam, vessel, and coupled logistics).
     train_scenes = generate_training_scenes(seed=seed, n_per_family=n_train_per_family)
     train_pairs = [(sc, exact.simulate(sc)) for sc in train_scenes]
     gns = GNSImaginationCore(hidden_dim=64, num_layers=3, seed=seed)
     gns.fit_dataset(train_pairs, epochs=gns_epochs)
 
-    # Compute honest no-simulation baseline (training-set mean risk vector)
+    # Calculate the no-simulation baseline from the mean risk vector of the training set.
     train_risks = np.stack([_risk_vec(fc) for _, fc in train_pairs], axis=0)
     mean_risk = train_risks.mean(axis=0)
 
@@ -62,12 +62,12 @@ def run_e1(
         gt_f = exact.simulate(smp.ground_truth_scene)
         gt_v = _risk_vec(gt_f)
 
-        # Hand-built scene run through the exact same GNS core
+        # Run the hand-built scene through the same GNS core.
         hand_f = gns.simulate(smp.ground_truth_scene)
         hand_err = float(np.mean(np.abs(_risk_vec(hand_f) - gt_v)))
         base_err = float(np.mean(np.abs(mean_risk - gt_v)))
 
-        # Reasoner compiles raw natural-language text (NO ground-truth scene passed for real LLM!)
+        # The Reasoner compiles raw text. Real LLMs do not receive the ground-truth scene.
         is_test_backend = reasoner.backend_name == "deterministic_test"
         prop, parse_ok, note = reasoner.compile_description(
             description=smp.description,

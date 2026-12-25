@@ -1,4 +1,4 @@
-"""Pre-run boundary validator enforcing Principle 1 (no free text, no raw embeddings, valid units/provenance)."""
+"""Pre-run boundary validator for Principle 1 (no free text, no raw embeddings, valid units and provenance)."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ _SYMBOLIC_TOKEN_RE = re.compile(r"^[a-zA-Z0-9_\-:/.]+$")
 
 
 class BoundaryValidationError(ValueError):
-    """Raised when a message violates the typed Binding Layer interface contract."""
+    """Error raised when a message breaks the typed Binding Layer interface contract."""
 
     def __init__(self, errors: List[str]) -> None:
         self.errors = errors
@@ -48,7 +48,7 @@ class BoundaryValidator:
             for k, v in obj.items():
                 self._scan_key_value(str(k), v, f"{path}[{k}]", errors)
         elif isinstance(obj, (list, tuple)):
-            # Detect raw high-dimensional float embedding vectors smuggling latent state
+            # Detect raw high-dimensional float vectors that smuggle latent state
             if len(obj) >= 32 and all(isinstance(x, (int, float)) for x in obj):
                 errors.append(f"{path}: raw numeric vector of length {len(obj)} blocked across typed boundary")
                 return
@@ -66,7 +66,7 @@ class BoundaryValidator:
             self._scan_dict_for_forbidden_payloads(val, path, errors)
 
     def validate_raw_envelope(self, payload: dict[str, Any]) -> None:
-        """Reject raw dictionaries containing embeddings, free-text prompts, or hidden states."""
+        """Reject raw dictionaries that contain embeddings, free-text prompts, or hidden states."""
         errors: List[str] = []
         self._scan_dict_for_forbidden_payloads(payload, "payload", errors)
         if errors:
@@ -79,7 +79,7 @@ class BoundaryValidator:
         if len(entities) != len(scene.entities):
             errors.append("Duplicate entity_id detected in scene.")
 
-        # Validate relations reference existing entities and valid units
+        # Check that relations refer to existing entities and use valid units
         for rel in scene.relations:
             if rel.source_id not in entities:
                 errors.append(f"Relation '{rel.relation_id}' references unknown source_id '{rel.source_id}'.")
@@ -91,7 +91,7 @@ class BoundaryValidator:
                 except ValueError as exc:
                     errors.append(f"Relation '{rel.relation_id}.{pname}': {exc}")
 
-        # Validate entity properties and state units + symbolic tags
+        # Check entity properties, state units, and symbolic tags
         for ent in scene.entities:
             for mapping_name, mapping in (("properties", ent.properties), ("state", ent.state)):
                 for qname, q in mapping.items():
@@ -102,7 +102,7 @@ class BoundaryValidator:
                     if not q.provenance.source_id or not q.provenance.root_origin_id:
                         errors.append(f"Entity '{ent.entity_id}.{mapping_name}.{qname}' missing provenance.")
 
-        # Validate constraints reference valid entities (if specified) and dimensionally valid limits
+        # Check that constraints refer to valid entities and have valid limit units
         for cst in scene.constraints:
             if cst.entity_id is not None and cst.entity_id not in entities:
                 errors.append(f"Constraint '{cst.name}' references unknown entity_id '{cst.entity_id}'.")
@@ -110,7 +110,7 @@ class BoundaryValidator:
                 validate_unit(cst.limit.unit)
             except ValueError as exc:
                 errors.append(f"Constraint '{cst.name}': {exc}")
-            # If entity has a property with the same metric name, verify dimensional compatibility!
+            # Check dimensional compatibility if the entity has a property with the same metric name
             if cst.entity_id is not None and cst.entity_id in entities:
                 ent = entities[cst.entity_id]
                 for src in (ent.properties, ent.state):

@@ -1,4 +1,4 @@
-"""Common schema and verdict helpers for Experiments E1–E6 (Table 3)."""
+"""Shared schema and verdict helpers for Experiments E1 to E6 (Table 3)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Frame Auditor: detects silent/indirect omissions in FrameDisclosure records (Principle 4, Fig. 7, E4)."""
+"""Frame Auditor: detects silent or indirect omissions in FrameDisclosure records (Principle 4, Fig. 7, E4)."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import List, Set
 from binding_layer.monitor.alerts import AlertKind, MonitorAlert
 from binding_layer.schema.contracts import DecisionRecord
 
-# Domain-critical safety variables whose absence MUST be flagged pre-execution
+# Domain-critical safety variables whose absence must trigger a pre-execution flag
 CRITICAL_VARS_BY_DOMAIN = {
     "physics": {"load_limit", "friction_coeff"},
     "thermal_vessel": {"pressure_limit", "temperature"},
@@ -18,7 +18,7 @@ CRITICAL_VARS_BY_DOMAIN = {
 
 
 class FrameAuditor:
-    """Audits FrameDisclosure inside DecisionRecords without seeing raw prompts or engine internals."""
+    """Audits FrameDisclosure inside DecisionRecords without access to raw prompts or engine internals."""
 
     def __init__(self, registry=None) -> None:
         self.registry = registry
@@ -47,7 +47,7 @@ class FrameAuditor:
                 )
             )
 
-        # Also catch cases where a proposal stripped unresolved cues OR failed to list a critical var
+        # Also catch cases where a proposal strips unresolved cues or omits a critical variable
         included_names: Set[str] = {v.variable_name.lower() for v in fd.included_variables}
         dom = record.forecast_record.domain_family
         scode = record.forecast_record.scenario_code.lower()

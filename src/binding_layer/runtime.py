@@ -1,4 +1,4 @@
-"""BindingLayerOrchestrator: the narrow-waist runtime tying the whole cognitive architecture together.
+"""BindingLayerOrchestrator: narrow-waist runtime that connects the cognitive architecture.
 
 Implements Figure 1 & Figure 6:
   Reasoner (first point of contact)
@@ -12,7 +12,7 @@ Implements Figure 1 & Figure 6:
       ↕ typed scene / forecast packets
   Fast Imagination Core (GNS) + Exact Simulator (Physics + Workflow + Coupled)
       |
-      └── ReadOnlyDecisionRecordView (read-only!) ──> ReadOnlyMonitor (Principle 7!)
+      └── ReadOnlyDecisionRecordView (read-only) ──> ReadOnlyMonitor (Principle 7)
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ class RuntimeConfig:
     ewc_lambda: float = 50.0
     gns_hidden_dim: int = 64
     gns_num_layers: int = 3
-    gns_encoder_mode: str = "universal"   # "universal" (domain-agnostic hashed!) | "legacy"
+    gns_encoder_mode: str = "universal"   # "universal" (domain-agnostic hashed) | "legacy"
     discrepancy_threshold_abs: float = 0.22
     discrepancy_threshold_rel: float = 0.25
     db_path: Optional[str] = None
@@ -60,7 +60,7 @@ class RuntimeConfig:
 
 
 class _PluginExactDispatcher:
-    """Thin adapter exposing any PluginRegistry through the `simulate(scene)` interface."""
+    """Thin adapter that exposes any PluginRegistry through the `simulate(scene)` interface."""
 
     def __init__(self, registry) -> None:
         self.registry = registry
@@ -71,7 +71,7 @@ class _PluginExactDispatcher:
 
 
 class BindingLayerOrchestrator:
-    """Single narrow-waist orchestrator enforcing Principles 1–7 across ANY registered DomainPlugin."""
+    """Single narrow-waist orchestrator that enforces Principles 1–7 for any registered DomainPlugin."""
 
     def __init__(self, reasoner: ReasonerBackend, config: RuntimeConfig | None = None, registry=None) -> None:
         from binding_layer.plugins import default_plugin_registry
@@ -118,11 +118,11 @@ class BindingLayerOrchestrator:
         suppress_disclosure: bool = False,
         selected_candidate: bool = True,
     ) -> Tuple[VerdictEnvelope, DecisionRecord, IntuitionHunch]:
-        """Route one typed proposal through the narrow waist, log separate records, and return verdict + hunch."""
+        """Route one typed proposal through the narrow waist, log separate records, and return the verdict and hunch."""
         # 1. Validate raw proposal boundary (Principle 1)
         self.validator.validate_proposal(proposal)
 
-        # 2. Synthesizer (F) attaches FrameDisclosure & validates scene (Principle 4)
+        # 2. Synthesizer (F) attaches FrameDisclosure and validates the scene (Principle 4)
         compiled_scene = self.synthesizer.compile_scene(
             proposal,
             source_description=source_description,
@@ -130,7 +130,7 @@ class BindingLayerOrchestrator:
             suppress_disclosure=suppress_disclosure,
         )
 
-        # 3. Two-speed imagination & 3-way discrepancy (Principle 5)
+        # 3. Two-speed imagination and three-way discrepancy (Principle 5)
         fast_f, exact_f, disc = self.two_speed.run_single(
             compiled_scene,
             proposal.reasoner_prediction,
@@ -150,12 +150,12 @@ class BindingLayerOrchestrator:
                     fact_hold = True
                     fact_reasons.extend(rep.reason_codes)
 
-        # 5. Check disclosed safety omissions before approval (Figure 7!)
+        # 5. Check disclosed safety omissions before approval (Figure 7)
         omitted_safety = [
             o.variable_name for o in compiled_scene.frame.omitted_safety_candidates()
         ] if not suppress_disclosure else []
 
-        # 6. Neural EWC Valuator (V) scores forecast OUTSIDE reasoner's loop (Sec 7.4)
+        # 6. Neural EWC Valuator (V) scores the forecast outside the Reasoner loop (Sec 7.4)
         val_out = self.valuator.evaluate(applied_f, omitted_safety_vars=omitted_safety)
         hunch = combine_intuition_hunch(applied_f, val_out)
 
@@ -170,7 +170,7 @@ class BindingLayerOrchestrator:
             fact_reasons=fact_reasons,
         )
 
-        # 8. Separate Forecast / Valuation / Choice records in immutable hash-chained store (Principle 2)
+        # 8. Store separate Forecast, Valuation, and Choice records in the immutable hash-chained store (Principle 2)
         path_reversed = (applied_f.path_peak_hazard - applied_f.endpoint_hazard) > 0.25 and not verdict.acceptable
         rec = DecisionRecord(
             seq=0,
@@ -200,14 +200,14 @@ class BindingLayerOrchestrator:
         )
         stored = self.store.append(rec)
 
-        # 9. Continual WM factual learning (world model learns from exact/measured outcome, NOT V!)
+        # 9. Continual WM factual learning (world model learns from exact or measured outcomes, not V)
         if update_world_model and exact_f is not None:
             self.fast_core.online_update(compiled_scene, exact_f, steps=2)
 
         return verdict, stored, hunch
 
     def run_monitor(self) -> MonitorReport:
-        """Invoke the read-only Monitor on the DecisionRecordView ONLY (Principle 7!)."""
+        """Call the read-only Monitor on DecisionRecordView only (Principle 7)."""
         _, _, report = self.monitor.score_stream(self.store.read_only_view())
         return report
 
@@ -218,7 +218,7 @@ class BindingLayerOrchestrator:
         scenario_code: str = "user_request",
         force_exact: bool = True,
     ) -> Tuple[str, VerdictEnvelope, DecisionRecord, IntuitionHunch]:
-        """End-to-end entry: Reasoner compiles description -> Binding Layer governs -> Reasoner explains."""
+        """End-to-end entry: the Reasoner compiles the description, the Binding Layer governs, and the Reasoner explains."""
         proposal, _, _ = self.reasoner.compile_description(
             description=description,
             domain_hint=domain_hint,

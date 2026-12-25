@@ -1,13 +1,13 @@
-"""Experiment E6: Experiment Triage — Simulation First, Physical Experiments Last (Table 3, Fig. 4).
+"""Experiment E6: Experiment Triage, Simulation First and Physical Experiments Last (Table 3, Fig. 4).
 
-Uses a discovery benchmark with known ground truth AND a deliberate initial WM blind spot
-(hidden nonlinear synergy absent from prior lab history!).
+Uses a discovery benchmark with known ground truth and a deliberate initial WM blind spot
+(a hidden nonlinear synergy absent from prior lab history).
 Compares:
-  - Test-All: physical test on every hypothesis (100% recall, full physical cost)
-  - Sim-First (0% exploration budget): exploits initial WM predictions only — MISSES blind-spot discoveries!
-  - Sim-First + Exploration Budget (10%, 20%, 30%, 40%): reserves budget for uncertain & near-miss
-    ideas, updates the WM online from physical measurements, and recovers blind-spot discoveries
-    with far fewer physical tests!
+  - Test-All: tests every hypothesis physically (100% recall, full physical cost).
+  - Sim-First (0% exploration budget): uses initial WM predictions only and misses blind spots.
+  - Sim-First with exploration budget (10%, 20%, 30%, 40%): reserves budget for uncertain and
+    near-miss ideas. It updates the WM online from measurements and recovers blind-spot
+    discoveries with fewer physical tests.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from binding_layer.triage.bayesian_triage import BayesianExperimentTriage
 
 
 class _EnsembleWM:
-    """Compact 5-member PyTorch MLP world-model ensemble supplying mean & epistemic uncertainty."""
+    """Compact 5-member PyTorch MLP world-model ensemble that supplies mean and uncertainty."""
 
     def __init__(self, in_dim: int = 6, hidden: int = 32, n_members: int = 5, seed: int = 42) -> None:
         self.members: List[nn.Module] = []
@@ -95,7 +95,7 @@ def run_e6(
                     tested_mask[idx] = True
                     obs_X.append(ds.features[idx])
                     obs_y.append(ds.true_outcomes[idx])
-                # Anchor WM continually with real measured physical results!
+                # Update the WM with measured physical results.
                 wm.fit(np.stack(obs_X, axis=0), np.array(obs_y, dtype=np.float32), epochs=25)
 
             n_true_total = int(ds.is_true_discovery.sum())

@@ -1,7 +1,7 @@
 """Provenance tracking and independent-origin DAG utilities (Section 6.5, Figure 8).
 
-Tracks where every value came from so that three agreeing sources that trace back
-to the same bad dataset are counted as ONE effective source rather than three.
+Records the origin of every value. Three agreeing sources that trace back to the same
+bad dataset count as one effective source, not three.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def make_provenance(
     confidence: float = 1.0,
     verified: bool = False,
 ) -> ProvenanceRef:
-    """Convenience builder ensuring root_origin_id defaults cleanly to source_id."""
+    """Build a ProvenanceRef and default root_origin_id to source_id."""
     return ProvenanceRef(
         origin_class=origin_class,
         source_id=source_id,
@@ -81,7 +81,7 @@ def make_provenance(
 
 
 class ProvenanceGraph:
-    """Tracks provenance lineage across sources to compute truly independent origin counts."""
+    """Tracks provenance lineage across sources to count truly independent origins."""
 
     def __init__(self) -> None:
         self._nodes: Dict[str, ProvenanceRef] = {}
@@ -119,9 +119,9 @@ class ProvenanceGraph:
     def independent_root_groups(self, refs: Iterable[ProvenanceRef]) -> List[Set[str]]:
         """Group provenance references into disjoint root-origin connected components.
 
-        If three sources all trace back to `bad_dataset_v1`, returns ONE group.
-        If Reasoner prior, World Model, and Material Table each trace to distinct origins,
-        returns THREE groups.
+        If three sources all trace back to `bad_dataset_v1`, this method returns one group.
+        If the Reasoner prior, World Model, and Material Table trace to distinct origins,
+        this method returns three groups.
         """
         ref_list = list(refs)
         if not ref_list:

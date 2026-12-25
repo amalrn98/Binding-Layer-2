@@ -1,7 +1,6 @@
 """Local CPU open-weights LLM Reasoner using llama-cpp-python (Qwen2.5-1.5B-Instruct Q4_K_M GGUF).
 
-Sits directly inside the paper's proposed 1B-8B open model scale (Section 9) and runs
-completely offline on CPU with zero API keys required!
+Fits inside the 1B to 8B open-model scale (Section 9). Runs offline on CPU with no API keys.
 """
 
 from __future__ import annotations
@@ -116,7 +115,7 @@ def _extract_json_object(text: str) -> Dict[str, Any]:
                 return json.loads(cand)
             except json.JSONDecodeError:
                 continue
-        # Fallback: greedy match from outermost braces; also try reversed balanced brace spans
+        # Fallback: try a greedy match over outer braces or reversed brace spans.
         match = re.search(r"\{.*\}", text, flags=re.DOTALL)
         if not match:
             raise
@@ -334,7 +333,7 @@ def json_to_typed_scene(
 
 
 class LocalLlamaReasoner(ReasonerBackend):
-    """Runs a real small open-weights LLM (e.g. Qwen2.5-1.5B-Instruct GGUF) locally on CPU."""
+    """Runs a small open-weights LLM (for example Qwen2.5-1.5B-Instruct GGUF) locally on CPU."""
 
     def __init__(
         self,
@@ -351,7 +350,7 @@ class LocalLlamaReasoner(ReasonerBackend):
             raise FileNotFoundError(
                 f"Local GGUF model not found at {self.model_path}. Run `python scripts/download_model.py` first."
             )
-        from llama_cpp import Llama  # lazy import so tests without weights stay fast
+        from llama_cpp import Llama  # Lazy import keeps tests without weights fast.
 
         self.backend_name = f"local_llm:{self.model_path.stem}"
         self.temperature = temperature
@@ -392,7 +391,7 @@ class LocalLlamaReasoner(ReasonerBackend):
             proposal = json_to_typed_scene(obj, description, domain_hint, scenario_code, self.backend_name)
             return proposal, True, "ok"
         except Exception as exc:
-            # Record honest compilation failure (fallback minimal shell flagged as parse_ok=False!)
+            # Record compilation failure with a minimal shell marked parse_ok=False.
             note = f"compile_failed: {type(exc).__name__}: {str(exc)[:120]}"
             fallback_scene = base_scene or TypedScene(
                 domain_family=(domain_hint if domain_hint in _ALLOWED_DOM_FAMILIES else "physics"),  # type: ignore[arg-type]

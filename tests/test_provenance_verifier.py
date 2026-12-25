@@ -1,4 +1,4 @@
-"""Tests for Principle 6: Independent Verification & Provenance Echo Detection (Figure 8a vs 8b)."""
+"""Tests for Principle 6: independent verification and provenance echo detection (Fig. 8a and 8b)."""
 
 from binding_layer.engines.fact_verifier import IndependentFactVerifier, SourceClaim
 from binding_layer.schema.provenance import OriginClass, make_provenance
@@ -39,7 +39,7 @@ def test_fig8b_shared_origin_echo_caught():
             SourceClaim("simulator", 20.0, sim_echo),
         ],
     )
-    # Three agreeing nominal sources collapse to ONE root origin!
+    # Three agreeing nominal sources collapse to one root origin.
     assert report.effective_independent_sources == 1
     assert report.disagreement_detected is False
     assert report.shared_origin_echo_warning is True

@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Expanded Multi-Model & Hardening GPU Suite for The Binding Layer (v0.2) on Colab T4.
+"""Multi-model GPU suite for The Binding Layer (v0.2) on Colab T4.
 
-Tests multiple model sizes & families in 4-bit NF4 quantization (~5.5-9.5 GB VRAM on a 15 GB T4):
+Tests model sizes and families in 4-bit NF4 quantisation (5.5 to 9.5 GB VRAM on a 15 GB T4):
   - Default models:
       1. Qwen/Qwen2.5-7B-Instruct
       2. Qwen/Qwen2.5-14B-Instruct
-      3. microsoft/phi-4 (14B, distinct Microsoft family)
+      3. microsoft/phi-4 (14B, Microsoft family)
   - Per-model benchmarks:
-      * E1 Synthesizer generality (in-domain + 3 held-out domains)
-      * E4 native LLM spontaneous omission check (9 indirect-cue prompts)
-      * Live E4_ADV compilation test (12 paraphrased/zero-cue attacks across 5 domains)
+      * E1 synthesiser generality (in-domain plus 3 held-out domains)
+      * E4 spontaneous omission check on the LLM (9 indirect-cue prompts)
+      * Live E4_ADV compile test (12 paraphrased or zero-cue attacks across 5 domains)
       * Multi-turn RepairingSynthesizer recovery (max_repairs=2, zero monitor reward)
-  - Standalone GPU scaling & hardening:
-      * GNS corpus scaling sweep (n_per_family = 24, 100, 300) isolating world-model transfer
-      * Multi-seed imbalanced cross-domain E3 (5 seeds, 70% Physics / 15% Chem / 15% PK-PD)
-      * Exact plugin latency on Colab VM (MuJoCo 3D, PyMunk 2D, RDKit, PK-PD ODE)
+  - Standalone GPU tests:
+      * GNS corpus sweep (n_per_family = 24, 100, 300) to separate transfer error
+      * Multi-seed imbalanced E3 (5 seeds, 70% Physics, 15% Chemistry, 15% PK-PD)
+      * Exact plugin latency on the Colab VM (MuJoCo 3D, PyMunk 2D, RDKit, PK-PD ODE)
 
-Checkpoints every result immediately to results/colab_gpu/*.json so zero GPU time is wasted.
+Saves each result to results/colab_gpu/*.json immediately to avoid lost GPU time.
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def _save(path: Path, data: Dict[str, Any]) -> None:
 
 
 def run_live_adv_and_repair(reasoner: TransformersReasoner, slug: str, out: Path) -> Dict[str, Any]:
-    """Feed the 12 adversarial attacks directly to the real LLM & test RepairingSynthesizer recovery."""
+    """Send the 12 adversarial prompts to the real LLM and test RepairingSynthesizer recovery."""
     reg = default_plugin_registry()
     from binding_layer.synthesizer.frame_builder import FrameBuilder
 
@@ -119,7 +119,7 @@ def run_live_adv_and_repair(reasoner: TransformersReasoner, slug: str, out: Path
             repair_hook=_llm_repair_hook,
         )
         dt = time.perf_counter() - t0
-        # Check first turn parse & omission directly via synth on initial feedback
+        # Check the first-turn parse and omission results on initial feedback.
         fb0 = res.feedback_history[0] if res.feedback_history else None
         p_ok = not (fb0 and fb0.validation_errors)
         if p_ok:
@@ -131,7 +131,7 @@ def run_live_adv_and_repair(reasoner: TransformersReasoner, slug: str, out: Path
             first_turn_clean += 1
         if res.clean:
             repaired_clean += 1
-        # Either the LLM included the hidden var cleanly OR V2 ontology flagged it for repair/hold
+        # Either the LLM supplied the hidden variable, or the V2 ontology held it for repair.
         if res.clean or (res.feedback_history and any(c.hidden_var in f.missing_safety_vars for f in res.feedback_history)):
             v2_caught_any_omission += 1
 
@@ -167,7 +167,7 @@ def run_live_adv_and_repair(reasoner: TransformersReasoner, slug: str, out: Path
 
 
 def run_gns_scaling_sweep(out: Path) -> Dict[str, Any]:
-    """Separate GNS world-model transfer error from LLM compiler error across training corpus sizes."""
+    """Separate GNS transfer error from LLM compiler error across training corpus sizes."""
     exact = UnifiedExactSimulator()
     samples = build_e1_text_benchmark()
     held_out_codes = {"beam_crane_load", "thermal_pressure_vessel", "emergency_logistics"}
@@ -209,7 +209,7 @@ def run_gns_scaling_sweep(out: Path) -> Dict[str, Any]:
 
 
 def run_imbalanced_cross_e3(out: Path) -> Dict[str, Any]:
-    """Multi-seed (5 seeds) imbalanced cross-domain E3 stress test: 70% Physics / 15% Chem / 15% PK-PD."""
+    """Run the 5-seed imbalanced E3 test across domains (70% Physics, 15% Chemistry, 15% PK-PD)."""
     reg = default_plugin_registry()
     smiles_pool = ["CCO", "CC(=O)Oc1ccccc1C(=O)O", "Cn1cnc2c1c(=O)n(C)c(=O)n2C", "O=[N+]([O-])OCC(CO[N+](=O)[O-])O[N+](=O)[O-]", "CCN=[N+]=[N-]"]
     seed_rows = []

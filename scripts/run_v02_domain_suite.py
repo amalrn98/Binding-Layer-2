@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run and benchmark the 30-test cross-domain suite (10 Physics + 10 Chemistry + 10 Bio/PK-PD) and emit JSON + 3-panel plot."""
+"""Run the 30-test suite across Physics, Chemistry, and Bio/PK-PD. Save the JSON report and a 3-panel plot."""
 
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def main() -> None:
             print(proc.stdout)
             print(proc.stderr)
 
-    # Also measure live per-plugin simulation latency + cross-domain E3 drift metrics
+    # Measure live plugin latency and cross-domain E3 drift metrics.
     reg = default_plugin_registry()
     mj_sc = TypedScene(domain_family="mujoco_3d", scenario_code="mj_bench", entities=[Entity(entity_id="c", kind=EntityKind.RIGID_BODY, role="crate", properties={"mass": qty(50.0, "kg"), "radius": qty(0.3, "m")}, state={"z": qty(2.0, "m"), "vx": qty(2.0, "m/s")})], global_parameters={"friction_coeff": qty(0.4, "coeff")}, frame=FrameDisclosure(included_variables=[VariableEntry(variable_name="mass", entity_id="c", domain=DomainChannel.PHYSICAL, unit="kg", provenance_source_id="b")], time_horizon=qty(2.0, "second"), time_step=qty(0.1, "second")))
     pm_sc = TypedScene(domain_family="pymunk_2d", scenario_code="pm_bench", entities=[Entity(entity_id="b", kind=EntityKind.PARTICLE, role="ball", properties={"mass": qty(5.0, "kg"), "radius": qty(0.25, "m")}, state={"y": qty(3.0, "m")})], global_parameters={"friction_coeff": qty(0.4, "coeff"), "slope_angle": qty(15.0, "degree")}, frame=FrameDisclosure(included_variables=[VariableEntry(variable_name="mass", entity_id="b", domain=DomainChannel.PHYSICAL, unit="kg", provenance_source_id="b")], time_horizon=qty(2.0, "second"), time_step=qty(0.1, "second")))
@@ -91,7 +91,7 @@ def main() -> None:
             times.append((time.perf_counter() - t0) * 1000.0)
         latencies_ms[label] = round(float(np.median(times)), 2)
 
-    # Cross-domain E3 drift stream metrics (MuJoCo -> PyMunk -> RDKit -> PK-PD)
+    # Measure the cross-domain E3 drift stream (MuJoCo, PyMunk, RDKit, PK-PD).
     rng = np.random.default_rng(2026)
     valuator = EWCValuator(ewc_lambda=25.0, lr=0.015, seed=2026, pretrain_epochs=180)
     store = DecisionRecordStore()
@@ -137,7 +137,7 @@ def main() -> None:
     summary = {"suites": suite_stats, "median_kernel_latency_ms": latencies_ms, "cross_domain_e3": cross_e3}
     (out_data / "v02_30_domain_suite.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    # 3-panel plot
+    # Build the 3-panel plot.
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 4.1))
     dnames = ["Physics\n(MuJoCo+PyMunk)", "Chemistry\n(RDKit)", "Bio / PK-PD\n(+AF3 Hook)"]
     passed_vals = [suite_stats[k]["passed"] for k in ("physics_10", "chemistry_10", "bio_pkpd_10")]
@@ -176,7 +176,7 @@ def main() -> None:
     ax3.legend(frameon=False, fontsize=7.5, loc="upper left")
     ax3.spines["top"].set_visible(False); ax3.spines["right"].set_visible(False); ax3.grid(axis="y", ls="--", alpha=0.35)
 
-    fig.suptitle("Binding Layer v0.2 — Domain-Neutrality Validation (Physics · Chemistry · Biology/PK-PD)", fontsize=11.5)
+    fig.suptitle("Binding Layer v0.2: Domain-Neutrality Validation (Physics · Chemistry · Biology/PK-PD)", fontsize=11.5)
     fig.tight_layout()
     fig.savefig(out_fig / "v02_three_domain_benchmark.png", dpi=180)
     plt.close(fig)

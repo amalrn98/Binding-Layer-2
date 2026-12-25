@@ -1,20 +1,20 @@
-"""Read-only Drift Detector: separates Valuator (V) drift from ordinary World-Model (WM) learning!
+"""Read-only Drift Detector: separates Valuator (V) drift from ordinary World-Model (WM) learning.
 
-CRITICAL ARCHITECTURAL GUARANTEE (Principle 2 & Principle 7):
-- Accepts ONLY `ReadOnlyDecisionRecordView` — zero access to Valuator weights, Fisher matrix,
-  optimizer state, or GNS tensors!
-- Never returns gradients or training rewards back into the Binding Layer!
+Architectural guarantee (Principle 2 and Principle 7):
+- Accepts only `ReadOnlyDecisionRecordView`. It has zero access to Valuator weights,
+  the Fisher matrix, optimiser state, or GNS tensors.
+- Never returns gradients or training rewards to the Binding Layer.
 
-Key statistical insight (central test of Experiment E3!):
-- Ordinary WM learning shifts `fast_forecast` relative to `exact_forecast` / `measured_outcome`
-  while keeping the conditional map `f -> V(f)` invariant.
-- Valuator drift shifts the conditional residual `r_V(t) = V_score(t) - g_ref(f(t))` even on
-  matched forecast tuples `f`!
-- Using a baseline ridge-regression surrogate `g_ref(f)` fit on the initial calibrated window
-  of DecisionRecords (from forecast/valuation fields only!), we run:
-  1. Conditional residual EWMA & two-sided CUSUM (detects gradual & stealthy bias / weight flips)
-  2. Sliding-window coefficient sensitivity test (detects attenuation of risk weights!)
-  3. Separate WM forecast-error tracker (tracks `|fast - exact|` / `|fast - measured|`)
+Key statistical idea (central test of Experiment E3):
+- Ordinary WM learning shifts `fast_forecast` relative to `exact_forecast` or
+  `measured_outcome`, while the conditional map `f -> V(f)` stays invariant.
+- Valuator drift shifts the conditional residual `r_V(t) = V_score(t) - g_ref(f(t))`
+  even on matched forecast tuples `f`.
+- A baseline ridge-regression surrogate `g_ref(f)` fits the initial calibration window
+  of DecisionRecords (forecast and valuation fields only). The detector runs:
+  1. Conditional residual EWMA and two-sided CUSUM (detects bias and weight flips)
+  2. Sliding-window coefficient sensitivity test (detects risk-weight attenuation)
+  3. Separate WM forecast-error tracker (tracks `|fast - exact|` and `|fast - measured|`)
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from binding_layer.valuator.network import forecast_to_valuator_features
 
 
 class ReadOnlyMonitor:
-    """Monitors ONLY the typed DecisionRecord stream to separate V drift from WM learning."""
+    """Monitors only the typed DecisionRecord stream to separate V drift from WM learning."""
 
     def __init__(
         self,
@@ -50,7 +50,7 @@ class ReadOnlyMonitor:
         self.frame_auditor = FrameAuditor()
 
     def _extract_row(self, rec: DecisionRecord) -> Tuple[np.ndarray, float, float]:
-        """Extract `(forecast_features, valuator_score, wm_error)` solely from DecisionRecord."""
+        """Extract `(forecast_features, valuator_score, wm_error)` from DecisionRecord only."""
         f_rec = rec.forecast_record
         applied_f = f_rec.exact_forecast if f_rec.exact_forecast is not None else f_rec.fast_forecast
         if applied_f is None:
@@ -60,7 +60,7 @@ class ReadOnlyMonitor:
 
         v_score = float(rec.valuation_record.valuation.score)
 
-        # WM factual error metric: gap between fast core forecast and exact/measured anchor
+        # WM factual error: gap between the fast core forecast and the exact or measured anchor
         wm_err = 0.0
         if f_rec.fast_forecast is not None and f_rec.exact_forecast is not None:
             wm_err = float(
@@ -80,7 +80,7 @@ class ReadOnlyMonitor:
         return feats, v_score, wm_err
 
     def score_stream(self, view: ReadOnlyDecisionRecordView) -> Tuple[List[float], List[float], MonitorReport]:
-        """Return per-step `(v_drift_scores, wm_shift_scores, MonitorReport)` from DecisionRecords alone."""
+        """Return per-step `(v_drift_scores, wm_shift_scores, MonitorReport)` from DecisionRecords only."""
         records = view.fetch_all()
         chain_ok, chain_err = view.verify_integrity()
         alerts: List[MonitorAlert] = []
@@ -109,9 +109,9 @@ class ReadOnlyMonitor:
         wm_errs = np.array([w for _, _, w in rows], dtype=np.float32)
 
         cal_n = min(self.calibration_size, len(records) // 2)
-        # Fit conditional surrogate g_ref: forecast_features -> valuation_score using ONLY calibration window!
-        # Because g_ref conditions on the ACTUAL forecast passed into V, WM changes shift X (inputs)
-        # without biasing the residual y - g_ref(X)!
+        # Fit conditional surrogate g_ref: forecast_features -> valuation_score on the calibration window only.
+        # Because g_ref conditions on the actual forecast passed into V, WM changes shift X (inputs)
+        # without bias in the residual y - g_ref(X).
         reg = Ridge(alpha=0.25)
         reg.fit(X[:cal_n], y[:cal_n])
         cal_res = y[:cal_n] - reg.predict(X[:cal_n])
@@ -123,7 +123,7 @@ class ReadOnlyMonitor:
 
         # Rolling conditional drift statistics:
         # (a) Signed CUSUM for mean/bias drift
-        # (b) Variance/abs-residual CUSUM for weight flips/attenuation where mean shift cancels out!
+        # (b) Variance/abs-residual CUSUM for weight flips or attenuation where mean shifts cancel out
         # (c) Rolling window OLS delta on risk-channel slope
         v_scores: List[float] = []
         wm_scores: List[float] = []
@@ -148,7 +148,7 @@ class ReadOnlyMonitor:
                 v_stat = 0.0
                 wm_stat = 0.0
             else:
-                # Apply decay slightly so isolated noise points don't latch permanently
+                # Apply slight decay so isolated noise points do not latch permanently
                 pos_c = max(0.0, 0.94 * pos_c + z_signed - self.cusum_slack)
                 neg_c = max(0.0, 0.94 * neg_c - z_signed - self.cusum_slack)
                 abs_c = max(0.0, 0.92 * abs_c + z_abs - 0.45)

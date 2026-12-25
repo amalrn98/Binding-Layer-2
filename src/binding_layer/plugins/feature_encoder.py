@@ -1,10 +1,8 @@
 """Schema-agnostic feature hashing encoder for arbitrary TypedScenes (Weinberger et al. 2009).
 
-Unlike v0.1's fixed 22-key mapping (`friction_coeff`, `max_shift_hours`, ...), this encoder
-projects ANY unseen domain's entity kinds, property names, units, relation kinds, and constraint
-metrics into fixed-dimension node/edge tensors via signed SHA-256 hashing — enabling a single
-GNS imagination core to ingest physics, chemistry, pharmacology, or dynamically fuzzed domains
-without changing a single line of core code!
+Unlike the fixed 22-key map in v0.1 (`friction_coeff`, `max_shift_hours`), this encoder
+maps any unseen domain to fixed-size node and edge tensors with signed SHA-256 hashing.
+It supports physics, chemistry, pharmacology, and fuzzed domains with no core code edits.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Tests for V3 multi-domain compiler fixes, DeepSeek-R1 <think> stripping, and hosted bio oracles."""
+"""Tests for V3 compiler fixes, DeepSeek-R1 <think> tag removal, and hosted bio oracles."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def test_domain_prompts_and_routing() -> None:
         sys_p, usr_t = get_compile_prompts(dom, domain_aware=True)
         assert dom in sys_p
         assert "{description}" in usr_t
-    # Legacy default remains intact when domain_aware=False
+    # The legacy default remains active when domain_aware=False.
     sys_leg, _ = get_compile_prompts("chemistry", domain_aware=False)
     assert "bridge_truss" in sys_leg
 
