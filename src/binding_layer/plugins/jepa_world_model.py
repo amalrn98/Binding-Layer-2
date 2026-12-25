@@ -303,14 +303,26 @@ class VJEPA2WorldModel:
 
         with torch.no_grad():
             enc_out = self.model(pixel_values_videos=pixel_values, skip_predictor=True)
-            tokens = enc_out.last_hidden_state  # (1, N_tokens, D)
+            tokens = enc_out.last_hidden_state.float()  # (1, N_tokens, D)
             n_tok = int(tokens.shape[1])
-            pooled = tokens.float().mean(dim=1).squeeze(0)
+            split = max(1, n_tok // 2)
+            # Motion-aware pooling: early, late, temporal delta (velocity!), and spread
+            early_m = tokens[:, :split, :].mean(dim=1).squeeze(0)
+            late_m = tokens[:, split:, :].mean(dim=1).squeeze(0)
+            delta_m = late_m - early_m
+            std_m = tokens.std(dim=1).squeeze(0)
+            pooled = torch.cat(
+                [
+                    F.normalize(early_m, dim=-1),
+                    F.normalize(late_m, dim=-1),
+                    F.normalize(delta_m, dim=-1) if float(delta_m.norm()) > 1e-6 else delta_m,
+                    F.normalize(std_m, dim=-1) if float(std_m.norm()) > 1e-6 else std_m,
+                ],
+                dim=-1,
+            )
             pooled = F.normalize(pooled, dim=-1).cpu().numpy()
 
             # Compute genuine masked future-token prediction using V-JEPA 2's pretrained predictor!
-            # First 50% spatiotemporal tokens = context (early rollout), final 50% = future target.
-            split = max(1, n_tok // 2)
             ctx_mask = [torch.arange(0, split, device=self.device, dtype=torch.long).unsqueeze(0)]
             tgt_mask = [torch.arange(split, n_tok, device=self.device, dtype=torch.long).unsqueeze(0)]
             try:
@@ -322,18 +334,16 @@ class VJEPA2WorldModel:
                 )
                 pred_lat = pred_out.predictor_output.last_hidden_state.float()
                 tgt_lat = pred_out.predictor_output.target_hidden_state.float()
-                # Align shapes cleanly if predictor concatenates or slices masked indices
                 if pred_lat.shape[1] != tgt_lat.shape[1]:
                     m = min(int(pred_lat.shape[1]), int(tgt_lat.shape[1]))
                     pred_lat, tgt_lat = pred_lat[:, :m, :], tgt_lat[:, :m, :]
                 pred_l1 = float(F.l1_loss(pred_lat, tgt_lat).item())
                 cos_d = float((1.0 - F.cosine_similarity(pred_lat, tgt_lat, dim=-1).mean()).item())
             except Exception:
-                # Fallback temporal cosine drift inside encoder latent space if API signature differs
-                early = F.normalize(tokens[:, :split, :].float().mean(dim=1), dim=-1)
-                late = F.normalize(tokens[:, split:, :].float().mean(dim=1), dim=-1)
-                pred_l1 = float(F.l1_loss(early, late).item())
-                cos_d = float((1.0 - F.cosine_similarity(early, late, dim=-1).mean()).item())
+                e_n = F.normalize(early_m.unsqueeze(0), dim=-1)
+                l_n = F.normalize(late_m.unsqueeze(0), dim=-1)
+                pred_l1 = float(F.l1_loss(e_n, l_n).item())
+                cos_d = float((1.0 - F.cosine_similarity(e_n, l_n, dim=-1).mean()).item())
 
         dt_ms = (time.perf_counter() - t0) * 1000.0
         return JEPALatentResult(

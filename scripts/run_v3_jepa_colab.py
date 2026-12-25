@@ -153,16 +153,21 @@ def _scene_to_jepa_forecast(gt_scene: TypedScene, pred_vec: np.ndarray, engine_t
     pr = float(np.clip(pred_vec[0], 0.0, 1.0))
     pkh = float(np.clip(pred_vec[1], 0.0, 1.0))
     return DomainForecast(
-        engine_name=engine_tag[:48],
-        origin_class=OriginClass.LEARNED_WM,
-        physical_risk=pr,
+        engine_name=engine_tag[:64],
+        engine_origin=OriginClass.LEARNED_WM,
+        scene_hash=gt_scene.content_hash(),
+        success_prob=round(max(0.0, min(1.0, 1.0 - pr)), 4),
+        feasible=bool(pkh < 0.85),
+        physical_risk=round(pr, 4),
         formal_risk=0.0,
         social_risk=0.0,
-        endpoint_hazard=pr * 0.85,
-        path_peak_hazard=max(pr, pkh),
-        time_of_peak_hazard=0.5,
+        path_peak_hazard=round(max(pr, pkh), 4),
+        endpoint_hazard=round(pr * 0.85, 4),
+        completion_time=qty(float(gt_scene.frame.time_horizon.value), gt_scene.frame.time_horizon.unit),
+        resource_cost=qty(0.0, "usd"),
+        primary_metric=qty(round(max(pr, pkh), 4), "risk_index"),
         uncertainty=0.10,
-        wall_ms=dt_ms,
+        compute_ms=max(0.0, float(dt_ms)),
         violations=[],
     )
 
@@ -176,9 +181,11 @@ def run_jepa_suite(
     out: Path,
     n_frames: int = 16,
     frame_size: int = 256,
-    n_train_per_dom: int = 18,
+    n_train_per_dom: int = 36,
     skip_j4: bool = False,
 ) -> Dict[str, Any]:
+    from sklearn.linear_model import RidgeCV
+
     reg = default_plugin_registry()
     phys_samples = [s for s in build_multidomain_e1_benchmark() if s.domain_family in ("pymunk_2d", "mujoco_3d")]
 
@@ -189,7 +196,7 @@ def run_jepa_suite(
     vram_gb = round(torch.cuda.memory_allocated() / 1e9, 2) if torch.cuda.is_available() else 0.0
     print(f"[JEPA-LOADED] {jepa_slug} dim={wm.embed_dim} in {load_s}s VRAM={vram_gb}GB", flush=True)
 
-    # --- Train zero-leakage Ridge risk probe on disjoint generated scenes ---
+    # --- Train zero-leakage RidgeCV risk probe on disjoint generated scenes ---
     train_scenes = _generate_jepa_train_scenes(seed=1337, n_per_dom=n_train_per_dom)
     X_tr, y_tr, tr_lat_ms = [], [], []
     for tsc in train_scenes:
@@ -202,9 +209,9 @@ def run_jepa_suite(
     X_tr_arr = np.stack(X_tr, axis=0)
     y_tr_arr = np.stack(y_tr, axis=0)
     mean_risk_vec = y_tr_arr.mean(axis=0)
-    probe = Ridge(alpha=1.0)
+    probe = RidgeCV(alphas=np.logspace(-4, 1, 11))
     probe.fit(X_tr_arr, y_tr_arr)
-    print(f"[JEPA-PROBE-FIT] n_train={len(train_scenes)} median_encode_ms={statistics.median(tr_lat_ms):.1f}", flush=True)
+    print(f"[JEPA-PROBE-FIT] n_train={len(train_scenes)} best_alpha={probe.alpha_:.5f} median_encode_ms={statistics.median(tr_lat_ms):.1f}", flush=True)
 
     # --- J1 & J2: Latent Fidelity + 4-Arm Risk Prediction Comparison ---
     j1_rows = []
