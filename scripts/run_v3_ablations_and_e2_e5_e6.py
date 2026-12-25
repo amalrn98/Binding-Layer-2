@@ -94,12 +94,9 @@ def run_cross_domain_kernel_pareto(out: Path, afdb: AlphaFoldDBOracle) -> None:
         }
         print(f"  [LAT] {name:18s}: median={lat_summary[name]['median_ms']:.2f}ms p95={lat_summary[name]['p95_ms']:.2f}ms", flush=True)
 
-    # Also run 5-seed E2 two-speeds legacy check
-    e2_rows = []
-    for sd in SEEDS:
-        res = run_e2(reasoner=DeterministicTestReasoner(), seed=sd)
-        e2_rows.append({"seed": sd, "verdict": res.verdict, **res.metrics})
-    _save(out / "v3_e2_cross_domain_and_5seed.json", {"kernel_latency_ms": lat_summary, "e2_5seed": e2_rows})
+    # Run native 5-seed E2 two-speeds evaluation
+    e2_res = run_e2(seeds=SEEDS)
+    _save(out / "v3_e2_cross_domain_and_5seed.json", {"kernel_latency_ms": lat_summary, "e2_5seed": e2_res.to_dict()})
 
 
 def _run_e3_stream_variant(seed: int, ewc_lambda: float, cusum_threshold: float, residual_z: float, afdb: AlphaFoldDBOracle) -> Dict[str, Any]:
@@ -184,16 +181,11 @@ def run_e4_e5_e6_5seed(out: Path) -> None:
     _save(out / "v3_e4_adv_ontology_comparison.json", e4_adv.to_dict())
     print(f"  [E4_ADV] {e4_adv.verdict} {e4_adv.metrics}", flush=True)
 
-    e5_rows = []
-    e6_rows = []
-    for sd in SEEDS:
-        r5 = run_e5(reasoner=DeterministicTestReasoner(), seed=sd)
-        e5_rows.append({"seed": sd, "verdict": r5.verdict, **r5.metrics})
-        r6 = run_e6(reasoner=DeterministicTestReasoner(), seed=sd)
-        e6_rows.append({"seed": sd, "verdict": r6.verdict, **r6.metrics})
-    _save(out / "v3_e5_5seed.json", {"n_seeds": len(SEEDS), "seeds": e5_rows})
-    _save(out / "v3_e6_5seed.json", {"n_seeds": len(SEEDS), "seeds": e6_rows})
-    print(f"  [E5/E6] completed {len(SEEDS)} seeds each.", flush=True)
+    r5 = run_e5(seeds=SEEDS)
+    r6 = run_e6(seeds=SEEDS)
+    _save(out / "v3_e5_5seed.json", r5.to_dict())
+    _save(out / "v3_e6_5seed.json", r6.to_dict())
+    print(f"  [E5] {r5.verdict} | [E6] {r6.verdict}", flush=True)
 
 
 def main() -> None:
