@@ -361,7 +361,11 @@ def run_e1_split_summary() -> Dict[str, Any]:
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
         m = d.get("metrics", {})
-        srows = d.get("series", {}).get("samples", []) or d.get("series", {}).get("rows", [])
+        srows = (
+            d.get("series", {}).get("per_sample", [])
+            or d.get("series", {}).get("samples", [])
+            or d.get("series", {}).get("rows", [])
+        )
         ho = [r for r in srows if r.get("held_out")]
         ho_parsed = [r for r in ho if r.get("parse_ok")]
         rows.append(
@@ -369,7 +373,8 @@ def run_e1_split_summary() -> Dict[str, Any]:
                 "label": label,
                 "file": str(p.relative_to(ROOT)),
                 "verdict": d.get("verdict"),
-                "parse_rate": m.get("parse_rate"),
+                "n_samples": m.get("n_samples", len(srows) or None),
+                "parse_rate": m.get("parse_success_rate", m.get("parse_rate")),
                 "n_held_out": len(ho) if ho else None,
                 "n_held_out_parsed": len(ho_parsed) if ho else None,
                 "held_out_compiled_mae_all": m.get("held_out_compiled_mae"),
