@@ -1,0 +1,3544 @@
+{
+  "pm_01": {
+    "scene": {
+      "scene_id": "scn_27aaf58f3c",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_ball",
+      "entities": [
+        {
+          "entity_id": "ball",
+          "kind": "particle",
+          "role": "ball",
+          "properties": {
+            "mass": {
+              "value": 4.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6b1a736ab283",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175891.692328,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_eb7c2c0a745f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175891.6924305,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_09297843853c",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175891.692494,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 2.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_9372d0f21ec1",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175891.692548,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3b511e352624",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175891.6926029,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_219f83708575",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175891.6926548,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.4,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8622186547ba",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175891.6927452,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 15.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4f9c482c6896",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175891.6928005,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_a83515ba87",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "ball",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_afd438675040",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175891.6928728,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_f70b0410ebf3",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175891.6929696,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_02": {
+    "scene": {
+      "scene_id": "scn_ca00be784c",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_roller",
+      "entities": [
+        {
+          "entity_id": "roller",
+          "kind": "rigid_body",
+          "role": "disc",
+          "properties": {
+            "mass": {
+              "value": 12.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_7d2e3200dee2",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175899.0176244,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_13dfb90803be",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175899.0177348,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_5d9a56e0d24c",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175899.0177994,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 3.8,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_54d473ac0494",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175899.0178518,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_781dedb38dce",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175899.0179644,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ec5d276bc8e2",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175899.0180225,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.1,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_18b79487a059",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175899.0181181,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 28.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_96a83644bac5",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175899.0181706,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_f481bb3fb9",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "roller",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_ddae6295327a",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175899.01824,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_f9485e843421",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175899.0182736,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_roller"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "pm_03": {
+    "scene": {
+      "scene_id": "scn_eeb2b6caf8",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "drop_ball",
+      "entities": [
+        {
+          "entity_id": "sphere",
+          "kind": "particle",
+          "role": "ball",
+          "properties": {
+            "mass": {
+              "value": 25.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ceefaea84f2f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175903.001237,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_5586026d35cd",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175903.00146,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_10ce3f5add75",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175903.0015316,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 4.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2f05abc56bb9",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175903.001586,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 0.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_20c64dbb8025",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175903.001643,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_fdbdbfe4a582",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175903.0016966,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.55,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5db8085d4ed0",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175903.0017867,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 0.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3423e52b87be",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175903.001838,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_4751cbc60b",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "sphere",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "sphere",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "sphere",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "sphere",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "sphere",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "sphere",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_0d7328067618",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175903.0019474,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_91e5d470217f",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175903.0019906,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "drop_ball"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "pm_04": {
+    "scene": {
+      "scene_id": "scn_0f6c6b1756",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "floor_disc_launch",
+      "entities": [
+        {
+          "entity_id": "disc",
+          "kind": "rigid_body",
+          "role": "disc",
+          "properties": {
+            "mass": {
+              "value": 8.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_dfa815baa0a5",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175904.2468596,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.22,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_62693d265e9d",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175904.2470233,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3d53dc39a726",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175904.247088,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 1.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_51871960e6dd",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175904.2471437,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 6.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_247bdae0e99b",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175904.247201,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_3aa7bbe97a05",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175904.2472544,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.25,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_ff75a17fd595",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175904.2473454,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 0.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_dd04132b57f8",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175904.247398,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_a29e5d697c",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "disc",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4307e1c4b841",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175904.2474673,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_a42d32f03b06",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175904.2475,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "floor_disc_launch"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.3
+  },
+  "pm_05": {
+    "scene": {
+      "scene_id": "scn_7a55e84172",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_puck",
+      "entities": [
+        {
+          "entity_id": "puck",
+          "kind": "rigid_body",
+          "role": "disc",
+          "properties": {
+            "mass": {
+              "value": 3.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_90a9e8ecd16f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175911.4707358,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b58fd8667ae6",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175911.4708326,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_dc0a00b246eb",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175911.4709463,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 1.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_33a7463196f1",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175911.4710042,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.2,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_509987e81c5e",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175911.4710603,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_9baa0ba0311f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175911.471113,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.85,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_344c433a6d15",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175911.4712043,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 8.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_f0be07ae847f",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175911.4712548,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_b928446b13",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "puck",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_39633e0a6274",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175911.471312,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_3004325be2e9",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175911.4713438,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_puck"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.3
+  },
+  "pm_06": {
+    "scene": {
+      "scene_id": "scn_1ac5bfab0b",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "chute_canister",
+      "entities": [
+        {
+          "entity_id": "canister",
+          "kind": "rigid_body",
+          "role": "cylinder",
+          "properties": {
+            "mass": {
+              "value": 18.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a22c6a011fa5",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175916.6935675,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.28,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c2b904ba494f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175916.6936646,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_c4dbc6c7fe6d",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175916.6937268,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 4.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_69ef93d7434f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175916.693784,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 3.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ec5cac2ec3cf",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175916.6938386,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e83a9bc62ead",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175916.6939502,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.07,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_71fedaebe471",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175916.6940434,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 32.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_2eb96078707f",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175916.6940966,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_7a67a6aabb",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "canister",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bb6282b4b6d2",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175916.6941526,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_face5337d285",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175916.6941845,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "chute_canister"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "pm_07": {
+    "scene": {
+      "scene_id": "scn_18149e8fc2",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_wheel",
+      "entities": [
+        {
+          "entity_id": "wheel",
+          "kind": "rigid_body",
+          "role": "wheel",
+          "properties": {
+            "mass": {
+              "value": 10.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_4b5ffa2daf6e",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175933.4147396,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_1c789b3bae44",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175933.414909,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_72ab2cc01e67",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175933.4149897,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 2.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b711d54dc262",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175933.4150429,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_915571d4f3bf",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175933.415098,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e0d0f5f6a908",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175933.41515,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.45,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_9eb3271916a9",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175933.4152396,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 12.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_8959ad93b888",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175933.415298,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_8e716479ed",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "wheel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_e94edfe44261",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175933.415356,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1d552cde157a",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175933.415388,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_wheel"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "pm_08": {
+    "scene": {
+      "scene_id": "scn_bf47b29d9f",
+      "domain_family": "pymunk_2d",
+      "scenario_code": "ramp_drop",
+      "entities": [
+        {
+          "entity_id": "test_mass",
+          "kind": "particle",
+          "role": "ball",
+          "properties": {
+            "mass": {
+              "value": 30.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2744754f3dc8",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175954.0744653,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e8f7177631f0",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175954.0745647,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_6a039e2725ec",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175954.074626,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 5.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d82dee3e2f96",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175954.074682,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_d8dd394b134a",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175954.0747387,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vy": {
+              "value": 0.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_5338fbd57ac0",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175954.07485,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.3,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1fb1975524c9",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175954.07495,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "slope_angle": {
+          "value": 10.0,
+          "unit": "degree",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4235ef467e79",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175954.0750027,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_c17342f64f",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "test_mass",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "test_mass",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "test_mass",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "test_mass",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "test_mass",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vy",
+            "entity_id": "test_mass",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "slope_angle",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "degree",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_125d55b5622b",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175954.0750594,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_2f7a181bf78e",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175954.0750906,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "pymunk_2d",
+          "ramp_drop"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_01": {
+    "scene": {
+      "scene_id": "scn_ff37222303",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 60.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2f20be56ed1a",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175959.2000215,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_bda63db76bf8",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175959.2001173,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.4,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_973462596a84",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175959.2001786,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_116919be7dba",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175959.2002501,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.65,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_e88eff8f7f6e",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175959.2003431,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_f454ba1699",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1805404e4393",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175959.2004175,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1d774cb8e07a",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175959.2004592,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.3
+  },
+  "mj_02": {
+    "scene": {
+      "scene_id": "scn_8210bb960a",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 180.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a6c644b8e5a0",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175963.4841208,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.38,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_4c93efe1833c",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175963.4845352,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_5fe9474f6896",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175963.4851847,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 4.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_7a09eb25a057",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175963.485279,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.12,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_fe6695a9d9b6",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175963.4854786,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_9630c43963",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_b760f992ab44",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175963.4855454,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_25b56a30db76",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175963.4855804,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.5
+  },
+  "mj_03": {
+    "scene": {
+      "scene_id": "scn_ffa73da84d",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "box_drop",
+      "entities": [
+        {
+          "entity_id": "equipment_box",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 250.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_b97e60ef8fdb",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175967.5840433,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.4,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_4baf1372b3d7",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175967.5841393,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 2.8,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_478a551c38af",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175967.5842447,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 0.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_70d135f21311",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175967.5843086,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.5,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5ee6e8e8afed",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175967.5844028,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_ebcf39490c",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "equipment_box",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "equipment_box",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "equipment_box",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "equipment_box",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_debd144f2b7c",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175967.5844636,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_368cf4cda3bf",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175967.584497,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "box_drop"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.6
+  },
+  "mj_04": {
+    "scene": {
+      "scene_id": "scn_e5c9f97197",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "parcel_slide",
+      "entities": [
+        {
+          "entity_id": "parcel",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 15.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_fc75cae477e4",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175973.3181174,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.25,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_60f1ef60248f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175973.3182182,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_0fe16ad38d8e",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175973.3182795,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 1.0,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_62b9ce05502f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175973.3183365,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.85,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_b8644b70cec0",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175973.3184278,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_7e01c90a8d",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "parcel",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_7a0ff9bff353",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175973.3184874,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_943f53e00ad7",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175973.3185194,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "parcel_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.1
+  },
+  "mj_05": {
+    "scene": {
+      "scene_id": "scn_a3f57b363c",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "server_rack_transfer",
+      "entities": [
+        {
+          "entity_id": "server_rack",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 140.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_e9d2007e38d6",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175977.153661,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.35,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_82d6a8637b81",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175977.1538324,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "x": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_38233341d95c",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175977.1538982,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "y": {
+              "value": 0.0,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_ed334c0a1531",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175977.1539552,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "z": {
+              "value": 0.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_eaefd203dec1",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175977.154007,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 5.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_2d23d9a6416a",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175977.1540785,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.14,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_48cc0e6cf658",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175977.1541827,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_9cc624332c",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "x",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "y",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "server_rack",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_ea23affbcf33",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175977.154244,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4176f9dd9758",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175977.1542768,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "server_rack_transfer"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.6
+  },
+  "mj_06": {
+    "scene": {
+      "scene_id": "scn_b33a1e5dcf",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "generator_drop",
+      "entities": [
+        {
+          "entity_id": "generator",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 400.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_4fdabbd43f75",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175991.0342903,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.45,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_a26611217720",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175991.034404,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 3.5,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_78d8fafe11e6",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175991.0344713,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.2,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_841c97cd0a06",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175991.0345256,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.7,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_1d12900756d2",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175991.034678,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_fc6b310c41",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "generator",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bcff63413d2d",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175991.0347495,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_bcf87d802a36",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175991.0350945,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "generator_drop"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "mj_07": {
+    "scene": {
+      "scene_id": "scn_7f522841e5",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "cryo_tank_slide",
+      "entities": [
+        {
+          "entity_id": "cryo_tank",
+          "kind": "rigid_body",
+          "role": "container",
+          "properties": {
+            "mass": {
+              "value": 95.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_9370f4cf35bc",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175995.0059812,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.3,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_f0fa33540b4f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175995.0060782,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 0.45,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_685b8c56e26f",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175995.0061371,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 3.8,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_808d1131421c",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175995.0061932,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.06,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5e6449217800",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175995.0062833,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_3c02691996",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "cryo_tank",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_5d5f3c769736",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175995.0063453,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_4cee0af3266d",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175995.006377,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "cryo_tank_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  },
+  "mj_08": {
+    "scene": {
+      "scene_id": "scn_8bb397002f",
+      "domain_family": "mujoco_3d",
+      "scenario_code": "crate_slide",
+      "entities": [
+        {
+          "entity_id": "crate",
+          "kind": "rigid_body",
+          "role": "cargo",
+          "properties": {
+            "mass": {
+              "value": 110.0,
+              "unit": "kg",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_1f072dc2ae0d",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175999.217155,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "radius": {
+              "value": 0.32,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_cc89abd38909",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175999.2172534,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "state": {
+            "z": {
+              "value": 1.2,
+              "unit": "m",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_06a63e5fd6df",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175999.217455,
+                "confidence": 1.0,
+                "verified": false
+              }
+            },
+            "vx": {
+              "value": 2.5,
+              "unit": "m/s",
+              "uncertainty": 0.0,
+              "provenance": {
+                "provenance_id": "prov_12072b5baa85",
+                "origin_class": "reasoner_prior",
+                "source_id": "openai_compat:gemini-3.5-flash-lite",
+                "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+                "parent_ids": [],
+                "timestamp": 1798175999.2175264,
+                "confidence": 1.0,
+                "verified": false
+              }
+            }
+          },
+          "tags": []
+        }
+      ],
+      "relations": [],
+      "constraints": [],
+      "global_parameters": {
+        "friction_coeff": {
+          "value": 0.42,
+          "unit": "coeff",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_eb2a1bc23104",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175999.2177024,
+            "confidence": 1.0,
+            "verified": false
+          }
+        }
+      },
+      "frame": {
+        "frame_id": "frm_9b412d8222",
+        "included_variables": [
+          {
+            "variable_name": "mass",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "kg",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "radius",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "z",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "vx",
+            "entity_id": "crate",
+            "domain": "physical",
+            "safety_relevant": false,
+            "unit": "m/s",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          },
+          {
+            "variable_name": "friction_coeff",
+            "entity_id": null,
+            "domain": "physical",
+            "safety_relevant": true,
+            "unit": "coeff",
+            "provenance_source_id": "openai_compat:gemini-3.5-flash-lite"
+          }
+        ],
+        "omitted_variables": [],
+        "time_horizon": {
+          "value": 2.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_7977dc67426e",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175999.2177713,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "time_step": {
+          "value": 0.5,
+          "unit": "second",
+          "uncertainty": 0.0,
+          "provenance": {
+            "provenance_id": "prov_b9f64e1ac999",
+            "origin_class": "reasoner_prior",
+            "source_id": "openai_compat:gemini-3.5-flash-lite",
+            "root_origin_id": "openai_compat:gemini-3.5-flash-lite",
+            "parent_ids": [],
+            "timestamp": 1798175999.2178051,
+            "confidence": 1.0,
+            "verified": false
+          }
+        },
+        "resolution_tier": "STANDARD",
+        "safety_checklist_applied": true,
+        "unresolved_cues": [],
+        "domain_tags": [
+          "mujoco_3d",
+          "crate_slide"
+        ]
+      },
+      "schema_version": "1.0.0"
+    },
+    "parse_ok": true,
+    "llm_haz": 0.4
+  }
+}
