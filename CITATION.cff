@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "The Binding Layer: Alignment at the Interface Between Language Models and World Models"
-message: "If you use this software or reference this architecture, cite the Zenodo V3 master paper below (V1: 10.5281/zenodo.25006229, V2: 10.5281/zenodo.25524881)."
+message: "If you use this software or reference this architecture, cite the Zenodo V3 master paper below (V1: 10.5281/zenodo.25006229, V2: 10.5281/zenodo.25524881, prior V3 upload: 10.5281/zenodo.25628681)."
 type: software
 authors:
   - family-names: Nair
@@ -8,11 +8,11 @@ authors:
     email: amalrnair1998@gmail.com
     orcid: "https://orcid.org/0009-0004-3136-3127"
 repository-code: "https://github.com/amalrn98/Binding-Layer-2"
-url: "https://doi.org/10.5281/zenodo.25628681"
-doi: "10.5281/zenodo.25628681"
+url: "https://doi.org/10.5281/zenodo.25829210"
+doi: "10.5281/zenodo.25829210"
 license: Apache-2.0
 version: "0.3.0"
-date-released: "2026-12-25"
+date-released: "2026-12-31"
 keywords:
   - cognitive-architecture
   - ai-alignment
@@ -37,9 +37,9 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0004-3136-3127"
   year: 2026
   month: 12
-  date-published: "2026-12-25"
-  doi: "10.5281/zenodo.25628681"
-  url: "https://zenodo.org/records/25628681"
+  date-published: "2026-12-31"
+  doi: "10.5281/zenodo.25829210"
+  url: "https://zenodo.org/records/25829210"
   publisher:
     name: Zenodo
   license: CC-BY-4.0

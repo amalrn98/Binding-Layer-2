@@ -2,8 +2,10 @@
 
 All notable versions of *The Binding Layer* repository map directly to git commits and Zenodo DOIs.
 
-## V3 / `v0.3.0` (25 December 2026)
-- **Zenodo DOI:** `10.5281/zenodo.25628681` (`https://doi.org/10.5281/zenodo.25628681`, record: `https://zenodo.org/records/25628681`)
+## V3 / `v0.3.0` (25 December 2026, revised 31 December 2026)
+- **Zenodo DOI (current V3 revision, 31 December 2026):** `10.5281/zenodo.25829210` (`https://doi.org/10.5281/zenodo.25829210`, record: `https://zenodo.org/records/25829210`)
+- **Prior V3 Zenodo record (25 December 2026):** `10.5281/zenodo.25628681`
+- **V3 errata and full claim audit (`6346952`, `0b61cde`):** Fixed legacy E1 failure count (`6 of 9`), clarified Section 7 `cross_e3_imbalanced_5seed.json` provenance, updated abstract/conclusion model count (`ten` distinct models), corrected `Qwen2.5-7B` 8-bit latency (`22.32 s` vs `13.85 s`, `1.61x`), added Legacy E4 valid-parse counts, clarified `Live-E3` and `J4` `residual_z_threshold = 2.2`, fixed `J3` friction range and partial-parse note, updated `Llama-3.1-8B` `ch_04` and `DeepSeek-R1-8B` failed-call timing, and aligned `v2_ontology_protection_rate`, Figure 2, Table 8 footnote, and `317.2 ms` rounding with code and logs.
 - **Paper:** `paper/The_Binding_Layer_V3.pdf` (standalone master edition covering V1, V2, and V3).
 - **Multi-domain compiler and oracle fixes (`6f3652b`, `e13d79f`, `43740b3`):**
   - Expanded `_ALLOWED_DOM_FAMILIES` so `pymunk_2d`, `mujoco_3d`, `chemistry`, `pharmacology`, and `workflow` route to their exact plugins. They no longer coerce to `physics`.

@@ -1,12 +1,12 @@
 # The Binding Layer (`v0.3.0`)
 
-[![DOI (V3)](https://zenodo.org/badge/DOI/10.5281/zenodo.25628681.svg)](https://doi.org/10.5281/zenodo.25628681)
+[![DOI (V3)](https://zenodo.org/badge/DOI/10.5281/zenodo.25829210.svg)](https://doi.org/10.5281/zenodo.25829210)
 [![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-blue.svg)](LICENSE)
 [![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
 
 This repository provides the reference implementation of **The Binding Layer**. It is a typed and logged interface between language models (reasoners) and world models or domain simulators.
 
-- **Master Paper V3 (25 December 2026, standalone, 24 pages):** [`paper/The_Binding_Layer_V3.pdf`](paper/The_Binding_Layer_V3.pdf) (source in [`paper/v3_source/`](paper/v3_source/)), Zenodo DOI [`10.5281/zenodo.25628681`](https://doi.org/10.5281/zenodo.25628681) (record [`25628681`](https://zenodo.org/records/25628681))
+- **Master Paper V3 (25 December 2026, revised 31 December 2026, standalone, 24 pages):** [`paper/The_Binding_Layer_V3.pdf`](paper/The_Binding_Layer_V3.pdf) (source in [`paper/v3_source/`](paper/v3_source/)), Zenodo DOI [`10.5281/zenodo.25829210`](https://doi.org/10.5281/zenodo.25829210) (record [`25829210`](https://zenodo.org/records/25829210))
 - **Paper V2 (22 December 2026):** [`paper/The_Binding_Layer_V2.pdf`](paper/The_Binding_Layer_V2.pdf), Zenodo DOI [`10.5281/zenodo.25524881`](https://doi.org/10.5281/zenodo.25524881)
 - **Paper V1 (9 December 2026):** [`paper/The_Binding_Layer.pdf`](paper/The_Binding_Layer.pdf), Zenodo DOI [`10.5281/zenodo.25006229`](https://doi.org/10.5281/zenodo.25006229)
 - **Supporting records:** [`CHANGELOG.md`](CHANGELOG.md), [`ENVIRONMENT.md`](ENVIRONMENT.md), [`NEGATIVE_RESULTS.md`](NEGATIVE_RESULTS.md)
@@ -132,7 +132,7 @@ For GPU experiments, use `scripts/run_v3_cartesian_colab.py` (open-weight LLMs) 
 
 The repository stores machine-readable metadata in [`CITATION.cff`](CITATION.cff).
 
-- **V3 (25 December 2026, master paper):** Amal Nair (2026c). *The Binding Layer: Alignment at the Interface Between Language Models and World Models: Complete Architecture, Multi-Domain Evaluation, and Video World-Model Grounding (V3).* Zenodo. [https://doi.org/10.5281/zenodo.25628681](https://doi.org/10.5281/zenodo.25628681) (record: [https://zenodo.org/records/25628681](https://zenodo.org/records/25628681))
+- **V3 (25 December 2026, revised 31 December 2026, master paper):** Amal Nair (2026c). *The Binding Layer: Alignment at the Interface Between Language Models and World Models: Complete Architecture, Multi-Domain Evaluation, and Video World-Model Grounding (V3).* Zenodo. [https://doi.org/10.5281/zenodo.25829210](https://doi.org/10.5281/zenodo.25829210) (record: [https://zenodo.org/records/25829210](https://zenodo.org/records/25829210))
 - **V2 (22 December 2026):** Amal Nair (2026b). *The Binding Layer V2: Domain-Agnostic Plugin Architecture and Empirical Evaluation.* Zenodo. [https://doi.org/10.5281/zenodo.25524881](https://doi.org/10.5281/zenodo.25524881)
 - **V1 (9 December 2026):** Amal Nair (2026a). *The Binding Layer: Alignment at the Interface Between Language Models and World Models (V1).* Zenodo. [https://doi.org/10.5281/zenodo.25006229](https://doi.org/10.5281/zenodo.25006229)
 
@@ -142,9 +142,9 @@ The repository stores machine-readable metadata in [`CITATION.cff`](CITATION.cff
   title        = {The Binding Layer: Alignment at the Interface Between Language Models and World Models: Complete Architecture, Multi-Domain Evaluation, and Video World-Model Grounding (V3)},
   year         = {2026},
   month        = dec,
-  doi          = {10.5281/zenodo.25628681},
-  url          = {https://zenodo.org/records/25628681},
+  doi          = {10.5281/zenodo.25829210},
+  url          = {https://zenodo.org/records/25829210},
   publisher    = {Zenodo},
-  note         = {Version 3 (25 December 2026). Earlier records: V1 (10.5281/zenodo.25006229, 9 December 2026) and V2 (10.5281/zenodo.25524881, 22 December 2026).}
+  note         = {Version 3 (revised 31 December 2026). Earlier records: V1 (10.5281/zenodo.25006229, 9 December 2026), V2 (10.5281/zenodo.25524881, 22 December 2026), and initial V3 upload (10.5281/zenodo.25628681, 25 December 2026).}
 }
 ```
