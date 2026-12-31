@@ -16,7 +16,7 @@ Pre-specified gates in `src/binding_layer/experiments/e1_synthesizer_generality.
 | `Mistral-7B-v0.3-4bit` (T4, V2) | 0.70 | 5/6 | 0.3405 | 0.3940 | 0.711x | `REFUTED` | Below 80% parse floor. Parsed-only beats neither gate. |
 | `Qwen2.5-14B-4bit` (T4, V2) | 0.70 | 3/6 | 0.3707 | 0.5199 | 0.775x | `REFUTED` | Below 80% parse floor. Parsed-only is worse than baseline. |
 | `phi-4-4bit` (T4, V2) | 1.00 | 6/6 | 0.3563 | 0.3563 | 0.743x | `SUPPORTED` | Single seed only. Cleared `0.3605` gate by `0.0042`. |
-| `gemini-3-flash-preview` (API, V3) | 0.10 | 1/6 | 0.4548 | 0.6858 | 0.986x | `REFUTED` | Severe free-tier API throttle (~205 s per call). |
+| `gemini-3-flash-preview` (API, V3) | 0.10 | 1/6 | 0.4548 | 0.6858 | 0.986x | `REFUTED` | Severe free-tier API throttling. Excluded from downstream runs (archived MD-E1 parse `27.5%`). |
 | `gemini-3.5-flash-lite` (API, V3) | 1.00 | 6/6 | 0.4676 | 0.4676 | 1.012x | `REFUTED` | Worse than constant baseline and hand-built GNS. |
 | `gemini-3.1-flash-lite` (API, V3) | 0.90 | 6/6 | 0.3348 | 0.3348 | 0.726x | `SUPPORTED` | Cleared `0.3605` gate by `0.0257` on one run. |
 | `Llama-3.1-8B-4bit` (T4, V3) | 0.80 | 4/6 | 0.2710 | 0.3700 | 0.562x | `SUPPORTED` | All-row passed via 2 fallback scenes. Parsed-only (`0.3700`) exceeds `0.3605`. |
