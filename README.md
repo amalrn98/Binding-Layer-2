@@ -3,7 +3,7 @@
 [![DOI (V3)](https://zenodo.org/badge/DOI/10.5281/zenodo.25829210.svg)](https://doi.org/10.5281/zenodo.25829210)
 [![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-2B5C8A?style=flat&labelColor=222222)](LICENSE)
 [![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-6B7280?style=flat&labelColor=222222)](paper/LICENSE)
-[![Local tests: 65/65 passed](https://img.shields.io/badge/tests-65%2F65%20passed-3B7A4A?style=flat&labelColor=222222&logo=pytest&logoColor=white)](tests/)
+[![CI](https://img.shields.io/github/actions/workflow/status/amalrn98/Binding-Layer-2/ci.yml?branch=main&style=flat&labelColor=222222&logo=githubactions&logoColor=white&label=CI)](https://github.com/amalrn98/Binding-Layer-2/actions/workflows/ci.yml)
 [![Python: 3.10+ (verified 3.12 | 3.13)](https://img.shields.io/badge/Python-3.10%2B%20%283.12%20%7C%203.13%29-3776AB?style=flat&labelColor=222222&logo=python&logoColor=white)](ENVIRONMENT.md)
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.16%20CPU%20%7C%202.14%20cu130-EE4C2C?style=flat&labelColor=222222&logo=pytorch&logoColor=white)](ENVIRONMENT.md)
@@ -34,8 +34,6 @@
 [![Hypothesis](https://img.shields.io/badge/Hypothesis-6.177.3-3B7A4A?style=flat&labelColor=222222)](ENVIRONMENT.md)
 [![pytest](https://img.shields.io/badge/pytest-9.2.0-3B7A4A?style=flat&labelColor=222222&logo=pytest&logoColor=white)](ENVIRONMENT.md)
 [![XeLaTeX](https://img.shields.io/badge/XeLaTeX-Paper%20V3-008080?style=flat&labelColor=222222&logo=latex&logoColor=white)](paper/v3_source/)
-
-<sub>Badge versions show verified local CPU and Colab T4 snapshots (see <a href="ENVIRONMENT.md"><code>ENVIRONMENT.md</code></a> for full host splits). The test badge records the last verified local <code>pytest</code> run because GitHub Actions CI is not configured yet.</sub>
 
 This repository provides the reference implementation of **The Binding Layer**. It is a typed and logged interface between language models (reasoners) and world models or domain simulators.
 
