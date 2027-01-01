@@ -8,6 +8,7 @@
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.16%20CPU%20%7C%202.14%20cu130-EE4C2C?style=flat&labelColor=222222&logo=pytorch&logoColor=white)](ENVIRONMENT.md)
 [![CUDA](https://img.shields.io/badge/CUDA-13.0%20%28T4%29-76B900?style=flat&labelColor=222222&logo=nvidia&logoColor=white)](ENVIRONMENT.md)
+[![Google Colab](https://img.shields.io/badge/Google%20Colab-Tesla%20T4-F9AB00?style=flat&labelColor=222222&logo=googlecolab&logoColor=white)](notebooks/)
 [![Transformers](https://img.shields.io/badge/Transformers-5.24.1-FFD21E?style=flat&labelColor=222222&logo=huggingface&logoColor=white)](ENVIRONMENT.md)
 [![bitsandbytes](https://img.shields.io/badge/bitsandbytes-0.51.0-2B5C8A?style=flat&labelColor=222222)](ENVIRONMENT.md)
 [![Accelerate](https://img.shields.io/badge/Accelerate-1.16.0-2B5C8A?style=flat&labelColor=222222)](ENVIRONMENT.md)
