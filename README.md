@@ -1,8 +1,40 @@
 # The Binding Layer (`v0.3.0`)
 
 [![DOI (V3)](https://zenodo.org/badge/DOI/10.5281/zenodo.25829210.svg)](https://doi.org/10.5281/zenodo.25829210)
-[![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-blue.svg)](LICENSE)
-[![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE)
+[![Code License: Apache-2.0](https://img.shields.io/badge/code%20license-Apache%202.0-2B5C8A?style=flat&labelColor=222222)](LICENSE)
+[![Paper & Results License: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20results-CC%20BY%204.0-6B7280?style=flat&labelColor=222222)](paper/LICENSE)
+[![Local tests: 65/65 passed](https://img.shields.io/badge/tests-65%2F65%20passed-3B7A4A?style=flat&labelColor=222222&logo=pytest&logoColor=white)](tests/)
+[![Python: 3.10+ (verified 3.12 | 3.13)](https://img.shields.io/badge/Python-3.10%2B%20%283.12%20%7C%203.13%29-3776AB?style=flat&labelColor=222222&logo=python&logoColor=white)](ENVIRONMENT.md)
+
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.16%20CPU%20%7C%202.14%20cu130-EE4C2C?style=flat&labelColor=222222&logo=pytorch&logoColor=white)](ENVIRONMENT.md)
+[![CUDA](https://img.shields.io/badge/CUDA-13.0%20%28T4%29-76B900?style=flat&labelColor=222222&logo=nvidia&logoColor=white)](ENVIRONMENT.md)
+[![Transformers](https://img.shields.io/badge/Transformers-5.24.1-FFD21E?style=flat&labelColor=222222&logo=huggingface&logoColor=white)](ENVIRONMENT.md)
+[![bitsandbytes](https://img.shields.io/badge/bitsandbytes-0.51.0-2B5C8A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![Accelerate](https://img.shields.io/badge/Accelerate-1.16.0-2B5C8A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![Hugging Face Hub](https://img.shields.io/badge/huggingface--hub-2.8.0%20%7C%201.33.0-FFD21E?style=flat&labelColor=222222&logo=huggingface&logoColor=white)](ENVIRONMENT.md)
+[![llama-cpp-python](https://img.shields.io/badge/llama--cpp--python-0.3.38-2B5C8A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10.0%20%7C%201.6.1-F7931E?style=flat&labelColor=222222&logo=scikitlearn&logoColor=white)](ENVIRONMENT.md)
+
+[![MuJoCo](https://img.shields.io/badge/MuJoCo-4.2.0-3B7A4A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![PyMunk](https://img.shields.io/badge/PyMunk-7.4.0-3B7A4A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![RDKit](https://img.shields.io/badge/RDKit-2026.9.3-3B7A4A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![Meta V-JEPA 2](https://img.shields.io/badge/V--JEPA%202-ViT--L%20%7C%20ViT--g-0467DF?style=flat&labelColor=222222)](results/v3_cartesian/)
+[![AlphaFold DB](https://img.shields.io/badge/AlphaFold%20DB-live%20API-5C6BC0?style=flat&labelColor=222222)](results/v3_cartesian/hosted_bio_afdb_rcsb.json)
+[![RCSB PDB](https://img.shields.io/badge/RCSB%20PDB-live%20API-5C6BC0?style=flat&labelColor=222222)](results/v3_cartesian/hosted_bio_afdb_rcsb.json)
+
+[![Pydantic](https://img.shields.io/badge/Pydantic-2.14.3-E92063?style=flat&labelColor=222222&logo=pydantic&logoColor=white)](ENVIRONMENT.md)
+[![Pint](https://img.shields.io/badge/Pint-0.26.2-3B7A4A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![NumPy](https://img.shields.io/badge/NumPy-2.5.5-013243?style=flat&labelColor=222222&logo=numpy&logoColor=white)](ENVIRONMENT.md)
+[![SciPy](https://img.shields.io/badge/SciPy-1.18.1-2B5C8A?style=flat&labelColor=222222&logo=scipy&logoColor=white)](ENVIRONMENT.md)
+[![pandas](https://img.shields.io/badge/pandas-3.1.2-150458?style=flat&labelColor=222222&logo=pandas&logoColor=white)](pyproject.toml)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-3.11.2-2B5C8A?style=flat&labelColor=222222)](pyproject.toml)
+[![PyYAML](https://img.shields.io/badge/PyYAML-6.0.5-2B5C8A?style=flat&labelColor=222222)](pyproject.toml)
+[![SQLite](https://img.shields.io/badge/SQLite-3.45.1%20%28SHA--256%29-003B57?style=flat&labelColor=222222&logo=sqlite&logoColor=white)](src/binding_layer/records/)
+[![Hypothesis](https://img.shields.io/badge/Hypothesis-6.177.3-3B7A4A?style=flat&labelColor=222222)](ENVIRONMENT.md)
+[![pytest](https://img.shields.io/badge/pytest-9.2.0-3B7A4A?style=flat&labelColor=222222&logo=pytest&logoColor=white)](ENVIRONMENT.md)
+[![XeLaTeX](https://img.shields.io/badge/XeLaTeX-Paper%20V3-008080?style=flat&labelColor=222222&logo=latex&logoColor=white)](paper/v3_source/)
+
+<sub>Badge versions show verified local CPU and Colab T4 snapshots (see <a href="ENVIRONMENT.md"><code>ENVIRONMENT.md</code></a> for full host splits). The test badge records the last verified local <code>pytest</code> run because GitHub Actions CI is not configured yet.</sub>
 
 This repository provides the reference implementation of **The Binding Layer**. It is a typed and logged interface between language models (reasoners) and world models or domain simulators.
 
